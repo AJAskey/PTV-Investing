@@ -39,7 +39,8 @@ class SchwabClient:
         client_id: str | None = None,
         client_secret: str | None = None,
         redirect_uri: str | None = None,
-        token_path: str | Path = "schwab_tokens.json",
+        token_path: str | Path = Path(common.ptv_path) / "schwab_tokens.json",
+        logger: logging.Logger | None = None,
     ) -> None:
         load_dotenv()
         self.client_id = client_id or os.getenv("SCHWAB_CLIENT_ID", "")
@@ -48,6 +49,7 @@ class SchwabClient:
             "SCHWAB_REDIRECT_URI", "https://127.0.0.1"
         )
         self.token_path = Path(token_path)
+        self.logger = logger or gen_logging.setup_logging(logger_name="schwab_client")
 
         if not self.client_id or not self.client_secret:
             raise ValueError("SCHWAB_CLIENT_ID and SCHWAB_CLIENT_SECRET must be set.")
@@ -150,12 +152,12 @@ class SchwabClient:
     def authenticate_interactive(self, open_browser: bool = True) -> None:
         """Run the one-time browser OAuth flow and save tokens locally."""
         url = self.get_authorization_url()
-        logger.info("\n=== Schwab OAuth Login Required ===")
-        logger.info("1. Open this URL in your browser and log in to Schwab:")
-        logger.info(f"   {url}\n")
+        self.logger.info("\n=== Schwab OAuth Login Required ===")
+        self.logger.info("1. Open this URL in your browser and log in to Schwab:")
+        self.logger.info(f"   {url}\n")
         if open_browser:
             webbrowser.open(url)
-        logger.info(
+        self.logger.info(
             "2. After approving, your browser will redirect to your callback URL\n"
             f"   ({self.redirect_uri}/?code=...). It may show 'Unable to connect' — that is normal.\n"
             "3. Copy the FULL URL from your browser's address bar and paste it below.\n"
@@ -163,7 +165,7 @@ class SchwabClient:
         pasted = input("Paste callback URL here: ").strip()
         code = self.extract_code(pasted)
         self.exchange_code(code)
-        logger.info(f"Tokens saved to {self.token_path}.\n")
+        self.logger.info(f"Tokens saved to {self.token_path}.\n")
 
     def ensure_access_token(self) -> str:
         """Return a valid access token, refreshing or prompting for login if needed."""
@@ -318,7 +320,7 @@ def download_ticker_data(
             "price_history_file": str(history_file),
         }
 
-    active_client = client or SchwabClient()
+    active_client = client or SchwabClient(logger=logger)
 
     quote_data = active_client.get_quotes(sym)
     quote_file = target_dir / f"{sym.lower()}_quote.json"

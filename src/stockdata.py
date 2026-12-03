@@ -16,9 +16,10 @@ class StockData:
 
         self.ticker: str = cleaned.upper()
         self.data_path: Path = (
-            Path(data_dir) / f"{self.ticker.lower()}_price_history.json")
+            Path(data_dir) / f"{self.ticker.lower()}_price_history.json"
+        )
         print(f"Loading price history for {self.ticker} from {self.data_path}...")
-        
+
         if not self.data_path.exists():
             raise FileNotFoundError(
                 f"Price history file not found for {self.ticker}: {self.data_path}"
@@ -43,6 +44,14 @@ class StockData:
     def latest_sma_20(self) -> float | None:
         """Return the most recent 20-day simple moving average."""
         return self._latest_value("sma_20")
+
+    def latest_sma_50(self) -> float | None:
+        """Return the most recent 50-day simple moving average."""
+        return self._latest_value("sma_50")
+
+    def latest_sma_150(self) -> float | None:
+        """Return the most recent 150-day simple moving average."""
+        return self._latest_value("sma_150")
 
     def latest_rsi_14(self) -> float | None:
         """Return the most recent 14-period RSI."""

@@ -96,13 +96,13 @@ def _write_summary_sheet(
     ws: Worksheet,
     payload: dict[str, Any],
     calls: list[dict[str, Any]],
-    puts: list[dict[str, Any]],  ta_data
+    puts: list[dict[str, Any]],
+    ta_data,
 ) -> None:
     underlying = payload.get("underlying") or {}
-    
-    ul_ticker= underlying.get("symbol", "")
 
-    
+    ul_ticker = underlying.get("symbol", "")
+
     rows = [
         ("Symbol", payload.get("symbol", underlying.get("symbol", ""))),
         ("Description", underlying.get("description", "")),
@@ -238,6 +238,192 @@ def _write_options_table(
         ws.column_dimensions[col_letter].width = min(max_len + 4, 28)
 
 
+def _get_contract_mark(contract: dict[str, Any]) -> float | None:
+    """Return the contract's mark price, falling back to last price if mark is missing."""
+    mark_val = (
+        contract.get("mark")
+        if contract.get("mark") is not None
+        else contract.get("last")
+    )
+    return float(mark_val) if mark_val is not None else None
+
+
+def _filter_scenario_contracts(
+    contracts: list[dict[str, Any]],
+    iv: float,
+    min_dte: int = 30,
+    min_open_interest: int = 100,
+) -> list[dict[str, Any]]:
+    """Filter contracts meeting minimum DTE, open interest, and chain IV thresholds."""
+    return [
+        c
+        for c in contracts
+        if (c.get("daysToExpiration") or 0) >= min_dte
+        and (c.get("openInterest") or 0) > min_open_interest
+        and (iv < 100.0)
+    ]
+
+
+def _format_sheet_table(
+    ws: Worksheet,
+    table_name: str,
+    headers: list[tuple[str, str]],
+    row_count: int,
+    freeze_panes: str = "I2",
+) -> None:
+    """Attach an Excel table, freeze panes, apply number formats, and size columns."""
+    last_col = get_column_letter(len(headers))
+    last_row = max(2, row_count + 1)
+    table = Table(displayName=table_name, ref=f"A1:{last_col}{last_row}")
+    table.tableStyleInfo = TableStyleInfo(
+        name="TableStyleMedium2",
+        showFirstColumn=False,
+        showLastColumn=False,
+        showRowStripes=True,
+        showColumnStripes=False,
+    )
+    ws.add_table(table)
+    ws.freeze_panes = freeze_panes
+
+    for col_idx, (header, num_fmt) in enumerate(headers, start=1):
+        col_letter = get_column_letter(col_idx)
+        max_len = len(header)
+        for row_idx in range(2, row_count + 2):
+            cell = ws.cell(row=row_idx, column=col_idx)
+            if num_fmt != "@":
+                cell.number_format = num_fmt
+            if cell.value is not None:
+                max_len = max(max_len, len(str(cell.value)))
+        ws.column_dimensions[col_letter].width = min(max_len + 4, 24)
+
+
+def _find_short_call(
+    long_call: dict[str, Any],
+    calls_by_exp: dict[str, list[dict[str, Any]]],
+    strike_mult: float = 1.2,
+) -> dict[str, Any] | None:
+    """Find the same-expiration call with strike > long_strike closest to strike_mult * long_strike."""
+    exp_date = long_call.get("expiration_date", "")
+    long_strike = float(long_call.get("strikePrice") or 0.0)
+    target_strike = long_strike * strike_mult
+    candidates = [
+        c
+        for c in calls_by_exp.get(exp_date, [])
+        if float(c.get("strikePrice") or 0.0) > long_strike
+        and _get_contract_mark(c) is not None
+    ]
+    if not candidates:
+        return None
+    return min(
+        candidates,
+        key=lambda c: (
+            abs(float(c.get("strikePrice") or 0.0) - target_strike),
+            float(c.get("strikePrice") or 0.0) < target_strike,
+            float(c.get("strikePrice") or 0.0),
+        ),
+    )
+
+
+def _write_bull_call_spreads_sheet(
+    ws: Worksheet,
+    table_name: str,
+    calls: list[dict[str, Any]],
+    payload: dict[str, Any],
+    min_dte: int = 30,
+    min_open_interest: int = 100,
+    strike_mult: float = 1.2,
+    logger: Any = None,
+) -> None:
+    """Write a Bull Call Spreads sheet pairing each eligible long call with a higher-strike short call."""
+    ws.sheet_properties.tabColor = "92D050"
+
+    underlying = payload.get("underlying") or {}
+    ul_price = float(payload.get("underlyingPrice") or underlying.get("last") or 0.0)
+    iv = float(payload.get("volatility") or 0.0)
+    open_date = date.today()
+
+    headers: list[tuple[str, str]] = [
+        ("Open Date", "yyyy-mm-dd"),
+        ("Expiration", "yyyy-mm-dd"),
+        ("DTE", "#,##0"),
+        ("Type", "@"),
+        ("Break Even", "$#,##0.00"),
+        ("UL Price", "$#,##0.00"),
+        ("Strike", "$#,##0.00"),
+        ("Call Mark (Buy Price)", "$#,##0.00"),
+        ("IV (%)", "0.000"),
+        ("Short Type", "@"),
+        ("Short Call Mark (Sell Price)", "$#,##0.00"),
+        ("Net Debit", "$#,##0.00"),
+        ("Short Strike", "$#,##0.00"),
+        ("Max Profit", "+$#,##0.00;-$#,##0.00;$0.00"),
+        ("Max Loss", "$#,##0.00"),
+    ]
+    ws.append([h[0] for h in headers])
+
+    eligible = _filter_scenario_contracts(calls, iv, min_dte, min_open_interest)
+    calls_by_exp: dict[str, list[dict[str, Any]]] = {}
+    for c in calls:
+        calls_by_exp.setdefault(c.get("expiration_date", ""), []).append(c)
+
+    if logger:
+        logger.info(
+            f"Writing Bull Call Spreads sheet for {len(eligible)} eligible call contracts"
+        )
+
+    for long_call in eligible:
+        exp_date = date.fromisoformat(long_call["expiration_date"])
+        dte = long_call.get("daysToExpiration")
+        break_even_val = long_call.get("breakEven")
+        break_even = float(break_even_val) if break_even_val is not None else None
+        long_strike = float(long_call.get("strikePrice") or 0.0)
+        long_mark = _get_contract_mark(long_call)
+        iv_pct = long_call.get("volatility")
+
+        short_call = _find_short_call(long_call, calls_by_exp, strike_mult=strike_mult)
+        if short_call is not None:
+            short_type = short_call.get("putCall", "CALL")
+            short_strike = float(short_call.get("strikePrice") or 0.0)
+            short_mark = _get_contract_mark(short_call)
+            if long_mark is not None and short_mark is not None:
+                net_debit = long_mark - short_mark
+                max_profit = (short_strike - long_strike) - net_debit
+                max_loss = net_debit
+            else:
+                net_debit = None
+                max_profit = None
+                max_loss = None
+        else:
+            short_type = None
+            short_strike = None
+            short_mark = None
+            net_debit = None
+            max_profit = None
+            max_loss = None
+
+        ws.append(
+            [
+                open_date,
+                exp_date,
+                dte,
+                long_call.get("putCall", "CALL"),
+                break_even,
+                ul_price,
+                long_strike,
+                long_mark,
+                float(iv_pct) if iv_pct is not None else None,
+                short_type,
+                short_mark,
+                net_debit,
+                short_strike,
+                max_profit,
+                max_loss,
+            ]
+        )
+
+    _format_sheet_table(ws, table_name, headers, len(eligible))
+
+
 def _write_scenarios_sheet(
     ws: Worksheet,
     table_name: str,
@@ -307,13 +493,7 @@ def _write_scenarios_sheet(
 
     ws.append([h[0] for h in headers])
 
-    eligible = [
-        c
-        for c in contracts
-        if (c.get("daysToExpiration") or 0) >= min_dte
-        and (c.get("openInterest") or 0) > min_open_interest
-        and (iv < 100.0)
-    ]
+    eligible = _filter_scenario_contracts(contracts, iv, min_dte, min_open_interest)
     if logger:
         logger.info(
             f"aja 263 Found {len(eligible)} eligible {option_type} contracts with DTE >= {min_dte} and openInterest > {min_open_interest} and IV: {iv}"
@@ -325,12 +505,7 @@ def _write_scenarios_sheet(
         break_even_val = contract.get("breakEven")
         break_even = float(break_even_val) if break_even_val is not None else None
         strike = float(contract.get("strikePrice") or 0.0)
-        mark_val = (
-            contract.get("mark")
-            if contract.get("mark") is not None
-            else contract.get("last")
-        )
-        mark = float(mark_val) if mark_val is not None else None
+        mark = _get_contract_mark(contract)
         iv_pct = contract.get("volatility")
 
         sell_dates: list[date] = []
@@ -392,20 +567,29 @@ def _write_scenarios_sheet(
                     if logger:
                         logger.info(f"ADX(14): {adx_14} : DI+: {di_14} : DI-: {di_14}")
                     if adx_14 is not None and adx_14 > 30.0:
-                        if di_14 is False and opt == "put":
+
+                        if (
+                            di_14 is False
+                            and opt == "put"
+                            and target_ul < ta_data.latest_sma_150()
+                        ):
                             if logger:
                                 logger.info(
-                                    f"High profit percentage for {contract.get('symbol')} : {exp_date} : {strike} : Mark {mark} : IVm {ivm:.2%} : {profit_pct:.2%}"
+                                    f"High profit percentage for {contract.get('symbol')} : {exp_date} : {strike} : UL {target_ul} : 150ma {ta_data.latest_sma_150()} : Mark {mark} : IVm {ivm:.2%} : {profit_pct:.2%}"
                                 )
                             if high_profit_file:
                                 high_profit_file.write(
                                     f"{contract.get('symbol')} : {exp_date} : {strike} : Mark {mark} : IV@sell {ivm:.2%} : {profit_pct:.2%}\n"
                                 )
 
-                        if di_14 is True and opt == "call":
+                        if (
+                            di_14 is True
+                            and opt == "call"
+                            and target_ul > ta_data.latest_sma_150()
+                        ):
                             if logger:
                                 logger.info(
-                                    f"High profit percentage for {contract.get('symbol')} : {exp_date} : {strike} : Mark {mark} : IVm {ivm:.2%} : {profit_pct:.2%}"
+                                    f"High profit percentage for {contract.get('symbol')} : {exp_date} : {strike} : UL {target_ul} : 150ma {ta_data.latest_sma_150()} : Mark {mark} : IVm {ivm:.2%} : {profit_pct:.2%}"
                                 )
                             if high_profit_file:
                                 high_profit_file.write(
@@ -438,29 +622,7 @@ def _write_scenarios_sheet(
             ]
         )
 
-    last_col = get_column_letter(len(headers))
-    last_row = max(2, len(eligible) + 1)
-    table = Table(displayName=table_name, ref=f"A1:{last_col}{last_row}")
-    table.tableStyleInfo = TableStyleInfo(
-        name="TableStyleMedium2",
-        showFirstColumn=False,
-        showLastColumn=False,
-        showRowStripes=True,
-        showColumnStripes=False,
-    )
-    ws.add_table(table)
-    ws.freeze_panes = "I2"
-
-    for col_idx, (header, num_fmt) in enumerate(headers, start=1):
-        col_letter = get_column_letter(col_idx)
-        max_len = len(header)
-        for row_idx in range(2, len(eligible) + 2):
-            cell = ws.cell(row=row_idx, column=col_idx)
-            if num_fmt != "@":
-                cell.number_format = num_fmt
-            if cell.value is not None:
-                max_len = max(max_len, len(str(cell.value)))
-        ws.column_dimensions[col_letter].width = min(max_len + 4, 24)
+    _format_sheet_table(ws, table_name, headers, len(eligible))
 
 
 def convert_options_json_to_excel(
@@ -483,7 +645,7 @@ def convert_options_json_to_excel(
             c.get("putCall", ""),
         ),
     )
-    
+
     ta_data = stockdata.StockData(ul_ticker, data_dir=common.stockdata_path)
 
     wb = Workbook()
@@ -531,6 +693,15 @@ def convert_options_json_to_excel(
     ta_ws = wb.create_sheet("TA Data")
     _write_ta_data_sheet(ta_ws, ul_ticker, ta_json)
 
+    bull_call_ws = wb.create_sheet("Bull Call Spreads")
+    _write_bull_call_spreads_sheet(
+        bull_call_ws,
+        "BullCallSpreadsTable",
+        calls,
+        payload,
+        logger=logger,
+    )
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(output_path)
     return len(calls), len(puts)
@@ -557,7 +728,7 @@ def main() -> None:
     in_path = Path(args.input_json)
     if not in_path.exists():
         raise FileNotFoundError(f"Input JSON file not found: {in_path}")
-    
+
     print(args.output)
 
     out_path = Path(args.output) if args.output else in_path.with_suffix(".xlsx")

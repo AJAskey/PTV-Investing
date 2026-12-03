@@ -1,4 +1,5 @@
 QQQI
 EQT
 CPER
-INTC
+ANF
+BN
