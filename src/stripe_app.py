@@ -91,6 +91,15 @@ def member_page() -> str:
     raise HTTPException(status_code=404, detail="memberpage.html not found")
 
 
+@app.get("/{page_name}.html", response_class=HTMLResponse)
+def sub_html_page(page_name: str) -> str:
+    """Serve additional member HTML pages placed directly in subs/."""
+    target = (SUBS_DIR / f"{page_name}.html").resolve()
+    if target.parent == SUBS_DIR.resolve() and target.is_file():
+        return target.read_text(encoding="utf-8")
+    raise HTTPException(status_code=404, detail=f"{page_name}.html not found")
+
+
 @app.get("/console", response_class=HTMLResponse)
 def console() -> str:
     load_dotenv(override=True)
