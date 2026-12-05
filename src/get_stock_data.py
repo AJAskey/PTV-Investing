@@ -41,6 +41,7 @@ with open(f"{common.subdata_path}/analysis/HP_file.txt", "a+") as high_profit_fi
         in_path = f"{common.stockdata_path}/{ticker_lc}_options_chain.json"
         out_path = f"{common.subdata_path}/analysis/{ticker_lc}_options_chain.xlsx"
         logger.info(f"Converting {in_path} to {out_path}...")
+        logger.info(f"Processing {ticker}")
 
         call_count, put_count = options_to_excel.convert_options_json_to_excel(
             ticker, in_path, out_path, logger, high_profit_file

@@ -1,0 +1,63 @@
+{
+  "IBIT": {
+    "assetMainType": "EQUITY",
+    "assetSubType": "ETF",
+    "quoteType": "NBBO",
+    "realtime": true,
+    "ssid": 91509352,
+    "symbol": "IBIT",
+    "fundamental": {
+      "avg10DaysVolume": 63770182.0,
+      "avg1YearVolume": 52705326.0,
+      "divAmount": 0.0,
+      "divFreq": 0,
+      "divPayAmount": 0.0,
+      "divYield": 0.0,
+      "eps": 0.0,
+      "fundLeverageFactor": 100.0,
+      "peRatio": 0.0,
+      "sharesOutstanding": 1292680000
+    },
+    "quote": {
+      "52WeekHigh": 55.6,
+      "52WeekLow": 26.825,
+      "askMICId": "XNAS",
+      "askPrice": 24.9,
+      "askSize": 1300,
+      "askTime": 1796432399594,
+      "bidMICId": "ARCX",
+      "bidPrice": 24.89,
+      "bidSize": 1000,
+      "bidTime": 1796432399140,
+      "closePrice": 27.55,
+      "highPrice": 29.4597,
+      "lastMICId": "XADF",
+      "lastPrice": 24.8999,
+      "lastSize": 25,
+      "lowPrice": 26.825,
+      "mark": 27.55,
+      "markChange": 0.0,
+      "markPercentChange": 0.0,
+      "netChange": -2.6501,
+      "netPercentChange": -9.61923775,
+      "openPrice": 29.265,
+      "postMarketChange": -2.6501,
+      "postMarketPercentChange": -9.61923775,
+      "quoteTime": 1796432399594,
+      "securityStatus": "Closed",
+      "totalVolume": 171874565,
+      "tradeTime": 1796432399958
+    },
+    "reference": {
+      "cusip": "46438F101",
+      "description": "iShares Bitcoin Trust ETF",
+      "exchange": "Q",
+      "exchangeName": "NASDAQ",
+      "isHardToBorrow": false,
+      "isShortable": true,
+      "htbRate": 0.0,
+      "optionable": true,
+      "ethOptionEligible": false
+    }
+  }
+}

@@ -1,0 +1,41 @@
+Ran check frontend node_modules and stockdata paths
+
+You have a launcher script already set up in the project root: [start_ptv_charting.ps1](file:///e:/Dev/PTV-Investing/start_ptv_charting.ps1).
+
+### Option 1: Start both servers at once (easiest)
+From PowerShell in `E:\Dev\PTV-Investing`:
+
+```powershell
+.\start_ptv_charting.ps1
+```
+
+*(If PowerShell blocks script execution, run `powershell -ExecutionPolicy Bypass -File .\start_ptv_charting.ps1` instead, or right-click `start_ptv_charting.ps1` in File Explorer → **Run with PowerShell**.)*
+
+This will:
+1. Open a window for the **FastAPI backend** at `http://127.0.0.1:8000`
+2. Open a window for the **Next.js frontend** at `http://localhost:3000`
+3. Open `http://localhost:3000` in your browser automatically
+
+Keep both PowerShell windows open while you use the app (close them or press `Ctrl+C` in each to stop the servers).
+
+---
+
+### Option 2: Start them manually (in two separate terminals)
+
+**Terminal 1 — Backend (port 8000):**
+```powershell
+cd E:\Dev\PTV-Investing\backend
+.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+**Terminal 2 — Frontend (port 3000):**
+```powershell
+cd E:\Dev\PTV-Investing\frontend
+npm run dev
+```
+
+Then go to `http://localhost:3000` in your browser.
+
+---
+
+> **Note:** In [main.py](file:///e:/Dev/PTV-Investing/backend/app/main.py#L14-L16), the backend currently defaults `STOCKDATA_DIR` to `E:\Dev\PTV-Investing-main\stockdata`. If you want the charting app to read the fresh data from `E:\Dev\PTV-Investing\stockdata` instead, let me know and I can update that path for you.
