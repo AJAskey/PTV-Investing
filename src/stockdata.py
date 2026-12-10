@@ -61,6 +61,10 @@ class StockData:
         """Return the most recent 14-period ADX."""
         return self._latest_value("adx_14")
 
+    def latest_roc_14(self) -> float | None:
+        """Return the most recent 14-period Rate of change."""
+        return self._latest_value("roc_14")
+
     def latest_di14(self) -> bool | None:
         """Return the most recent 14-period DI-Plus > DI-Minus."""
         dip = self._latest_value("dip_14")

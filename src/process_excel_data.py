@@ -7,11 +7,7 @@ import common
 
 logger = gen_logging.setup_logging(logger_name="Process_EXCEL_DATA")
 
-# with open(f"{common.ptv_path}/Input/stocks.txt", "r") as file:
-#     tickers = file.read().splitlines()
-
 client = SchwabClient(logger=logger)
-
 
 try:
     os.remove(f"{common.subdata_path}/analysis/HP_file.txt")
@@ -33,7 +29,7 @@ with open(f"{common.subdata_path}/analysis/HP_file.txt", "a+") as high_profit_fi
     for ticker in tickers:
 
         in_path = ticker
-        out_path = in_path.with_suffix(".xlsx")
+        out_path = common.subdata_path + "/analysis/" + f"{in_path.stem}.xlsx"
         ticker_lc = in_path.name.removesuffix("_options_chain.json").lower()
         logger.info(f"Converting {in_path} to {out_path}...")
         call_count, put_count = options_to_excel.convert_options_json_to_excel(

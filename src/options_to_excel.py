@@ -441,7 +441,7 @@ def _write_scenarios_sheet(
 
     if logger:
         logger.info(
-            f"aja  Writing scenarios sheet for {option_type} contracts with DTE >= {min_dte} and openInterest > {min_open_interest}"
+            f"\n444  Writing scenarios sheet for {option_type} contracts with DTE >= {min_dte} and openInterest > {min_open_interest}"
         )
 
     opt = option_type.lower()
@@ -455,7 +455,7 @@ def _write_scenarios_sheet(
 
     if logger:
         logger.info(
-            f"aja  Underlying price: {ul_price}, interest rate: {r:.4%}, dividend yield: {q:.4%}, volatility: {iv:.2f}%"
+            f"458  Underlying price: {ul_price}, interest rate: {r:.4%}, dividend yield: {q:.4%}, volatility: {iv:.2f}%"
         )
 
     headers: list[tuple[str, str]] = [
@@ -496,7 +496,7 @@ def _write_scenarios_sheet(
     eligible = _filter_scenario_contracts(contracts, iv, min_dte, min_open_interest)
     if logger:
         logger.info(
-            f"aja 263 Found {len(eligible)} eligible {option_type} contracts with DTE >= {min_dte} and openInterest > {min_open_interest} and IV: {iv}"
+            f"499 Found {len(eligible)} eligible {option_type} contracts with DTE >= {min_dte} and openInterest > {min_open_interest} and IV: {iv}"
         )
 
     for contract in eligible:
@@ -564,36 +564,41 @@ def _write_scenarios_sheet(
                 if profit_pct is not None and profit_pct > 1.99 and ta_data is not None:
                     adx_14 = ta_data.latest_adx_14()
                     di_14 = ta_data.latest_di14()
+                    roc_14 = ta_data.latest_roc_14()
                     if logger:
-                        logger.info(f"ADX(14): {adx_14} : DI+: {di_14} : DI-: {di_14}")
-                    if adx_14 is not None and adx_14 > 30.0:
+                        logger.info(
+                            f"570  ADX(14): {adx_14} : DI+>DI-: {di_14} : ROC(14): {roc_14} : UL: {target_ul} : 150ma: {ta_data.latest_sma_150()} : Mark: {mark} : IVm: {ivm:.2%} : Profit%: {profit_pct:.2%}"
+                        )
+                    if adx_14 is not None and adx_14 > 30.0 and mark < 10.0:
 
                         if (
                             di_14 is False
                             and opt == "put"
                             and target_ul < ta_data.latest_sma_150()
+                            and roc_14 < -3.0
                         ):
                             if logger:
                                 logger.info(
-                                    f"High profit percentage for {contract.get('symbol')} : {exp_date} : {strike} : UL {target_ul} : 150ma {ta_data.latest_sma_150()} : Mark {mark} : IVm {ivm:.2%} : {profit_pct:.2%}"
+                                    f"***582 High profit percentage for {contract.get('symbol')} : {exp_date} : {strike} : UL {target_ul} : 150ma {ta_data.latest_sma_150()} : Mark {mark} : IVm {ivm:.2%} : {profit_pct:.2%}"
                                 )
                             if high_profit_file:
                                 high_profit_file.write(
-                                    f"{contract.get('symbol')} : {exp_date} : {strike} : Mark {mark} : IV@sell {ivm:.2%} : {profit_pct:.2%}\n"
+                                    f"{contract.get('symbol')} : {exp_date} : {strike} : Mark {mark:.2f} : Sell UL {target_ul:.2f} : Sell IV@sell {ivm:.2%} : Sell Date {sell_date} : Price {proj_price:.2f} : {profit_pct:.2%}\n"
                                 )
 
                         if (
                             di_14 is True
                             and opt == "call"
                             and target_ul > ta_data.latest_sma_150()
+                            and roc_14 > 3.0
                         ):
                             if logger:
                                 logger.info(
-                                    f"High profit percentage for {contract.get('symbol')} : {exp_date} : {strike} : UL {target_ul} : 150ma {ta_data.latest_sma_150()} : Mark {mark} : IVm {ivm:.2%} : {profit_pct:.2%}"
+                                    f"597 High profit percentage for {contract.get('symbol')} : {exp_date} : {strike} : UL {target_ul} : 150ma {ta_data.latest_sma_150()} : Mark {mark} : IVm {ivm:.2%} : {profit_pct:.2%}"
                                 )
                             if high_profit_file:
                                 high_profit_file.write(
-                                    f"{contract.get('symbol')} : {exp_date} : {strike} : Mark {mark} : IV@sell {ivm:.2%} : {profit_pct:.2%}\n"
+                                    f"{contract.get('symbol')} : {exp_date} : {strike} : Mark {mark:.2f} : Sell UL {target_ul:.2f} : IV@sell {ivm:.2%} : Sell Date {sell_date} : Price {proj_price:.2f} : {profit_pct:.2%}\n"
                                 )
 
             else:

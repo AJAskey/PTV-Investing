@@ -94,6 +94,7 @@ def calculate_indicators(df: pd.DataFrame) -> pd.DataFrame:
     df["ema_12"] = talib.EMA(close, timeperiod=12)
     df["ema_26"] = talib.EMA(close, timeperiod=26)
     df["rsi_14"] = talib.RSI(close, timeperiod=14)
+    df["roc_14"] = talib.ROC(close, timeperiod=14)
 
     price = close[-1] if len(close) > 0 else None
     dma20 = df["sma_20"].iloc[-1] if len(df) > 0 else None
@@ -181,8 +182,8 @@ if __name__ == "__main__":
     # print(f"ADX 14: {df['adx_14'].iloc[-1]:.2f}")
     # print(f"DIP 14: {df['dip_14'].iloc[-1]:.2f}")
     # print(f"DIM 14: {df['dim_14'].iloc[-1]:.2f}")
-    sym=df.attrs.get("symbol")
+    sym = df.attrs.get("symbol")
     print(f"Symbol: {sym}, Last Price: {df['close'].iloc[-1]:.2f}")
-    
+
     # ta_json = get_ta_data(common.stockdata_path + "/spy_price_history.json")
     print(common.dict_to_str(dfta, desc="TA_Data"))

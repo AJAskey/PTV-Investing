@@ -35,11 +35,12 @@ def calculate_option_price(
         logger.debug(
             f"Calculating option price: S={S}, K={K}, DTE={DTE}, r={r}, iv={iv}, type={option_type}, q={q}"
         )
-    
-    
+
     opt = option_type.lower()
     if opt not in ("call", "put"):
-        raise ValueError(f"Invalid option_type {option_type!r}; expected 'call' or 'put'.")
+        raise ValueError(
+            f"Invalid option_type {option_type!r}; expected 'call' or 'put'."
+        )
     if S <= 0 or K <= 0:
         raise ValueError("Stock price (S) and strike price (K) must be positive.")
     if iv < 0:
@@ -56,13 +57,16 @@ def calculate_option_price(
         return max(0.0, disc_S - disc_K) if opt == "call" else max(0.0, disc_K - disc_S)
 
     sigma_sqrt_t = iv * math.sqrt(T)
-    d1 = (math.log(S / K) + (r - q + 0.5 * (iv ** 2)) * T) / sigma_sqrt_t
+    d1 = (math.log(S / K) + (r - q + 0.5 * (iv**2)) * T) / sigma_sqrt_t
     d2 = d1 - sigma_sqrt_t
 
     if opt == "call":
         price = disc_S * normal_cdf(d1) - disc_K * normal_cdf(d2)
     else:
         price = disc_K * normal_cdf(-d2) - disc_S * normal_cdf(-d1)
+
+    if logger:
+        logger.debug(f"+++Calculated Option price: {price:.2f}")
 
     return max(0.0, price)
 
