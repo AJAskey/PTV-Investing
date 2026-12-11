@@ -3,6 +3,7 @@
 
 import logging
 import math
+import common
 
 
 def normal_cdf(x: float) -> float:
@@ -11,6 +12,7 @@ def normal_cdf(x: float) -> float:
 
 
 def calculate_option_price(
+    ticker: str,
     S: float,
     K: float,
     DTE: float,
@@ -33,8 +35,10 @@ def calculate_option_price(
     """
     if logger:
         logger.debug(
-            f"Calculating option price: S={S}, K={K}, DTE={DTE}, r={r}, iv={iv}, type={option_type}, q={q}"
+            f"Calculating option price: Ticker={ticker}, S/StockPrice={S}, K/StrikePrice={K}, DTE={DTE}, iv={iv}, type={option_type},r={r}, q={q}"
         )
+
+    build_input_file(ticker=ticker, S=S, K=K, DTE=DTE, r=r, iv=iv, q=q)
 
     opt = option_type.lower()
     if opt not in ("call", "put"):
@@ -69,6 +73,23 @@ def calculate_option_price(
         logger.debug(f"+++Calculated Option price: {price:.2f}")
 
     return max(0.0, price)
+
+
+def build_input_file(
+    ticker: str, S: float, K: float, DTE: float, r: float, iv: float, q: float
+):
+    """Builds an input file for the option pricing calculator."""
+    strike = int(K)
+    with open(
+        common.input_path + "/" + f"{ticker}_{strike}_option_input.json", "w"
+    ) as f:
+        f.write(f"ticker : {ticker}\n")
+        f.write(f"strike : {K}\n")
+        f.write(f"UL : {S}\n")
+        f.write(f"dte : {DTE}\n")
+        f.write(f"iv : {iv}\n")
+        f.write(f"rate : {r}\n")
+        f.write(f"q : {q}\n")
 
 
 if __name__ == "__main__":

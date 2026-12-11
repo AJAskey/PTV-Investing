@@ -451,6 +451,7 @@ def _write_scenarios_sheet(
     r = float(payload.get("interestRate") or 0.0) / 100.0
     q = float(payload.get("dividendYield") or 0.0) / 100.0
     iv = float(payload.get("volatility") or 0.0)
+    ticker = payload.get("symbol", underlying.get("symbol", ""))
     open_date = date.today()
 
     if logger:
@@ -541,6 +542,7 @@ def _write_scenarios_sheet(
                     ivm = ivm * 1.25
 
                 proj_price = calculate_option_price(
+                    ticker=ticker,
                     S=target_ul,
                     K=strike,
                     DTE=sell_dte,

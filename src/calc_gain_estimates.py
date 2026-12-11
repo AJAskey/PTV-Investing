@@ -1,21 +1,52 @@
+import json
+import math
+from pathlib import Path
+
+import talib
+
+import calc_ta
+import common
 import options_bs_calculator as oc
 import gen_logging
 
 if __name__ == "__main__":
     logger = gen_logging.setup_logging(logger_name="Calc_Gain_Estimates")
 
-    # 2026-12-09 18:30:29,188 - DEBUG - options_bs_calculator - Calculating option price:
-    # S=56.5455, K=49.0, DTE=7, r=0.04243, iv=0.19631, type=call, q=0.14248
+    config_path = Path(r"E:\Dev\PTV-Investing\Input\model-data.json")
+    with config_path.open("r", encoding="utf-8") as f:
+        config = json.load(f)
 
-    start_ul = 56.5455
-    daily_move = 0.250 * 5.0 / 7.0
-    strike = 49.0
-    start_dte = 5
-    end_dte = 0
-    r = 0.04243
-    ivm = 0.19631
-    opt = "call"
-    q = 0.14248
+    ticker = config["ticker"].strip()
+    start_ul = config["UL"]
+    strike = config["strike"]
+    start_dte = config["dte"]
+    end_dte = config.get("end_dte", 0)
+    r = config["rate"]
+    ivm = config["iv"]
+    q = config["q"]
+
+    roc_period = 30
+    history_path = Path(common.stockdata_path) / f"{ticker.lower()}_price_history.json"
+    history_df = calc_ta.load_price_history(history_path, symbol=ticker)
+    close = history_df["close"].to_numpy(dtype=float)
+
+    roc_30_series = talib.ROC(close, timeperiod=roc_period)
+    roc_30 = float(roc_30_series[-1])
+    if math.isnan(roc_30):
+        raise ValueError(
+            f"Not enough closing prices in {history_path} to calculate {roc_period}-day ROC "
+            f"(need at least {roc_period + 1}, got {len(close)})."
+        )
+
+    opt = "PUT" if roc_30 < 0 else "CALL"
+
+    # talib.ROC returns the total percentage change over the full period,
+    # so divide by roc_period to convert to an average daily move.
+    daily_move = (roc_30 / 100.0) / roc_period * start_ul
+    logger.info(
+        f"{ticker.upper()} {roc_period}-day ROC: {roc_30:+.2f}% -> "
+        f"auto-selected {opt}, daily move: {daily_move:+.4f}/day"
+    )
 
     entry_price = None
     prev_price = None
