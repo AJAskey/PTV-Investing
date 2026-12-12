@@ -15,7 +15,7 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 from openpyxl.worksheet.worksheet import Worksheet
 
 from options_bs_calculator import calculate_option_price
-import calc_ta
+import process_ta_data
 import stockdata
 import common
 
@@ -167,7 +167,8 @@ def _write_ta_data_sheet(
     ul_ticker: str,
     ta_json: Any,
 ) -> None:
-    """Write technical analysis summary values returned by `calc_ta.get_ta_data`."""
+    """Write technical analysis summary values returned by `process_ta_data.get_ta_data`."""
+
     ta_dict = ta_json if isinstance(ta_json, dict) else vars(ta_json)
 
     ws.append(["Indicator", "Value"])
@@ -565,7 +566,7 @@ def _write_scenarios_sheet(
 
                 if profit_pct is not None and profit_pct > 1.99 and ta_data is not None:
                     adx_14 = ta_data.latest_adx_14()
-                    di_14 = ta_data.latest_di14()
+                    di_14 = ta_data.latest_di14_uptrend()
                     roc_14 = ta_data.latest_roc_14()
                     if logger:
                         logger.info(
@@ -696,7 +697,7 @@ def convert_options_json_to_excel(
     price_history_path = (
         Path(common.stockdata_path) / f"{ul_ticker.strip().lower()}_price_history.json"
     )
-    ta_json = calc_ta.get_ta_data(price_history_path)
+    ta_json = process_ta_data.get_ta_data(price_history_path)
     ta_ws = wb.create_sheet("TA Data")
     _write_ta_data_sheet(ta_ws, ul_ticker, ta_json)
 

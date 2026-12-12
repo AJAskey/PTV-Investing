@@ -78,18 +78,21 @@ def calculate_option_price(
 def build_input_file(
     ticker: str, S: float, K: float, DTE: float, r: float, iv: float, q: float
 ):
-    """Builds an input file for the option pricing calculator."""
+    """Builds a JSON input file for the option pricing calculator (calc_gain_estimates.py)."""
     strike = int(K)
+    quote = '"'
     with open(
         common.input_path + "/" + f"{ticker}_{strike}_option_input.json", "w"
     ) as f:
-        f.write(f"ticker : {ticker}\n")
-        f.write(f"strike : {K}\n")
-        f.write(f"UL : {S}\n")
-        f.write(f"dte : {DTE}\n")
-        f.write(f"iv : {iv}\n")
-        f.write(f"rate : {r}\n")
-        f.write(f"q : {q}\n")
+        f.write("{\n")
+        f.write(f"{quote}ticker{quote} : {quote}{ticker}{quote},\n")
+        f.write(f"{quote}strike{quote} : {K},\n")
+        f.write(f"{quote}UL{quote} : {S},\n")
+        f.write(f"{quote}dte{quote} : {DTE},\n")
+        f.write(f"{quote}iv{quote} : {iv},\n")
+        f.write(f"{quote}rate{quote} : {r},\n")
+        f.write(f"{quote}q{quote} : {q}\n")
+        f.write("}\n")
 
 
 if __name__ == "__main__":

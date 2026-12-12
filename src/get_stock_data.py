@@ -3,9 +3,13 @@ from schwab_client import SchwabAPIError, SchwabClient, download_ticker_data
 import options_to_excel
 import gen_logging, common
 
+"""
+This module downloads stock data for a list of tickers and processes it for technical analysis.
+"""
+
 logger = gen_logging.setup_logging(logger_name="Get_STOCK_DATA")
 
-with open(f"{common.ptv_path}/Input/stocks.txt", "r") as file:
+with open(f"{common.ptv_path}/Input/stocks-small.txt", "r") as file:
     tickers = [line.strip() for line in file if line.strip()]
 
 client = SchwabClient(logger=logger)

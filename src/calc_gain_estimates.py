@@ -4,7 +4,7 @@ from pathlib import Path
 
 import talib
 
-import calc_ta
+import process_ta_data
 import common
 import options_bs_calculator as oc
 import gen_logging
@@ -12,12 +12,13 @@ import gen_logging
 if __name__ == "__main__":
     logger = gen_logging.setup_logging(logger_name="Calc_Gain_Estimates")
 
-    config_path = Path(r"E:\Dev\PTV-Investing\Input\model-data.json")
+    config_path = Path(r"E:\Dev\PTV-Investing\Input\NVDA_150_option_input.json")
     with config_path.open("r", encoding="utf-8") as f:
         config = json.load(f)
 
     ticker = config["ticker"].strip()
     start_ul = config["UL"]
+
     strike = config["strike"]
     start_dte = config["dte"]
     end_dte = config.get("end_dte", 0)
@@ -27,7 +28,7 @@ if __name__ == "__main__":
 
     roc_period = 30
     history_path = Path(common.stockdata_path) / f"{ticker.lower()}_price_history.json"
-    history_df = calc_ta.load_price_history(history_path, symbol=ticker)
+    history_df = process_ta_data.load_price_history(history_path, symbol=ticker)
     close = history_df["close"].to_numpy(dtype=float)
 
     roc_30_series = talib.ROC(close, timeperiod=roc_period)
@@ -65,26 +66,29 @@ if __name__ == "__main__":
     for day, dte in enumerate(range(start_dte, end_dte - 1, -1)):
         target_ul = start_ul + (day * daily_move)
 
-        proj_price = oc.calculate_option_price(
-            S=target_ul,
-            K=strike,
-            DTE=dte,
-            r=r,
-            iv=ivm,
-            option_type=opt,
-            q=q,
-        )
+        if target_ul > 0:
 
-        if entry_price is None:
-            entry_price = proj_price
+            proj_price = oc.calculate_option_price(
+                ticker=ticker,
+                S=target_ul,
+                K=strike,
+                DTE=dte,
+                r=r,
+                iv=ivm,
+                option_type=opt,
+                q=q,
+            )
 
-        day_chg = 0.0 if prev_price is None else proj_price - prev_price
-        total_pl = proj_price - entry_price
-        total_pct = (total_pl / entry_price * 100.0) if entry_price > 0 else 0.0
+            if entry_price is None:
+                entry_price = proj_price
 
-        logger.info(
-            f"{day:>3} | {dte:>3} | ${target_ul:>9.2f} | ${proj_price:>8.2f} | "
-            f"{day_chg:>+8.2f} | {total_pl:>+9.2f} | {total_pct:>+7.1f}%"
-        )
+            day_chg = 0.0 if prev_price is None else proj_price - prev_price
+            total_pl = proj_price - entry_price
+            total_pct = (total_pl / entry_price * 100.0) if entry_price > 0 else 0.0
 
-        prev_price = proj_price
+            logger.info(
+                f"{day:>3} | {dte:>3} | ${target_ul:>9.2f} | ${proj_price:>8.2f} | "
+                f"{day_chg:>+8.2f} | {total_pl:>+9.2f} | {total_pct:>+7.1f}%"
+            )
+
+            prev_price = proj_price

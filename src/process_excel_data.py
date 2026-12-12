@@ -5,6 +5,11 @@ import options_to_excel
 import gen_logging
 import common
 
+"""
+This module processes all *_options_chain.json files in the stockdata directory, converting them to Excel
+files in the analysis directory.    
+"""
+
 logger = gen_logging.setup_logging(logger_name="Process_EXCEL_DATA")
 
 client = SchwabClient(logger=logger)
