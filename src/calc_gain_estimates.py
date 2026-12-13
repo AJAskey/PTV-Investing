@@ -12,7 +12,7 @@ import gen_logging
 if __name__ == "__main__":
     logger = gen_logging.setup_logging(logger_name="Calc_Gain_Estimates")
 
-    config_path = Path(r"E:\Dev\PTV-Investing\Input\NVDA_150_option_input.json")
+    config_path = Path(r"E:\Dev\PTV-Investing\Input\QQQI_47_option_input.json")
     with config_path.open("r", encoding="utf-8") as f:
         config = json.load(f)
 
@@ -20,8 +20,8 @@ if __name__ == "__main__":
     start_ul = config["UL"]
 
     strike = config["strike"]
-    start_dte = config["dte"]
-    end_dte = config.get("end_dte", 0)
+    start_dte = int(config["dte"])
+    end_dte = int(config.get("end_dte", 0))
     r = config["rate"]
     ivm = config["iv"]
     q = config["q"]
@@ -59,16 +59,16 @@ if __name__ == "__main__":
     )
     logger.info(
         f"{'Day':>3} | {'DTE':>3} | {'Underlying':>10} | {'Opt Price':>9} | "
-        f"{'Day Chg':>8} | {'Total P/L':>9} | {'Total %':>8}"
+        f"{'Day Chg':>8} | {'Total P/L':>9} | {'Total %':>8} | "
+        f"{'Delta':>7} | {'Theta':>8}"
     )
-    logger.info("-" * 68)
+    logger.info("-" * 88)
 
     for day, dte in enumerate(range(start_dte, end_dte - 1, -1)):
         target_ul = start_ul + (day * daily_move)
 
         if target_ul > 0:
-
-            proj_price = oc.calculate_option_price(
+            metrics = oc.calculate_option_metrics(
                 ticker=ticker,
                 S=target_ul,
                 K=strike,
@@ -78,6 +78,7 @@ if __name__ == "__main__":
                 option_type=opt,
                 q=q,
             )
+            proj_price = metrics.price
 
             if entry_price is None:
                 entry_price = proj_price
@@ -88,7 +89,8 @@ if __name__ == "__main__":
 
             logger.info(
                 f"{day:>3} | {dte:>3} | ${target_ul:>9.2f} | ${proj_price:>8.2f} | "
-                f"{day_chg:>+8.2f} | {total_pl:>+9.2f} | {total_pct:>+7.1f}%"
+                f"{day_chg:>+8.2f} | {total_pl:>+9.2f} | {total_pct:>+7.1f}% | "
+                f"{metrics.delta:>+7.4f} | {metrics.theta:>+8.4f}"
             )
 
             prev_price = proj_price

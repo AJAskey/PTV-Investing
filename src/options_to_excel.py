@@ -544,7 +544,7 @@ def _write_scenarios_sheet(
 
                 proj_price = calculate_option_price(
                     ticker=ticker,
-                    S=target_ul,
+                    S=ul_price,
                     K=strike,
                     DTE=sell_dte,
                     r=r,

@@ -1,0 +1,7 @@
+PTV-Investing.net 
+High-performance option contracts (HP) 
+Stocks with ADX > 30 and DI- > DI+, will show only puts.
+Stocks with ADX > 30 and DI- < DI+, will show only calls.
+Only profits greater than 200% are shown. 
+HBAN  280121P00005000 : 2028-01-21 : 5.0 : Mark 0.13 : Sell UL 10.96 : Sell IV@sell 82.17% : Sell Date 2027-01-11 : Price 0.39 : 199.31%
+HIMS  280121P00003000 : 2028-01-21 : 3.0 : Mark 0.11 : Sell UL 11.07 : Sell IV@sell 127.22% : Sell Date 2027-01-11 : Price 0.41 : 270.82%
