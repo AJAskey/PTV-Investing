@@ -44,6 +44,7 @@ def calculate_option_metrics(
     iv: float,
     option_type: str = "call",
     q: float = 0.0,
+    symbol: str = "",
     logger: logging.Logger | None = None,
     write_input_file: bool = False,
 ) -> OptionMetrics:
@@ -71,7 +72,9 @@ def calculate_option_metrics(
         )
 
     if write_input_file and 10 < DTE <= 60:
-        build_input_file(ticker=ticker, S=S, K=K, DTE=DTE, r=r, iv=iv, q=q)
+        build_input_file(
+            ticker=ticker, S=S, K=K, DTE=DTE, r=r, iv=iv, q=q, symbol=symbol
+        )
 
     opt = option_type.lower()
     if opt not in ("call", "put"):
@@ -103,10 +106,18 @@ def calculate_option_metrics(
     if iv == 0:
         if opt == "call":
             price = max(0.0, disc_S - disc_K)
-            delta = exp_qT if disc_S > disc_K else (0.5 * exp_qT if disc_S == disc_K else 0.0)
+            delta = (
+                exp_qT
+                if disc_S > disc_K
+                else (0.5 * exp_qT if disc_S == disc_K else 0.0)
+            )
         else:
             price = max(0.0, disc_K - disc_S)
-            delta = -exp_qT if disc_S < disc_K else (-0.5 * exp_qT if disc_S == disc_K else 0.0)
+            delta = (
+                -exp_qT
+                if disc_S < disc_K
+                else (-0.5 * exp_qT if disc_S == disc_K else 0.0)
+            )
         return OptionMetrics(price=price, delta=delta, theta=0.0)
 
     sqrt_t = math.sqrt(T)
@@ -151,6 +162,7 @@ def calculate_option_price(
     r: float,
     iv: float,
     option_type: str = "call",
+    symbol: str = "",
     q: float = 0.0,
     logger: logging.Logger | None = None,
     write_input_file: bool = False,
@@ -165,6 +177,7 @@ def calculate_option_price(
         iv=iv,
         option_type=option_type,
         q=q,
+        symbol=symbol,
         logger=logger,
         write_input_file=write_input_file,
     )
@@ -172,11 +185,18 @@ def calculate_option_price(
 
 
 def build_input_file(
-    ticker: str, S: float, K: float, DTE: float, r: float, iv: float, q: float
+    ticker: str,
+    S: float,
+    K: float,
+    DTE: float,
+    r: float,
+    iv: float,
+    q: float,
+    symbol: str = "",
 ) -> Path:
     """Write a JSON input file for `calc_gain_estimates.py` and return its path."""
     strike_label = str(int(K)) if float(K).is_integer() else str(K)
-    output_path = Path(common.input_path) / f"{ticker}_{strike_label}_option_input.json"
+    output_path = Path(common.input_path) / f"{symbol}_option_input.json"
     payload = {
         "ticker": ticker,
         "strike": K,

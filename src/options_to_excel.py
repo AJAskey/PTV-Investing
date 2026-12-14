@@ -6,6 +6,7 @@ import argparse
 import json
 from datetime import date, timedelta
 from pathlib import Path
+import re
 from typing import Any
 
 from openpyxl import Workbook
@@ -436,6 +437,7 @@ def _write_scenarios_sheet(
     logger: Any = None,
     high_profit_file: Any = None,
     ta_data: stockdata.StockData | None = None,
+    write_input_file: bool = False,
 ) -> None:
     """Write a Black-Scholes scenario projection sheet for contracts with DTE >= min_dte and openInterest > min_open_interest."""
     ws.sheet_properties.tabColor = "FFFF00"
@@ -452,7 +454,7 @@ def _write_scenarios_sheet(
     r = float(payload.get("interestRate") or 0.0) / 100.0
     q = float(payload.get("dividendYield") or 0.0) / 100.0
     iv = float(payload.get("volatility") or 0.0)
-    ticker = payload.get("symbol", underlying.get("symbol", ""))
+    ticksym = payload.get("symbol", underlying.get("symbol", ""))
     open_date = date.today()
 
     if logger:
@@ -509,6 +511,8 @@ def _write_scenarios_sheet(
         strike = float(contract.get("strikePrice") or 0.0)
         mark = _get_contract_mark(contract)
         iv_pct = contract.get("volatility")
+        lng_name = contract.get("symbol", "")
+        file_name = "_".join(filter(None, str(lng_name).split(" ")))
 
         sell_dates: list[date] = []
         sell_dtes: list[int | None] = []
@@ -543,7 +547,7 @@ def _write_scenarios_sheet(
                     ivm = ivm * 1.25
 
                 proj_price = calculate_option_price(
-                    ticker=ticker,
+                    ticker=ticksym,
                     S=ul_price,
                     K=strike,
                     DTE=sell_dte,
@@ -551,7 +555,9 @@ def _write_scenarios_sheet(
                     iv=ivm,
                     option_type=opt,
                     q=q,
+                    symbol=file_name,
                     logger=logger,
+                    write_input_file=write_input_file,
                 )
                 profit = (proj_price - mark) if mark is not None else None
                 profit_pct = (
@@ -639,6 +645,7 @@ def convert_options_json_to_excel(
     output_path: str | Path,
     logger: logging.Logger | None = None,
     high_profit_file: TextIO | None = None,
+    write_input_file: bool = False,
 ) -> tuple[int, int]:
     """Read a Schwab options chain JSON file and write a formatted Excel workbook."""
     input_path = Path(input_path)
@@ -680,6 +687,7 @@ def convert_options_json_to_excel(
         logger=logger,
         high_profit_file=high_profit_file,
         ta_data=ta_data,
+        write_input_file=write_input_file,
     )
 
     put_scenarios_ws = wb.create_sheet("Put Scenarios")
@@ -692,6 +700,7 @@ def convert_options_json_to_excel(
         logger=logger,
         high_profit_file=high_profit_file,
         ta_data=ta_data,
+        write_input_file=write_input_file,
     )
 
     price_history_path = (

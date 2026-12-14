@@ -12,7 +12,9 @@ import gen_logging
 if __name__ == "__main__":
     logger = gen_logging.setup_logging(logger_name="Calc_Gain_Estimates")
 
-    config_path = Path(r"E:\Dev\PTV-Investing\Input\QQQI_47_option_input.json")
+    config_path = Path(
+        r"E:\Dev\PTV-Investing\Input\HYG_270219P00074000_option_input.json"
+    )
     with config_path.open("r", encoding="utf-8") as f:
         config = json.load(f)
 
@@ -25,25 +27,27 @@ if __name__ == "__main__":
     r = config["rate"]
     ivm = config["iv"]
     q = config["q"]
+    roc_30 = config.get("roc_30", 0)
 
     roc_period = 30
     history_path = Path(common.stockdata_path) / f"{ticker.lower()}_price_history.json"
     history_df = process_ta_data.load_price_history(history_path, symbol=ticker)
     close = history_df["close"].to_numpy(dtype=float)
 
-    roc_30_series = talib.ROC(close, timeperiod=roc_period)
-    roc_30 = float(roc_30_series[-1])
-    if math.isnan(roc_30):
-        raise ValueError(
-            f"Not enough closing prices in {history_path} to calculate {roc_period}-day ROC "
-            f"(need at least {roc_period + 1}, got {len(close)})."
-        )
+    if roc_30 == 0:
+        roc_30_series = talib.ROC(close, timeperiod=roc_period)
+        roc_30 = float(roc_30_series[-1])
+        if math.isnan(roc_30):
+            raise ValueError(
+                f"Not enough closing prices in {history_path} to calculate {roc_period}-day ROC "
+                f"(need at least {roc_period + 1}, got {len(close)})."
+            )
 
     opt = "PUT" if roc_30 < 0 else "CALL"
 
     # talib.ROC returns the total percentage change over the full period,
     # so divide by roc_period to convert to an average daily move.
-    daily_move = (roc_30 / 100.0) / roc_period * start_ul
+    daily_move = (roc_30 / 100.0) * 5.0 / 7.0 / roc_period * start_ul
     logger.info(
         f"{ticker.upper()} {roc_period}-day ROC: {roc_30:+.2f}% -> "
         f"auto-selected {opt}, daily move: {daily_move:+.4f}/day"

@@ -9,7 +9,7 @@ This module downloads stock data for a list of tickers and processes it for tech
 
 logger = gen_logging.setup_logging(logger_name="Get_STOCK_DATA")
 
-with open(f"{common.ptv_path}/Input/stocks-small.txt", "r") as file:
+with open(f"{common.ptv_path}/Input/stocks.txt", "r") as file:
     tickers = [line.strip() for line in file if line.strip()]
 
 client = SchwabClient(logger=logger)
@@ -48,7 +48,7 @@ with open(f"{common.subdata_path}/analysis/HP_file.txt", "a+") as high_profit_fi
         logger.info(f"Processing {ticker}")
 
         call_count, put_count = options_to_excel.convert_options_json_to_excel(
-            ticker, in_path, out_path, logger, high_profit_file
+            ticker, in_path, out_path, logger, high_profit_file, write_input_file=True
         )
         logger.info(
             f"Created {out_path} ({call_count} calls, {put_count} puts, {call_count + put_count} total contracts)."

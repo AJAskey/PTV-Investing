@@ -38,7 +38,12 @@ with open(f"{common.subdata_path}/analysis/HP_file.txt", "a+") as high_profit_fi
         ticker_lc = in_path.name.removesuffix("_options_chain.json").lower()
         logger.info(f"Converting {in_path} to {out_path}...")
         call_count, put_count = options_to_excel.convert_options_json_to_excel(
-            ticker_lc, in_path, out_path, logger, high_profit_file
+            ticker_lc,
+            in_path,
+            out_path,
+            logger,
+            high_profit_file,
+            write_input_file=True,
         )
         logger.info(
             f"Created {out_path} ({call_count} calls, {put_count} puts, {call_count + put_count} total contracts)."
