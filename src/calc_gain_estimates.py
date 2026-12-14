@@ -13,7 +13,7 @@ if __name__ == "__main__":
     logger = gen_logging.setup_logging(logger_name="Calc_Gain_Estimates")
 
     config_path = Path(
-        r"E:\Dev\PTV-Investing\Input\HYG_270219P00074000_option_input.json"
+        r"E:\Dev\PTV-Investing\data\HYG_270219P00074000_option_input.json"
     )
     with config_path.open("r", encoding="utf-8") as f:
         config = json.load(f)

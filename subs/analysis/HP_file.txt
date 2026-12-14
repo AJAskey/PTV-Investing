@@ -3,4 +3,5 @@ High-performance option contracts (HP)
 Stocks with ADX > 30 and DI- > DI+, will show only puts.
 Stocks with ADX > 30 and DI- < DI+, will show only calls.
 Only profits greater than 200% are shown. 
-HBAN  280121P00005000 : 2028-01-21 : 5.0 : Mark 0.13 : Sell UL 10.92 : Sell IV@sell 82.41% : Sell Date 2027-01-13 : Price 0.39 : 201.86%
+HBAN  280121P00005000 : 2028-01-21 : 5.0 : Mark 0.13 : Sell UL 10.96 : Sell IV@sell 84.64% : Sell Date 2027-01-13 : Price 0.42 : 225.38%
+HIMS  280121P00003000 : 2028-01-21 : 3.0 : Mark 0.16 : Sell UL 10.25 : Sell IV@sell 133.91% : Sell Date 2027-01-13 : Price 0.51 : 219.10%

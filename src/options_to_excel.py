@@ -511,6 +511,7 @@ def _write_scenarios_sheet(
         strike = float(contract.get("strikePrice") or 0.0)
         mark = _get_contract_mark(contract)
         iv_pct = contract.get("volatility")
+        oi = contract.get("openInterest")
         lng_name = contract.get("symbol", "")
         file_name = "_".join(filter(None, str(lng_name).split(" ")))
 
@@ -535,7 +536,7 @@ def _write_scenarios_sheet(
                 and ul_price > 0
                 and strike > 0
                 and iv_pct is not None
-                and float(iv_pct) >= 0
+                and float(iv_pct) > 8.0
             ):
                 ivm = iv_pct / 100.0
                 """ Assume longer-dated options are going in the direction desired, 
