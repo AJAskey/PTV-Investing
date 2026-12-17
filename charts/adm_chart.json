@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "symbol": "ADM",
+  "updated_at": "2026-12-17T23:01:06.003370Z",
+  "range": "ALL",
+  "toggles": {
+    "ema21": false,
+    "sma50": false,
+    "sma150": false,
+    "volMa65": true,
+    "priceLabels": false,
+    "zigzag": true
+  },
+  "zigzag_pct": 15.0,
+  "octave_box": null
+}

@@ -70,3 +70,50 @@ class ChartResponse(BaseModel):
     summary: SymbolSummary
     candles: List[Candle]
     indicators: ChartIndicators
+
+
+class OverlayTogglesModel(BaseModel):
+    ema21: bool = False
+    sma50: bool = False
+    sma150: bool = False
+    volMa65: bool = True
+    priceLabels: bool = False
+    zigzag: bool = False
+
+
+class OctaveBoxConfig(BaseModel):
+    start_date: str  # YYYY-MM-DD (left edge of initial box)
+    end_date: str  # YYYY-MM-DD (right edge of initial box)
+    low_price: float  # bottom edge of box
+    high_price: float  # top edge of box
+    divisions: int = 8  # 8 equal sections (7 interior lines)
+    duplicate_right: bool = True
+    show_diagonals: bool = True
+    grid_color: str = "#000000"
+    grid_width: float = 1.0
+    diagonal_color: str = "#9ca3af"
+    diagonal_width: float = 1.0
+
+
+class WaveLabel(BaseModel):
+    label: str  # "1", "2", "3", "4", "5", "A", "B", "C"
+    date: str  # YYYY-MM-DD
+    price: float
+
+
+class SavedChartState(BaseModel):
+    version: int = 1
+    symbol: str
+    updated_at: Optional[str] = None
+    range: str = "90D"
+    toggles: OverlayTogglesModel = OverlayTogglesModel()
+    zigzag_pct: float = 5.0
+    octave_box: Optional[OctaveBoxConfig] = None
+    wave_labels: List[WaveLabel] = []
+
+
+class SavedChartStateResponse(BaseModel):
+    exists: bool
+    filename: str
+    path: str
+    state: Optional[SavedChartState] = None

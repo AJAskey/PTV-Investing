@@ -13,10 +13,12 @@ if __name__ == "__main__":
     logger = gen_logging.setup_logging(logger_name="Calc_Gain_Estimates")
 
     config_path = Path(
-        r"E:\Dev\PTV-Investing\data\HYG_270219P00074000_option_input.json"
+        r"E:\Dev\PTV-Investing\Input\BUG_270416C00057000_option_input.json"
     )
     with config_path.open("r", encoding="utf-8") as f:
         config = json.load(f)
+
+    logger.info(f"Loaded config from {config_path}: {config}")
 
     ticker = config["ticker"].strip()
     start_ul = config["UL"]
@@ -77,6 +79,7 @@ if __name__ == "__main__":
                 S=target_ul,
                 K=strike,
                 DTE=dte,
+                chain_dte=dte,
                 r=r,
                 iv=ivm,
                 option_type=opt,

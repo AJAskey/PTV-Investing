@@ -33,7 +33,7 @@ def test_ema_basic():
 
 
 def test_local_schwab_aiq():
-    stockdata = Path(r"E:\Dev\PTV-Investing-main\stockdata")
+    stockdata = Path(__file__).resolve().parents[2] / "stockdata"
     if not (stockdata / "aiq_price_history.json").exists():
         return
     prov = SchwabLocalFileProvider(stockdata)

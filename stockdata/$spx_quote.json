@@ -1,0 +1,41 @@
+{
+  "$SPX": {
+    "assetMainType": "INDEX",
+    "realtime": true,
+    "ssid": 1819771877,
+    "symbol": "$SPX",
+    "fundamental": {
+      "avg10DaysVolume": 0.0,
+      "avg1YearVolume": 0.0,
+      "divAmount": 0.0,
+      "divFreq": 0,
+      "divPayAmount": 0.0,
+      "divYield": 0.0,
+      "eps": 0.0,
+      "fundLeverageFactor": 0.0,
+      "peRatio": 0.0
+    },
+    "quote": {
+      "52WeekHigh": 7844.52,
+      "52WeekLow": 6316.91,
+      "closePrice": 6974.08,
+      "highPrice": 7198.5,
+      "lastPrice": 7196.6,
+      "lowPrice": 7055.47,
+      "netChange": 222.52,
+      "netPercentChange": 3.19067174,
+      "openPrice": 7055.47,
+      "securityStatus": "Closed",
+      "totalVolume": 3750443428,
+      "tradeTime": 1797542400034
+    },
+    "reference": {
+      "description": "S & P 500 INDEX",
+      "exchange": "0",
+      "exchangeName": "Index",
+      "optionable": true,
+      "ethOptionEligible": true,
+      "hasBinaryOptions": false
+    }
+  }
+}

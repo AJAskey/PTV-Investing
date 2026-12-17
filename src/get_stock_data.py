@@ -1,7 +1,7 @@
 import time, os
 from schwab_client import SchwabAPIError, SchwabClient, download_ticker_data
 import options_to_excel
-import gen_logging, common
+import gen_logging, common, read_sc
 
 """
 This module downloads stock data for a list of tickers and processes it for technical analysis.
@@ -9,8 +9,16 @@ This module downloads stock data for a list of tickers and processes it for tech
 
 logger = gen_logging.setup_logging(logger_name="Get_STOCK_DATA")
 
-with open(f"{common.ptv_path}/Input/stocks.txt", "r") as file:
-    tickers = [line.strip() for line in file if line.strip()]
+# with open(f"{common.ptv_path}/Input/stocks.txt", "r") as file:
+#     tickers = [line.strip() for line in file if line.strip()]
+
+tickers = []
+tickers.append("$SPX")
+tickers.append("$NDX")
+t = read_sc.get_tickers()
+for ticker in t:
+    tickers.append(ticker)
+
 
 client = SchwabClient(logger=logger)
 

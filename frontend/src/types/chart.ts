@@ -65,3 +65,54 @@ export interface ChartResponse {
   candles: Candle[];
   indicators: ChartIndicators;
 }
+
+export type RangeKey = "90D" | "6M" | "1Y" | "ALL";
+
+export interface OverlayToggles {
+  ema21: boolean;
+  sma50: boolean;
+  sma150: boolean;
+  volMa65: boolean;
+  priceLabels: boolean;
+  zigzag: boolean;
+}
+
+export interface OctaveBoxConfig {
+  start_date: string;
+  end_date: string;
+  low_price: number;
+  high_price: number;
+  divisions: number;
+  duplicate_right: boolean;
+  show_diagonals: boolean;
+  grid_color: string;
+  grid_width: number;
+  diagonal_color: string;
+  diagonal_width: number;
+}
+
+export type WaveLabelCode = "1" | "2" | "3" | "4" | "5" | "A" | "B" | "C";
+
+export interface WaveLabel {
+  label: string;
+  date: string;
+  price: number;
+}
+
+export interface SavedChartState {
+  version: number;
+  symbol: string;
+  updated_at?: string | null;
+  range: RangeKey;
+  toggles: OverlayToggles;
+  zigzag_pct?: number;
+  octave_box: OctaveBoxConfig | null;
+  wave_labels?: WaveLabel[];
+}
+
+export interface SavedChartStateResponse {
+  exists: boolean;
+  filename: string;
+  path: string;
+  state: SavedChartState | null;
+}

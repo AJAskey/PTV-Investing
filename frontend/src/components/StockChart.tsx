@@ -16,22 +16,40 @@ import {
   type SeriesMarker,
   type Time,
 } from "lightweight-charts";
-import type { ChartResponse } from "@/types/chart";
+import type {
+  ChartResponse,
+  OctaveBoxConfig,
+  OverlayToggles,
+  RangeKey,
+  WaveLabel,
+  WaveLabelCode,
+} from "@/types/chart";
+import { OctaveBoxPrimitive, findNearestBarIndex } from "./OctaveBoxPrimitive";
+import { WaveLabelsPrimitive } from "./WaveLabelsPrimitive";
+import { computeZigZag } from "@/lib/zigzag";
 
-export type RangeKey = "90D" | "6M" | "1Y" | "ALL";
-
-export interface OverlayToggles {
-  ema21: boolean;
-  sma50: boolean;
-  sma150: boolean;
-  volMa65: boolean;
-  priceLabels: boolean;
-}
+export type { OverlayToggles, RangeKey };
 
 interface StockChartProps {
   data: ChartResponse;
   toggles: OverlayToggles;
+  zigzagPct: number;
   range: RangeKey;
+  octaveBox: OctaveBoxConfig | null;
+  drawMode: boolean;
+  onBoxCreated: (box: OctaveBoxConfig) => void;
+  onCancelDraw: () => void;
+  waveLabels: WaveLabel[];
+  placingWaveLabel: WaveLabelCode | null;
+  onWaveLabelPlaced: (label: WaveLabel) => void;
+  onCancelWaveLabel: () => void;
+}
+
+interface DragRect {
+  startX: number;
+  startY: number;
+  currentX: number;
+  currentY: number;
 }
 
 interface HoverReadout {
@@ -50,7 +68,20 @@ interface HoverReadout {
 const UP_COLOR = "#1f7a3d"; // Crisp StockCharts-style green
 const DOWN_COLOR = "#e06010"; // Crisp StockCharts-style orange
 
-export default function StockChart({ data, toggles, range }: StockChartProps) {
+export default function StockChart({
+  data,
+  toggles,
+  zigzagPct,
+  range,
+  octaveBox,
+  drawMode,
+  onBoxCreated,
+  onCancelDraw,
+  waveLabels,
+  placingWaveLabel,
+  onWaveLabelPlaced,
+  onCancelWaveLabel,
+}: StockChartProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const chartRef = useRef<IChartApi | null>(null);
 
@@ -60,9 +91,13 @@ export default function StockChart({ data, toggles, range }: StockChartProps) {
   const ema21SeriesRef = useRef<ISeriesApi<"Line"> | null>(null);
   const sma50SeriesRef = useRef<ISeriesApi<"Line"> | null>(null);
   const sma150SeriesRef = useRef<ISeriesApi<"Line"> | null>(null);
+  const zigzagSeriesRef = useRef<ISeriesApi<"Line"> | null>(null);
   const markersRef = useRef<ISeriesMarkersPluginApi<Time> | null>(null);
+  const octavePrimitiveRef = useRef<OctaveBoxPrimitive | null>(null);
+  const waveLabelsPrimitiveRef = useRef<WaveLabelsPrimitive | null>(null);
 
   const [hover, setHover] = useState<HoverReadout | null>(null);
+  const [dragRect, setDragRect] = useState<DragRect | null>(null);
 
   // Fast date lookups for hover legend
   const lookups = useMemo(() => {
@@ -201,6 +236,19 @@ export default function StockChart({ data, toggles, range }: StockChartProps) {
       1
     );
 
+    const zigzagSeries = chart.addSeries(
+      LineSeries,
+      {
+        color: "#16a34a",
+        lineWidth: 3,
+        lineStyle: LineStyle.Solid,
+        priceLineVisible: false,
+        lastValueVisible: false,
+        crosshairMarkerVisible: false,
+      },
+      1
+    );
+
     // Proportions matching StockCharts reference: ~23% Volume on top, ~77% Price below
     const panes = chart.panes();
     if (panes.length >= 2) {
@@ -209,6 +257,10 @@ export default function StockChart({ data, toggles, range }: StockChartProps) {
     }
 
     const markersPlugin = createSeriesMarkers(priceSeries, []);
+    const octavePrimitive = new OctaveBoxPrimitive();
+    const waveLabelsPrimitive = new WaveLabelsPrimitive();
+    priceSeries.attachPrimitive(octavePrimitive);
+    priceSeries.attachPrimitive(waveLabelsPrimitive);
 
     chartRef.current = chart;
     volSeriesRef.current = volSeries;
@@ -217,11 +269,18 @@ export default function StockChart({ data, toggles, range }: StockChartProps) {
     ema21SeriesRef.current = ema21Series;
     sma50SeriesRef.current = sma50Series;
     sma150SeriesRef.current = sma150Series;
+    zigzagSeriesRef.current = zigzagSeries;
     markersRef.current = markersPlugin;
+    octavePrimitiveRef.current = octavePrimitive;
+    waveLabelsPrimitiveRef.current = waveLabelsPrimitive;
 
     return () => {
+      priceSeries.detachPrimitive(octavePrimitive);
+      priceSeries.detachPrimitive(waveLabelsPrimitive);
       chart.remove();
       chartRef.current = null;
+      octavePrimitiveRef.current = null;
+      waveLabelsPrimitiveRef.current = null;
     };
   }, []);
 
@@ -300,6 +359,7 @@ export default function StockChart({ data, toggles, range }: StockChartProps) {
     sma50SeriesRef.current?.applyOptions({ visible: toggles.sma50 });
     sma150SeriesRef.current?.applyOptions({ visible: toggles.sma150 });
     volMaSeriesRef.current?.applyOptions({ visible: toggles.volMa65 });
+    zigzagSeriesRef.current?.applyOptions({ visible: toggles.zigzag });
 
     if (markersRef.current) {
       if (toggles.priceLabels) {
@@ -317,6 +377,13 @@ export default function StockChart({ data, toggles, range }: StockChartProps) {
       }
     }
   }, [toggles, data]);
+
+  // 4b. Compute & update ZigZag overlay whenever candles or threshold % change
+  useEffect(() => {
+    if (!zigzagSeriesRef.current) return;
+    const pts = computeZigZag(data.candles, zigzagPct);
+    zigzagSeriesRef.current.setData(pts.map((p) => ({ time: p.time, value: p.value })));
+  }, [data.candles, zigzagPct]);
 
   // 5. Apply visible range (default: last 90 trading days)
   useEffect(() => {
@@ -338,9 +405,205 @@ export default function StockChart({ data, toggles, range }: StockChartProps) {
     const fromIdx = Math.max(0, total - count);
     chart.timeScale().setVisibleLogicalRange({
       from: fromIdx,
-      to: total + 2,
+      to: total + 4,
     });
   }, [data, range]);
+
+  // 6. Sync Octave Box primitive & ensure right-side future space is reachable
+  useEffect(() => {
+    const chart = chartRef.current;
+    octavePrimitiveRef.current?.setData(data.candles, octaveBox);
+    if (!chart || data.candles.length === 0) return;
+
+    if (!octaveBox) {
+      chart.timeScale().applyOptions({ rightOffset: 4 });
+      return;
+    }
+
+    const idxA = findNearestBarIndex(data.candles, octaveBox.start_date);
+    const idxB = findNearestBarIndex(data.candles, octaveBox.end_date);
+    if (idxA === -1 || idxB === -1) return;
+
+    const leftIdx = Math.min(idxA, idxB);
+    const rightIdx = Math.max(idxA, idxB);
+    const span = rightIdx - leftIdx;
+    const futureEndIdx = octaveBox.duplicate_right ? rightIdx + span : rightIdx;
+    const extraPastLast = Math.max(4, futureEndIdx - (data.candles.length - 1) + 8);
+
+    chart.timeScale().applyOptions({ rightOffset: extraPastLast });
+
+    const vis = chart.timeScale().getVisibleLogicalRange();
+    if (vis && (futureEndIdx + 4 > vis.to || leftIdx - 3 < vis.from)) {
+      chart.timeScale().setVisibleLogicalRange({
+        from: Math.min(vis.from, Math.max(0, leftIdx - 4)),
+        to: Math.max(vis.to, futureEndIdx + 6),
+      });
+    }
+  }, [data, octaveBox]);
+
+  // 6b. Sync Elliott Wave labels primitive
+  useEffect(() => {
+    waveLabelsPrimitiveRef.current?.setData(data.candles, waveLabels);
+  }, [data.candles, waveLabels]);
+
+  // 6c. Click-to-place Elliott Wave label on Pane 1 (Price Pane)
+  useEffect(() => {
+    const chart = chartRef.current;
+    const priceSeries = priceSeriesRef.current;
+    if (!chart || !priceSeries || !placingWaveLabel) return;
+
+    const onClick = (param: {
+      point?: { x: number; y: number };
+      paneIndex?: number;
+      logical?: number;
+      time?: Time;
+    }) => {
+      if (!param.point || data.candles.length === 0) return;
+      // Only place on the Price pane (Pane 1)
+      if (param.paneIndex !== undefined && param.paneIndex !== 1) return;
+
+      const price = priceSeries.coordinateToPrice(param.point.y);
+      if (price === null || !Number.isFinite(price)) return;
+
+      let dateStr: string | null = null;
+      if (typeof param.time === "string") {
+        dateStr = param.time;
+      } else if (typeof param.logical === "number") {
+        const idx = Math.max(
+          0,
+          Math.min(data.candles.length - 1, Math.round(param.logical))
+        );
+        dateStr = data.candles[idx]?.time ?? null;
+      }
+      if (!dateStr) return;
+
+      onWaveLabelPlaced({
+        label: placingWaveLabel,
+        date: dateStr,
+        price: Number(price.toFixed(2)),
+      });
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onCancelWaveLabel();
+      }
+    };
+
+    chart.subscribeClick(onClick);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      chart.unsubscribeClick(onClick);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [data.candles, placingWaveLabel, onWaveLabelPlaced, onCancelWaveLabel]);
+
+  // 7. Escape cancels Draw Box mode
+  useEffect(() => {
+    if (!drawMode) {
+      setDragRect(null);
+      return;
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setDragRect(null);
+        onCancelDraw();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [drawMode, onCancelDraw]);
+
+  const handleDrawMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!drawMode || e.button !== 0) return;
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    setDragRect({ startX: x, startY: y, currentX: x, currentY: y });
+  };
+
+  const handleDrawMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!drawMode || !dragRect) return;
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    setDragRect((prev) =>
+      prev
+        ? { ...prev, currentX: e.clientX - rect.left, currentY: e.clientY - rect.top }
+        : null
+    );
+  };
+
+  const handleDrawMouseUp = () => {
+    if (!drawMode || !dragRect) return;
+    const chart = chartRef.current;
+    const finished = dragRect;
+    setDragRect(null);
+
+    if (!chart || data.candles.length < 2) {
+      onCancelDraw();
+      return;
+    }
+
+    const dragWidth = Math.abs(finished.currentX - finished.startX);
+    if (dragWidth < 8) {
+      return;
+    }
+
+    const timeScale = chart.timeScale();
+    const xMin = Math.min(finished.startX, finished.currentX);
+    const xMax = Math.max(finished.startX, finished.currentX);
+
+    const rawA = timeScale.coordinateToLogical(xMin);
+    const rawB = timeScale.coordinateToLogical(xMax);
+    if (rawA === null || rawB === null) {
+      onCancelDraw();
+      return;
+    }
+
+    const lastIdx = data.candles.length - 1;
+    const minIdx = Math.max(0, Math.min(lastIdx, Math.round(Math.min(rawA, rawB))));
+    const maxIdx = Math.max(0, Math.min(lastIdx, Math.round(Math.max(rawA, rawB))));
+    if (maxIdx <= minIdx) {
+      onCancelDraw();
+      return;
+    }
+
+    // Snap to the true lowest low and highest high inside the drawn rectangle
+    let lowIdx = minIdx;
+    let highIdx = minIdx;
+    let lowPrice = data.candles[minIdx].low;
+    let highPrice = data.candles[minIdx].high;
+
+    for (let i = minIdx; i <= maxIdx; i++) {
+      const c = data.candles[i];
+      if (c.low < lowPrice) {
+        lowPrice = c.low;
+        lowIdx = i;
+      }
+      if (c.high > highPrice) {
+        highPrice = c.high;
+        highIdx = i;
+      }
+    }
+
+    const startIdx = lowIdx === highIdx ? minIdx : Math.min(lowIdx, highIdx);
+    const endIdx = lowIdx === highIdx ? maxIdx : Math.max(lowIdx, highIdx);
+
+    onBoxCreated({
+      start_date: data.candles[startIdx].time,
+      end_date: data.candles[endIdx].time,
+      low_price: Number(lowPrice.toFixed(2)),
+      high_price: Number(highPrice.toFixed(2)),
+      divisions: octaveBox?.divisions ?? 8,
+      duplicate_right: octaveBox?.duplicate_right ?? true,
+      show_diagonals: octaveBox?.show_diagonals ?? true,
+      grid_color: octaveBox?.grid_color ?? "#000000",
+      grid_width: octaveBox?.grid_width ?? 1,
+      diagonal_color: octaveBox?.diagonal_color ?? "#9ca3af",
+      diagonal_width: octaveBox?.diagonal_width ?? 1,
+    });
+  };
 
   const active = hover ?? latestReadout;
 
@@ -384,10 +647,49 @@ export default function StockChart({ data, toggles, range }: StockChartProps) {
               &mdash; MA(150) {active.sma150.toFixed(2)}
             </span>
           )}
+          {toggles.zigzag && (
+            <span className="legend-item" style={{ color: "#16a34a", fontWeight: 700 }}>
+              &mdash; ZigZag({zigzagPct}%)
+            </span>
+          )}
         </div>
       )}
 
-      <div ref={containerRef} className="chart-canvas-host" />
+      <div
+        ref={containerRef}
+        className={`chart-canvas-host ${placingWaveLabel ? "placing-wave" : ""}`}
+      />
+
+      {placingWaveLabel && !drawMode && (
+        <div className="draw-banner">
+          Click on the price chart to place &ldquo;{placingWaveLabel}&rdquo; &bull; Esc to cancel
+        </div>
+      )}
+
+      {/* Interactive Draw-Box Overlay */}
+      {drawMode && (
+        <div
+          className="draw-overlay"
+          onMouseDown={handleDrawMouseDown}
+          onMouseMove={handleDrawMouseMove}
+          onMouseUp={handleDrawMouseUp}
+        >
+          <div className="draw-banner">
+            Click and drag a rectangle around a swing range (snaps to lowest low &amp; highest high) &bull; Esc to cancel
+          </div>
+          {dragRect && (
+            <div
+              className="draw-preview-rect"
+              style={{
+                left: Math.min(dragRect.startX, dragRect.currentX),
+                top: Math.min(dragRect.startY, dragRect.currentY),
+                width: Math.abs(dragRect.currentX - dragRect.startX),
+                height: Math.abs(dragRect.currentY - dragRect.startY),
+              }}
+            />
+          )}
+        </div>
+      )}
     </div>
   );
 }

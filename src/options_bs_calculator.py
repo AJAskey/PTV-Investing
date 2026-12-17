@@ -40,6 +40,7 @@ def calculate_option_metrics(
     S: float,
     K: float,
     DTE: float,
+    chain_dte: float | None,
     r: float,
     iv: float,
     option_type: str = "call",
@@ -73,7 +74,7 @@ def calculate_option_metrics(
 
     if write_input_file and 10 < DTE <= 60:
         build_input_file(
-            ticker=ticker, S=S, K=K, DTE=DTE, r=r, iv=iv, q=q, symbol=symbol
+            ticker=ticker, S=S, K=K, DTE=chain_dte, r=r, iv=iv, q=q, symbol=symbol
         )
 
     opt = option_type.lower()
@@ -159,6 +160,7 @@ def calculate_option_price(
     S: float,
     K: float,
     DTE: float,
+    chain_dte: float | None,
     r: float,
     iv: float,
     option_type: str = "call",
@@ -173,6 +175,7 @@ def calculate_option_price(
         S=S,
         K=K,
         DTE=DTE,
+        chain_dte=chain_dte,
         r=r,
         iv=iv,
         option_type=option_type,
@@ -199,6 +202,7 @@ def build_input_file(
     output_path = Path(common.input_path) / f"{symbol}_option_input.json"
     payload = {
         "ticker": ticker,
+        "symbol": symbol,
         "strike": K,
         "UL": S,
         "dte": DTE,

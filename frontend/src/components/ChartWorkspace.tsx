@@ -1,8 +1,20 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import StockChart, { type OverlayToggles, type RangeKey } from "./StockChart";
-import type { ChartResponse, SymbolListItem } from "@/types/chart";
+import StockChart from "./StockChart";
+import type {
+  ChartResponse,
+  OctaveBoxConfig,
+  OverlayToggles,
+  RangeKey,
+  SavedChartState,
+  SavedChartStateResponse,
+  SymbolListItem,
+  WaveLabel,
+  WaveLabelCode,
+} from "@/types/chart";
+
+const WAVE_CODES: WaveLabelCode[] = ["1", "2", "3", "4", "5", "A", "B", "C"];
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "http://127.0.0.1:8000";
 
@@ -35,9 +47,23 @@ export default function ChartWorkspace() {
     sma150: false,
     volMa65: true,
     priceLabels: false,
+    zigzag: false,
   });
 
+  const [zigzagPctInput, setZigzagPctInput] = useState<string>("5");
+  const zigzagPct = useMemo(() => {
+    const parsed = parseFloat(zigzagPctInput);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 5;
+  }, [zigzagPctInput]);
+
   const [range, setRange] = useState<RangeKey>("90D");
+  const [octaveBox, setOctaveBox] = useState<OctaveBoxConfig | null>(null);
+  const [drawMode, setDrawMode] = useState(false);
+  const [waveLabels, setWaveLabels] = useState<WaveLabel[]>([]);
+  const [placingWaveLabel, setPlacingWaveLabel] = useState<WaveLabelCode | null>(null);
+  const [saveStatus, setSaveStatus] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [hasSavedFile, setHasSavedFile] = useState(false);
 
   // Load symbol list from local Schwab stockdata directory
   useEffect(() => {
@@ -67,20 +93,62 @@ export default function ChartWorkspace() {
     };
   }, []);
 
-  // Load selected symbol chart data
+  const applySavedState = useCallback((res: SavedChartStateResponse) => {
+    setHasSavedFile(res.exists);
+    if (res.exists && res.state) {
+      setToggles({
+        ema21: Boolean(res.state.toggles.ema21),
+        sma50: Boolean(res.state.toggles.sma50),
+        sma150: Boolean(res.state.toggles.sma150),
+        volMa65: Boolean(res.state.toggles.volMa65),
+        priceLabels: Boolean(res.state.toggles.priceLabels),
+        zigzag: Boolean(res.state.toggles.zigzag),
+      });
+      if (typeof res.state.zigzag_pct === "number" && res.state.zigzag_pct > 0) {
+        setZigzagPctInput(String(res.state.zigzag_pct));
+      }
+      const r = res.state.range;
+      if (r === "90D" || r === "6M" || r === "1Y" || r === "ALL") {
+        setRange(r);
+      }
+      setOctaveBox(res.state.octave_box ?? null);
+      setWaveLabels(res.state.wave_labels ?? []);
+      setSaveStatus(`Loaded ${res.filename}`);
+    } else {
+      setOctaveBox(null);
+      setWaveLabels([]);
+      setSaveStatus(null);
+    }
+  }, []);
+
+  // Load selected symbol chart data + saved chart JSON (if any)
   useEffect(() => {
     if (!selectedSymbol) return;
     let active = true;
     setLoadingChart(true);
     setError(null);
-    fetch(`${API_BASE}/api/chart/${encodeURIComponent(selectedSymbol)}`)
-      .then((res) => {
+    setDrawMode(false);
+    setPlacingWaveLabel(null);
+
+    Promise.all([
+      fetch(`${API_BASE}/api/chart/${encodeURIComponent(selectedSymbol)}`).then((res) => {
         if (!res.ok) throw new Error(`Could not load ${selectedSymbol} (${res.status})`);
         return res.json() as Promise<ChartResponse>;
-      })
-      .then((payload) => {
+      }),
+      fetch(`${API_BASE}/api/charts/${encodeURIComponent(selectedSymbol)}/state`)
+        .then((res) => (res.ok ? (res.json() as Promise<SavedChartStateResponse>) : null))
+        .catch(() => null),
+    ])
+      .then(([payload, saved]) => {
         if (!active) return;
         setChartData(payload);
+        if (saved) {
+          applySavedState(saved);
+        } else {
+          setHasSavedFile(false);
+          setOctaveBox(null);
+          setSaveStatus(null);
+        }
         setLoadingChart(false);
       })
       .catch((err: unknown) => {
@@ -91,7 +159,89 @@ export default function ChartWorkspace() {
     return () => {
       active = false;
     };
-  }, [selectedSymbol]);
+  }, [selectedSymbol, applySavedState]);
+
+  const handleSaveState = async () => {
+    if (!selectedSymbol) return;
+    setSaving(true);
+    setSaveStatus(null);
+    try {
+      const payload: SavedChartState = {
+        version: 1,
+        symbol: selectedSymbol.toUpperCase(),
+        range,
+        toggles,
+        zigzag_pct: zigzagPct,
+        octave_box: octaveBox,
+        wave_labels: waveLabels,
+      };
+      const res = await fetch(
+        `${API_BASE}/api/charts/${encodeURIComponent(selectedSymbol)}/state`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        }
+      );
+      if (!res.ok) {
+        const msg = await res.text();
+        throw new Error(`Save failed (${res.status}): ${msg}`);
+      }
+      const saved = (await res.json()) as SavedChartStateResponse;
+      setHasSavedFile(saved.exists);
+      setSaveStatus(`Saved ${saved.filename}`);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Failed to save chart JSON.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleReloadState = async () => {
+    if (!selectedSymbol) return;
+    setError(null);
+    try {
+      const res = await fetch(
+        `${API_BASE}/api/charts/${encodeURIComponent(selectedSymbol)}/state`
+      );
+      if (!res.ok) {
+        const msg = await res.text();
+        throw new Error(`Reload failed (${res.status}): ${msg}`);
+      }
+      const saved = (await res.json()) as SavedChartStateResponse;
+      applySavedState(saved);
+      if (!saved.exists) {
+        setSaveStatus(`No ${saved.filename} found`);
+      }
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Failed to reload chart JSON.");
+    }
+  };
+
+  const handleBoxCreated = useCallback((box: OctaveBoxConfig) => {
+    setOctaveBox(box);
+    setDrawMode(false);
+    setSaveStatus("Unsaved changes");
+  }, []);
+
+  const handleCancelDraw = useCallback(() => {
+    setDrawMode(false);
+  }, []);
+
+  const handleWaveLabelPlaced = useCallback((item: WaveLabel) => {
+    setWaveLabels((prev) => [...prev, item]);
+    setPlacingWaveLabel(null);
+    setSaveStatus("Unsaved changes");
+  }, []);
+
+  const handleCancelWaveLabel = useCallback(() => {
+    setPlacingWaveLabel(null);
+  }, []);
+
+  const updateBox = (patch: Partial<OctaveBoxConfig>) => {
+    setOctaveBox((prev) => (prev ? { ...prev, ...patch } : prev));
+    setSaveStatus("Unsaved changes");
+  };
 
   const filteredSymbols = useMemo(() => {
     const q = filter.trim().toLowerCase();
@@ -284,6 +434,147 @@ export default function ChartWorkspace() {
             >
               Price Labels
             </button>
+            <div className="zigzag-control">
+              <button
+                type="button"
+                className={`tb-btn ${toggles.zigzag ? "on-zigzag" : ""}`}
+                onClick={() => toggle("zigzag")}
+              >
+                ZigZag
+              </button>
+              <input
+                type="number"
+                className="zigzag-pct-input"
+                min="0.1"
+                max="99"
+                step="0.5"
+                value={zigzagPctInput}
+                onChange={(e) => setZigzagPctInput(e.target.value)}
+                aria-label="ZigZag percentage"
+                title="ZigZag reversal percentage (e.g. 5, 10, 30)"
+              />
+              <span className="zigzag-pct-unit">%</span>
+            </div>
+          </div>
+
+          <div className="toolbar-group">
+            <span className="tb-label">Octave Grid:</span>
+            <button
+              type="button"
+              className={`tb-btn ${drawMode ? "on-draw" : ""}`}
+              onClick={() => {
+                setPlacingWaveLabel(null);
+                setDrawMode((prev) => !prev);
+              }}
+            >
+              {drawMode ? "Cancel Draw" : "Draw Box"}
+            </button>
+            {octaveBox && (
+              <>
+                <button
+                  type="button"
+                  className={`tb-btn ${octaveBox.show_diagonals ? "on-neutral" : ""}`}
+                  onClick={() => updateBox({ show_diagonals: !octaveBox.show_diagonals })}
+                >
+                  Diagonals
+                </button>
+                <button
+                  type="button"
+                  className={`tb-btn ${octaveBox.duplicate_right ? "on-neutral" : ""}`}
+                  onClick={() => updateBox({ duplicate_right: !octaveBox.duplicate_right })}
+                >
+                  Future Box
+                </button>
+                <button
+                  type="button"
+                  className="tb-btn"
+                  onClick={() => {
+                    setOctaveBox(null);
+                    setSaveStatus("Box cleared (unsaved)");
+                  }}
+                >
+                  Clear
+                </button>
+              </>
+            )}
+          </div>
+
+          <div className="toolbar-group">
+            <span className="tb-label">Waves:</span>
+            <div className="wave-btn-strip">
+              {WAVE_CODES.map((code) => {
+                const isCorr = code === "A" || code === "B" || code === "C";
+                const isActive = placingWaveLabel === code;
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    className={`tb-btn wave-btn ${isCorr ? "wave-corr" : "wave-imp"} ${
+                      isActive ? "on-wave" : ""
+                    }`}
+                    onClick={() => {
+                      setDrawMode(false);
+                      setPlacingWaveLabel((prev) => (prev === code ? null : code));
+                    }}
+                    title={`Click then click on chart to place "${code}"`}
+                  >
+                    {code}
+                  </button>
+                );
+              })}
+            </div>
+            {waveLabels.length > 0 && (
+              <>
+                <button
+                  type="button"
+                  className="tb-btn"
+                  onClick={() => {
+                    setWaveLabels((prev) => prev.slice(0, -1));
+                    setSaveStatus("Unsaved changes");
+                  }}
+                  title="Remove last placed wave label"
+                >
+                  Undo
+                </button>
+                <button
+                  type="button"
+                  className="tb-btn"
+                  onClick={() => {
+                    setWaveLabels([]);
+                    setSaveStatus("Waves cleared (unsaved)");
+                  }}
+                  title="Remove all wave labels"
+                >
+                  Clear Waves
+                </button>
+              </>
+            )}
+          </div>
+
+          <div className="toolbar-group">
+            <span className="tb-label">Chart File:</span>
+            <button
+              type="button"
+              className="tb-btn tb-btn-save"
+              disabled={saving || !selectedSymbol}
+              onClick={handleSaveState}
+            >
+              {saving ? "Saving..." : "Save JSON"}
+            </button>
+            <button
+              type="button"
+              className="tb-btn"
+              disabled={!selectedSymbol}
+              onClick={handleReloadState}
+              title={`Reload ${selectedSymbol.toLowerCase()}_chart.json from charts/`}
+            >
+              Reload JSON
+            </button>
+            {saveStatus && (
+              <span className={`save-status ${hasSavedFile ? "saved" : ""}`}>
+                {saveStatus}
+              </span>
+            )}
           </div>
 
           <div className="toolbar-group toolbar-right">
@@ -301,11 +592,92 @@ export default function ChartWorkspace() {
           </div>
         </section>
 
+        {/* COMPACT OCTAVE BOX ANCHOR INSPECTOR (editable live or via JSON) */}
+        {octaveBox && (
+          <section className="box-inspector">
+            <span className="tb-label">Box Anchors:</span>
+            <label className="box-field">
+              <span>Start</span>
+              <input
+                type="text"
+                value={octaveBox.start_date}
+                onChange={(e) => updateBox({ start_date: e.target.value })}
+                placeholder="YYYY-MM-DD"
+              />
+            </label>
+            <label className="box-field">
+              <span>End</span>
+              <input
+                type="text"
+                value={octaveBox.end_date}
+                onChange={(e) => updateBox({ end_date: e.target.value })}
+                placeholder="YYYY-MM-DD"
+              />
+            </label>
+            <label className="box-field box-field-num">
+              <span>Low</span>
+              <input
+                type="number"
+                step="0.01"
+                value={octaveBox.low_price}
+                onChange={(e) => {
+                  const v = parseFloat(e.target.value);
+                  if (!Number.isNaN(v)) updateBox({ low_price: v });
+                }}
+              />
+            </label>
+            <label className="box-field box-field-num">
+              <span>High</span>
+              <input
+                type="number"
+                step="0.01"
+                value={octaveBox.high_price}
+                onChange={(e) => {
+                  const v = parseFloat(e.target.value);
+                  if (!Number.isNaN(v)) updateBox({ high_price: v });
+                }}
+              />
+            </label>
+            <label className="box-field box-field-sm">
+              <span>Line px</span>
+              <input
+                type="number"
+                min="0.5"
+                max="4"
+                step="0.25"
+                value={octaveBox.grid_width}
+                onChange={(e) => {
+                  const v = parseFloat(e.target.value);
+                  if (!Number.isNaN(v) && v >= 0.5 && v <= 4) updateBox({ grid_width: v });
+                }}
+              />
+            </label>
+            <span className="box-hint">
+              1/8 octave grid &bull; Saved to <code>charts/{selectedSymbol.toLowerCase()}_chart.json</code>
+            </span>
+          </section>
+        )}
+
         {/* CHART BODY */}
         <section className="chart-body">
           {error && <div className="error-banner">{error}</div>}
           {loadingChart && !chartData && <div className="loading-msg">Loading OHLC bars...</div>}
-          {chartData && <StockChart data={chartData} toggles={toggles} range={range} />}
+          {chartData && (
+            <StockChart
+              data={chartData}
+              toggles={toggles}
+              zigzagPct={zigzagPct}
+              range={range}
+              octaveBox={octaveBox}
+              drawMode={drawMode}
+              onBoxCreated={handleBoxCreated}
+              onCancelDraw={handleCancelDraw}
+              waveLabels={waveLabels}
+              placingWaveLabel={placingWaveLabel}
+              onWaveLabelPlaced={handleWaveLabelPlaced}
+              onCancelWaveLabel={handleCancelWaveLabel}
+            />
+          )}
         </section>
       </main>
     </div>

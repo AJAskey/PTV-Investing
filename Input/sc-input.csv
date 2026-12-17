@@ -1,0 +1,354 @@
+Symbol,Name,Exchange,Sector,Industry,SCTR,Universe,Close,Volume
+$SPX,,,,,,,,
+$NDX,,,,,,,,
+_AA,Alcoa Corp.,NYSE,Materials,Aluminum,6.6,mid,33.82,3703908
+_AAL,American Airlines Group Inc.,NASD,Industrial,Airlines,42,mid,12.01,33885939
+_AAON,"AAON, Inc.",NASD,Industrial,Building Materials,32,mid,84.89,1042512
+_AAPL,"Apple, Inc.",NASD,Technology,Computer Hardware,66.1,lrg,326.57,53330603
+_ACGL,Arch Capt. Grp. Ltd.,NASD,Financial,Property-Casualty Insurance,53.7,lrg,99.07,2394280
+_ACM,Aecom Technology Corp.,NYSE,Industrial,Heavy Construction,86.2,lrg,82.045,1203348
+_ACN,Accenture Ltd.,NYSE,Technology,Software,92.8,lrg,220.88,12506339
+_ADBE,"Adobe Systems, Inc.",NASD,Technology,Software,21.2,lrg,201.28,5221254
+_ADC,Agree Realty Corp.,NYSE,Real Estate,Retail REITs,71.2,mid,71.87,2023951
+_ADI,"Analog Devices, Inc.",NASD,Technology,Semiconductors,16.9,lrg,339.24,5077737
+_ADM,Archer Daniels Midland Co.,NYSE,Consumer Staples,Food Products,13.7,lrg,60.8,4043463
+_ADSK,"Autodesk, Inc.",NASD,Technology,Software,41.6,lrg,216.81,1788004
+_AEE,Ameren Corp.,NYSE,Utilities,Multiutilities,43.7,lrg,104.785,2682852
+_AFL,"Aflac, Inc.",NYSE,Financial,Life Insurance,34.6,lrg,112.36,3243739
+_AGCO,AGCO Corp.,NYSE,Industrial,Commercial Vehicles,27,mid,93.09,1020932
+_AHR,American Healthcare REIT Inc.,NYSE,Real Estate,Specialty REITs,95,lrg,61.925,2857600
+_AIG,"American Intl Group, Inc.",NYSE,Financial,Property-Casualty Insurance,36.4,lrg,73.28,4746084
+_AKAM,"Akamai Technologies, Inc.",NASD,Technology,Software,69.4,lrg,110.35,5185002
+_ALB,Albemarle Corp.,NYSE,Materials,Specialty Chemicals,4.2,mid,78.28,2798576
+_ALGM,Allegro Microsystems Inc.,NASD,Technology,Semiconductors,8.8,mid,30.54,2450363
+_ALL,Allstate Corp.,NYSE,Financial,Property-Casualty Insurance,66.3,lrg,244.87,2154123
+_AMAT,"Applied Materials, Inc.",NASD,Technology,Semiconductors,1.8,lrg,304.9,8011905
+_AMCR,Amcor plc,NYSE,Materials,Containers & Packaging,46.3,lrg,40.095,5958572
+_AMD,"Advanced Micro Devices, Inc.",NASD,Technology,Semiconductors,21.1,lrg,454.45,29513153
+_AMGN,"Amgen, Inc.",NASD,Health Care,Biotechnology,93.9,lrg,466.91,3632401
+_AMKR,"Amkor Technology, Inc.",NASD,Technology,Semiconductors,3,mid,30.98,3591767
+_ANET,"Arista Networks, Inc.",NYSE,Technology,Telecom Equipment,81.4,lrg,204.12,7949965
+_APA,APA Corporation,NASD,Energy,Exploration & Production,45.2,lrg,38.05,7825090
+_APD,"Air Products and Chemicals, Inc.",NYSE,Materials,Commodity Chemicals,45.1,lrg,281.75,1424394
+_APO,Apollo Global Management LLC,NYSE,Financial,Asset Managers,14.9,lrg,106.34,5095901
+_APP,Applovin Corp.,NASD,Technology,Software,71.3,lrg,448.21,6026880
+_APTV,Aptiv Plc,NYSE,Consumer Discretionary,Auto Parts,5.8,mid,34.94,3544708
+_AR,Antero Resources Corp.,NYSE,Energy,Exploration & Production,25,lrg,31.96,5850796
+_ARE,"Alexandria R E Eqty, Inc.",NYSE,Real Estate,Industrial & Office REITs,29.4,mid,38.46,2124387
+_ARWR,"Arrowhead Pharmaceuticals, Inc.",NASD,Health Care,Biotechnology,8.1,mid,46.33,2509136
+_ATI,Allegheny Technologies,NYSE,Materials,Steel,84,lrg,204.18,1629331
+_AVAV,AeroVironment Inc.,NASD,Industrial,Defense,37,mid,123.46,1440756
+_AVT,"Avnet, Inc.",NASD,Technology,Electrical Components,27.6,mid,75.48,1137450
+_AVTR,"Avantor, Inc.",NYSE,Materials,Specialty Chemicals,75.3,lrg,13.35,7238687
+_AWK,American Water Works Co. Inc.,NYSE,Utilities,Water,90.3,lrg,152.99,2543726
+_AXON,"Axon Enterprise, Inc.",NASD,Industrial,Defense,50.8,lrg,391.28,1139036
+_AXP,American Express Co.,NYSE,Financial,Consumer Finance,25.4,lrg,289.09,2304921
+_BA,Boeing Co.,NYSE,Industrial,Aerospace,5.4,lrg,150.47,11665506
+_BAC,Bank Of America Corp.,NYSE,Financial,Banks,13.9,lrg,44.77,56966075
+_BAH,Booz Allen Hamilton Holding Corp.,NYSE,Industrial,Business Support Services,97.8,lrg,102.68,2503969
+_BDX,Becton Dickinson and Co.,NYSE,Health Care,Medical Supplies,94,lrg,207.56,2009108
+_BE,Bloom Energy Corp.,NYSE,Industrial,Industrial Suppliers,10.9,lrg,191.935,12157933
+_BEN,"Franklin Resources, Inc.",NYSE,Financial,Asset Managers,31.2,lrg,30.71,5058407
+_BG,Bunge Global SA,NYSE,Consumer Staples,Food Products,12.3,lrg,86.345,1110041
+_BIIB,Biogen Inc.,NASD,Health Care,Biotechnology,98.1,lrg,298.86,1707192
+_BILL,Bill.com Holdings Inc.,NYSE,Technology,Software,97.9,mid,61.9,2836375
+_BJ,"BJ's Wholesale Club Holdings, Inc.",NYSE,Consumer Discretionary,Specialty Retailers,54.7,lrg,95.94,1446588
+_BKR,Baker Hughes Company,NASD,Energy,Oil Equipment & Services,9,lrg,44.39,8682888
+_BLK,"Blackrock, Inc.",NYSE,Financial,Asset Managers,46,lrg,1082.32,1121156
+_BMRN,"BioMarin Pharmaceutical, Inc.",NASD,Health Care,Biotechnology,87.6,lrg,65.2,2562796
+_BMY,Bristol Myers Squibb Co.,NYSE,Health Care,Pharmaceuticals,28.8,lrg,53.42,16067102
+_BNY,Bank of New York Mellon Corp,NYSE,Financial,Asset Managers,30.9,lrg,135.31,3213876
+_BSY,"Bentley Systems, Inc.",NASD,Technology,Software,79.9,lrg,38.68,3154960
+_BUG,Global X Cybersecurity ETF,NASD,,,99.7,etf,55.21,6939146
+_BWA,"BorgWarner, Inc.",NYSE,Consumer Discretionary,Auto Parts,15.4,mid,47.63,2836311
+_BWXT,"BWX Technologies, Inc.",NYSE,Industrial,Industrial Machinery,12.8,lrg,128.6,1203413
+_C,"Citigroup, Inc.",NYSE,Financial,Banks,11.4,lrg,105.45,12516746
+_CAT,"Caterpillar, Inc.",NYSE,Industrial,Commercial Vehicles,3.1,lrg,544.57,3852412
+_CB,Chubb Ltd.,NYSE,Financial,Property-Casualty Insurance,60.5,lrg,348.51,2402263
+_CBOE,CBOE Global Markets Inc.,AMEX,Financial,Investment Services,96.5,lrg,363.72,1096272
+_CBSH,"Commerce Bancshares, Inc.",NASD,Financial,Banks,27.4,mid,45.16,1741441
+_CDE,Coeur Mining Inc,NYSE,Materials,Gold Mining,8.3,lrg,12.09,15900577
+_CELH,Celsius Holdings Inc.,NASD,Consumer Staples,Soft Drinks,83.3,mid,34.13,4639257
+_CF,"CF Industries Holdings, Inc.",NYSE,Materials,Specialty Chemicals,37,lrg,105.41,1696315
+_CFG,Citizens Financial Group Inc.,NYSE,Financial,Banks,11.8,lrg,53.35,7563464
+_CG,Carlyle Group LP,NASD,Financial,Specialty Finance,14.2,lrg,35.32,3164785
+_CHTR,Charter Communications Inc.,NASD,Communication Services,Entertainment,96,lrg,172.35,2786266
+_CHWY,Chewy Inc.,NYSE,Consumer Discretionary,Specialty Retailers,94.4,mid,25.525,7204804
+_CI,CIGNA Corp.,NYSE,Health Care,Health Care Providers,22.1,lrg,247.335,3932233
+_CLF,Cleveland-Cliffs Inc,NYSE,Materials,Steel,22.6,mid,10.71,18079624
+_CLX,Clorox Co.,NYSE,Consumer Staples,Nondurable Home Products,85.2,lrg,109.285,1726277
+_CMC,Commercial Metals Co.,NYSE,Materials,Steel,20,mid,53.4,1584774
+_CMCSA,Comcast Corp.,NASD,Communication Services,Entertainment,79.2,lrg,25.59,31704122
+_CMG,Chipotle Mexican Grill Inc.,NYSE,Consumer Discretionary,Restaurants & Bars,79.3,lrg,35.455,14929792
+_CMI,Cummins Inc.,NYSE,Industrial,Commercial Vehicles,7.3,lrg,423.91,1116524
+_CNC,Centene Corp.,NYSE,Health Care,Health Care Providers,34.9,lrg,59.445,4875371
+_CNM,Core & Main Inc.,NYSE,Industrial,Business Support Services,24.3,mid,37.39,2774785
+_COF,Capital One Fncl Corp.,NYSE,Financial,Consumer Finance,13.2,lrg,163.47,5411884
+_COHR,Coherent Corp.,NYSE,Technology,Electronic Equipment,34.8,lrg,258.86,5786330
+_COIN,Coinbase Global Inc.,NASD,Financial,Investment Services,0.9,lrg,86.57,10296118
+_COLB,"Columbia Banking System, Inc.",NASD,Financial,Banks,24.2,mid,25.27,4891481
+_COP,ConocoPhillips,NYSE,Energy,Integrated Oil & Gas,54,lrg,123.53,7415694
+_COR,Cencora Inc.,NYSE,Health Care,Medical Supplies,87.5,lrg,349.23,1767719
+_COST,Costco Wholesale Corp.,NASD,Consumer Staples,General Retailers,66.4,lrg,1013.51,2368901
+_CRBG,Corebridge Financial Inc.,NYSE,Financial,Specialty Finance,38,lrg,30.81,7448627
+_CRM,"Salesforce.com, Inc.",NYSE,Technology,Software,17.7,lrg,156.67,14029902
+_CRWD,"CrowdStrike Holdings, Inc.",NASD,Technology,Software,93.2,lrg,235.13,8760400
+_CSCO,"Cisco Systems, Inc.",NASD,Technology,Telecom Equipment,87.3,lrg,120.15,27869248
+_CSX,CSX Corp.,NASD,Industrial,Railroad,51.9,lrg,46.82,12362444
+_CVNA,Carvana Co.,NYSE,Consumer Discretionary,Specialty Retailers,89.5,lrg,76.75,5991174
+_CVS,CVS Health Corp.,NYSE,Health Care,Health Care Providers,18.7,lrg,76.68,15485675
+_CVX,Chevron Corp.,NYSE,Energy,Integrated Oil & Gas,50.5,lrg,192.6,5888055
+_CYTK,Cytokinetics Inc.,NASD,Health Care,Biotechnology,11.3,mid,48.41,6172321
+_D,"Dominion Energy, Inc.",NYSE,Utilities,Multiutilities,40.3,lrg,63.4,3393147
+_DAR,Darling Ingredients Inc.,NYSE,Consumer Staples,Food Products,26.3,mid,46.31,3101545
+_DDOG,Datadog Inc.,NASD,Technology,Software,34.2,lrg,186.3,4081082
+_DE,Deere & Co.,NYSE,Industrial,Commercial Vehicles,54.3,lrg,602.36,1236786
+_DECK,Deckers Outdoor Corp.,NYSE,Consumer Discretionary,Footwear,7.9,lrg,73.81,4243392
+_DHI,DR Horton Inc.,NYSE,Consumer Discretionary,Home Construction,30.1,lrg,132.63,3193529
+_DINO,HF Sinclair Corporation,NYSE,Energy,Exploration & Production,51.4,lrg,81.68,3126241
+_DIS,Walt Disney Co.,NYSE,Communication Services,Entertainment,94.6,lrg,126.23,16259927
+_DKS,Dick's Sporting Goods Inc.,NYSE,Consumer Discretionary,Specialty Retailers,4,lrg,128.22,1586779
+_DLTR,"Dollar Tree, Inc.",NASD,Consumer Staples,General Retailers,93,lrg,146.71,2362691
+_DOCS,Doximity Inc.,NYSE,Health Care,Medical Equipment,80.2,mid,28.53,2517529
+_DOW,Dow Holdings Inc.,NYSE,Materials,Commodity Chemicals,10.3,lrg,25.035,13442500
+_DT,Dynatrace Inc.,NYSE,Technology,Software,78,lrg,50.13,4948170
+_DUK,Duke Energy Corp.,NYSE,Utilities,Multiutilities,60.9,lrg,123.92,5668050
+_DVN,Devon Energy Corp.,NYSE,Energy,Exploration & Production,28.9,lrg,39.44,12626136
+_EBAY,"eBay, Inc.",NASD,Consumer Discretionary,Special Consumer Services,30.8,lrg,101.2,5756225
+_EFX,"Equifax, Inc.",NYSE,Industrial,Business Support Services,47.2,lrg,167.47,1585126
+_EHC,Encompass Health Corp.,NYSE,Health Care,Health Care Providers,77.6,lrg,124.775,1048494
+_ELV,"Elevance Health, Inc.",NYSE,Health Care,Health Care Providers,26.6,lrg,357.58,2318072
+_ENTG,"Entegris, Inc.",NASD,Technology,Semiconductors,35.2,lrg,151.25,3686748
+_EOG,"EOG Resources, Inc.",NYSE,Energy,Exploration & Production,42.5,lrg,134.25,5144358
+_EQH,"Equitable Holdings, Inc.",NYSE,Financial,Insurance Brokers,38.4,lrg,47.41,3853778
+_EQT,EQT Corp.,NYSE,Energy,Exploration & Production,26.3,lrg,45.45,8972094
+_ETR,Entergy Corp Hldg Co.,NYSE,Utilities,Conventional Electricity,34.5,lrg,101.075,4238707
+_EVRG,"Evergy, Inc.",NASD,Utilities,Conventional Electricity,45.6,lrg,80.64,3717988
+_EWBC,"East West Bancorp, Inc.",NASD,Financial,Banks,19.1,lrg,110.8,1765855
+_EXR,Extra Space Storage Inc.,NYSE,Real Estate,Specialty REITs,72.2,lrg,155.12,1427438
+_FAF,First American Corp.,NYSE,Financial,Property-Casualty Insurance,34.1,mid,57.73,1145094
+_FANG,"Diamondback Energy, Inc.",NASD,Energy,Exploration & Production,24.6,lrg,162.59,1867782
+_FBIN,"Fortune Brands Innovations, Inc.",NYSE,Industrial,Building Materials,67.2,mid,45.285,2851125
+_FCX,"Freeport-McMoRan, Inc.",NYSE,Materials,Nonferrous Metals,5.9,lrg,48.09,11966667
+_FDX,FedEx Corp.,NYSE,Industrial,Delivery Services,33.6,lrg,291.99,1673493
+_FDXF,FedEx Freight Holding Company Inc.,NYSE,Industrial,Delivery Services,,,115.14,1657982
+_FE,Firstenergy Corp.,NYSE,Utilities,Conventional Electricity,39.6,lrg,44.18,5364255
+_FFIV,"F5 Networks, Inc.",NASD,Technology,Telecom Equipment,89.3,lrg,436.95,2255493
+_FHN,First Horizon National Corp.,NYSE,Financial,Banks,14.8,lrg,19.78,10518689
+_FIS,"Fidelity National Information Services, Inc.",NYSE,Financial,Financial Administration,1.9,lrg,22.97,11021180
+_FISV,"Fiserv, Inc.",NASD,Financial,Financial Administration,16,lrg,47.12,6978373
+_FITB,Fifth Third Bancorp,NYSE,Financial,Banks,17.8,lrg,45.01,10054514
+_FIVE,"Five Below, Inc.",NASD,Consumer Discretionary,Specialty Retailers,24.4,lrg,192.88,1381535
+_FLEX,Flex Ltd.,NASD,Technology,Electrical Components,6.1,lrg,81.51,7804038
+_FNB,F.N.B. Corp.,NYSE,Financial,Banks,21.9,mid,14.78,7937930
+_FNF,"Fidelity National Financial, Inc.",NYSE,Financial,Mortgage Finance,35.6,lrg,41.605,3688136
+_FSLR,First Solar Inc.,NASD,Technology,Renewable Energy Equipment,2.3,lrg,140.54,3085173
+_FTI,TechnipFMC Plc,NYSE,Energy,Oil Equipment & Services,21.6,lrg,58.41,6120395
+_FTNT,Fortinet Inc.,NASD,Technology,Software,95.5,lrg,174.13,6319508
+_FTV,Fortive Corp.,NYSE,Industrial,Diversified Industrials,55.1,lrg,62.76,2929827
+_GEHC,GE HealthCare Technologies Inc.,NASD,Health Care,Medical Equipment,77,lrg,77.18,3136953
+_GEN,Gen Digital Inc.,NASD,Technology,Software,91.4,lrg,30.37,6433156
+_GILD,"Gilead Sciences, Inc.",NASD,Health Care,Biotechnology,76.5,lrg,155.24,9025004
+_GIS,General Mills Inc.,NYSE,Consumer Staples,Food Products,27,lrg,30.29,13481931
+_GME,Gamestop Corp.,NYSE,Consumer Discretionary,Specialty Retailers,22.2,lrg,20.85,8709139
+_GMED,"Globus Medical, Inc. ",NYSE,Health Care,Medical Equipment,74.1,mid,78.41,1931525
+_GS,"Goldman Sachs Group, Inc.",NYSE,Financial,Investment Services,11.9,lrg,792.99,2499199
+_GWRE,"Guidewire Software, Inc.",NYSE,Technology,Software,48.7,lrg,130.5,2001146
+_HAL,Halliburton Co.,NYSE,Energy,Oil Equipment & Services,8.2,lrg,27.66,16908122
+_HALO,Halozyme Therapeutics Inc.,NASD,Health Care,Biotechnology,93.4,lrg,100.42,1027885
+_HAS,"Hasbro, Inc.",NASD,Consumer Discretionary,Toys,95.2,lrg,117.9,2581365
+_HBAN,Huntington Bancshares Inc.,NASD,Financial,Banks,7.6,lrg,12.84,40427982
+_HIG,"Hartford Financial Services Group, Inc.",NYSE,Financial,Property-Casualty Insurance,33.9,lrg,122.945,1902761
+_HL,Hecla Mining Co.,NYSE,Materials,Gold Mining,14.1,mid,11.365,16359290
+_HOOD,Robinhood Markets Inc.,NASD,Financial,Investment Services,2.8,lrg,64.6,19672743
+_HR,Healthcare Realty Trust Incorporated,NYSE,Real Estate,Specialty REITs,80.6,mid,20.095,3387687
+_HRL,Hormel Foods Corp.,NYSE,Consumer Staples,Food Products,14.5,lrg,18.19,9272218
+_HST,Host Hotels & Resorts Inc.,NASD,Real Estate,Hotel & Lodging REITs,61.9,lrg,23.67,9797951
+_HUBS,HubSpot Inc.,NYSE,Technology,Software,6.8,lrg,162.48,1150266
+_HWM,Howmet Aerospace Inc.,NYSE,Industrial,Diversified Industrials,52.6,lrg,234.89,1481118
+_HYG,iShares iBoxx $ High Yield Corporate Bond ETF,NYSE,,,74.1,etf,76.085,39630889
+_HZN,Bright Horizon Energy Corp.,NYSE,Utilities,Conventional Electricity,64.7,mid,75.87,2232558
+_IBB,iShares Nasdaq Biotechnology ETF,NASD,,,99.2,etf,217.78,2095803
+_IBM,International Business Machines,NYSE,Technology,Computer Services,75.2,lrg,267.75,7838701
+_IGV,iShares Expanded Tech-Software Sector ETF,NYSE,,,80.3,etf,97.92,5724065
+_ILMN,"Illumina, Inc.",NASD,Health Care,Biotechnology,89.1,lrg,224.83,1812105
+_INTC,Intel Corp.,NASD,Technology,Semiconductors,1.1,lrg,53.65,101544234
+_INTU,"Intuit, Inc.",NASD,Technology,Software,23.6,lrg,269.89,5019313
+_IP,International Paper Co.,NYSE,Materials,Paper,20.4,lrg,29.15,7055671
+_JBL,"Jabil, Inc.",NYSE,Technology,Electrical Components,11,lrg,287.42,3966723
+_JHX,James Hardie Industries NV,NYSE,Industrial,Building Materials,40.7,lrg,24.165,4988971
+_JKHY,"Jack Henry & Associates, Inc.",NASD,Financial,Financial Administration,47.4,lrg,148.45,1809251
+_JNJ,Johnson & Johnson,NYSE,Health Care,Pharmaceuticals,64.8,lrg,253.46,9741538
+_JPM,J.P. Morgan Chase & Co.,NYSE,Financial,Banks,22.5,lrg,291.75,10877156
+_KDP,Keurig Dr Pepper Inc.,NASD,Consumer Staples,Soft Drinks,57.4,lrg,32.33,11141071
+_KEY,Keycorp,NYSE,Financial,Banks,12,lrg,17.4,17790808
+_KHC,Kraft Heinz Co.,NYSE,Consumer Staples,Food Products,58.3,lrg,23.31,13671172
+_KKR,KKR & Co Inc,NYSE,Financial,Specialty Finance,21.9,lrg,85.97,6124086
+_KNX,Knight-Swift Transportation Holdings Inc.,NYSE,Industrial,Trucking,28.9,mid,56.945,2012268
+_KRE,SPDR S&P Regional Banking ETF,NYSE,,,7.6,etf,60.54,48303047
+_KTOS,"Kratos Defense & Security Solutions, Inc.",NASD,Industrial,Defense,8.7,mid,31.53,3545433
+_L,Loews Corp.,NYSE,Financial,Property-Casualty Insurance,35.5,lrg,102.22,1582139
+_LEN,Lennar Corp.,NYSE,Consumer Discretionary,Home Construction,14.1,lrg,69.86,8108204
+_LITE,Lumentum Holdings Inc.,NASD,Technology,Telecom Equipment,13.8,lrg,630.44,3129237
+_LNT,Alliant Energy Corp.,NASD,Utilities,Conventional Electricity,47.9,lrg,68.86,3367029
+_LOW,"Lowes Companies, Inc.",NYSE,Consumer Discretionary,Home Improvement Retailers,53.6,lrg,215.57,2323715
+_LRCX,Lam Research Corp.,NASD,Technology,Semiconductors,1.2,lrg,184.87,13689701
+_LSCC,Lattice Semiconductor Corp.,NASD,Technology,Semiconductors,97.4,lrg,170.5,6753005
+_LULU,Lululemon Athletica Inc.,NASD,Consumer Discretionary,Clothing & Accessories,8.8,lrg,90.495,3311201
+_LUV,Southwest Airlines Co.,NYSE,Industrial,Airlines,41.1,lrg,41.22,5267114
+_LVS,Las Vegas Sands Corp.,NYSE,Consumer Discretionary,Gambling,16.5,lrg,34.225,9763906
+_LYB,LyondellBasell Industries NV,NYSE,Materials,Commodity Chemicals,6,lrg,44.87,13614817
+_LYV,"Live Nation Entertainment, Inc.",NYSE,Communication Services,Entertainment,85.3,lrg,192.5,2363205
+_MAS,Masco Corp.,NYSE,Industrial,Building Materials,60.6,lrg,77.06,2074617
+_MCD,McDonalds Corp.,NYSE,Consumer Discretionary,Restaurants & Bars,70.8,lrg,279,4626180
+_MDT,"Medtronic, Inc.",NYSE,Health Care,Medical Equipment,79.7,lrg,94.47,9375575
+_MET,"Metlife, Inc.",NYSE,Financial,Life Insurance,32.9,lrg,86,4860002
+_META,"Meta Platforms, Inc.",NASD,Communication Services,Internet,78.7,lrg,677.91,13025942
+_MLI,Mueller Industries Inc.,NYSE,Industrial,Industrial Machinery,17.1,lrg,50.83,1541226
+_MLM,Martin Marietta Materials,NYSE,Industrial,Building Materials,58.6,lrg,541.045,1158825
+_MPC,Marathon Petroleum Corp.,NYSE,Energy,Integrated Oil & Gas,77.5,lrg,340.39,3000452
+_MS,Morgan Stanley,NYSE,Financial,Investment Services,10.2,lrg,161.35,6328222
+_MSFT,Microsoft Corp.,NASD,Technology,Software,38.8,lrg,422.29,30278246
+_MTB,M&T Bank Corp.,NYSE,Financial,Banks,14.4,lrg,184.89,1675197
+_MTDR,Matador Resources Co.,NYSE,Energy,Exploration & Production,18.4,mid,42.03,1704871
+_MTSI,"MACOM Technology Solutions Holdings, Inc.",NASD,Technology,Semiconductors,18.1,lrg,247.8,1323137
+_MU,"Micron Technology, Inc.",NASD,Technology,Semiconductors,29,lrg,801.79,41755160
+_NDAQ,"Nasdaq, Inc.",NASD,Financial,Investment Services,91.1,lrg,109.27,3645137
+_NEE,NextEra Energy Inc.,NYSE,Utilities,Conventional Electricity,37.6,lrg,80.06,10994322
+_NEM,Newmont Corporation,NYSE,Materials,Gold Mining,41.4,lrg,102.86,8153068
+_NFG,National Fuel Gas Co.,NYSE,Utilities,Gas Distribution,34.5,mid,66.67,1110108
+_NI,"Nisource, Inc.",NYSE,Utilities,Gas Distribution,36.2,lrg,41.69,4036756
+_NOC,Northrop Grumman Corp.,NYSE,Industrial,Defense,65.8,lrg,544.841,1761427
+_NOW,"ServiceNow, Inc.",NYSE,Technology,Software,3.8,lrg,75.9,22177570
+_NRG,NRG Energy Inc.,NYSE,Utilities,Conventional Electricity,28.5,lrg,103.75,3857051
+_NTNX,"Nutanix, Inc.",NASD,Technology,Software,19.8,lrg,47.74,3448691
+_NTRS,Northern Trust Corp.,NASD,Financial,Asset Managers,23,lrg,150.89,1062064
+_NVDA,NVIDIA Corp.,NASD,Technology,Semiconductors,1.3,lrg,123.28,301398249
+_NWSA,News Corp.,NASD,Communication Services,Publishing,43.2,lrg,25.72,3003097
+_OC,Owens Corning Inc.,NYSE,Industrial,Building Materials,72.2,mid,129.17,2249025
+_OGE,OGE Energy Corp.,NYSE,Utilities,Conventional Electricity,65.3,lrg,49.15,2598451
+_OKTA,"Okta, Inc.",NASD,Technology,Software,99.2,lrg,209.54,2606517
+_OMC,"Omnicom Group, Inc.",NYSE,Communication Services,Media Agencies,79,lrg,85.12,4718439
+_ONB,Old National Bancorp,NASD,Financial,Banks,21.1,mid,20.5,6168060
+_ONTO,Onto Innovation Inc,NYSE,Technology,Semiconductors,4.9,mid,175.454,1011006
+_ORI,Old Republic Intl Corp.,NYSE,Financial,Property-Casualty Insurance,55.8,mid,36.9,1874409
+_ORLY,"O'Reilly Automotive, Inc.",NASD,Consumer Discretionary,Specialty Retailers,39.4,lrg,85.93,7360542
+_OTIS,Otis Worldwide Corp.,NYSE,Industrial,Industrial Machinery,33.4,lrg,68.65,4806948
+_OVV,Ovintiv Inc,NYSE,Energy,Exploration & Production,27.1,lrg,53.37,5290446
+_OXY,Occidental Petroleum Corp.,NYSE,Energy,Exploration & Production,19.6,lrg,48.33,7904830
+_P,Everpure Inc.,NYSE,Technology,Computer Hardware,94.9,lrg,121.1,2261263
+_PANW,Palo Alto Networks Inc.,NASD,Technology,Telecom Equipment,98.6,lrg,455.27,7261690
+_PB,"Prosperity Bancshares, Inc.",NYSE,Financial,Banks,32.8,mid,61.76,1741203
+_PBF,PBF Energy Inc.,NYSE,Energy,Exploration & Production,72.8,mid,54.78,2408610
+_PCG,PG&E Corp.,NYSE,Utilities,Conventional Electricity,59.4,lrg,14.44,46168519
+_PFE,"Pfizer, Inc.",NYSE,Health Care,Pharmaceuticals,53.4,lrg,25.47,52450043
+_PFG,Principal Financial Group,NASD,Financial,Life Insurance,20,lrg,92.41,2069838
+_PG,Procter & Gamble Co.,NYSE,Consumer Staples,Personal Products,83.2,lrg,172.76,9214585
+_PHM,"PulteGroup, Inc.",NYSE,Consumer Discretionary,Home Construction,37.2,lrg,114.68,1598474
+_PLTR,"Palantir Technologies, Inc.",NASD,Technology,Software,92.4,lrg,182.96,17061585
+_PM,Philip Morris Intl Inc.,NYSE,Consumer Staples,Tobacco,51.1,lrg,176.99,8921227
+_PNC,PNC Financial Services Gr,NYSE,Financial,Banks,15,lrg,191.42,2834454
+_PNFP,"Pinnacle Financial Partners, Inc.",NYSE,Financial,Banks,15.6,lrg,83.42,2285601
+_PNR,"Pentair, Inc.",NYSE,Industrial,Industrial Machinery,35.3,lrg,64.81,1696710
+_PPL,PPL Corp.,NYSE,Utilities,Conventional Electricity,32.5,lrg,32.415,12894832
+_PR,Permian Resources Corporation,NYSE,Energy,Exploration & Production,30.7,lrg,19.12,13056705
+_PRU,Prudential Financial Inc.,NYSE,Financial,Life Insurance,32.7,lrg,104.07,2047723
+_PSX,Phillips 66,NYSE,Energy,Integrated Oil & Gas,83.5,lrg,234.68,4094733
+_PTC,"PTC, Inc.",NASD,Technology,Software,97.3,lrg,196.49,1044768
+_PYPL,"PayPal Holdings, Inc.",NASD,Financial,Consumer Finance,72,lrg,53.67,11178595
+_QQQ,Invesco QQQ Trust,NASD,,,20.1,etf,638.94,44817102
+_QQQI,NEOS Nasdaq 100 High Income ETF,NASD,,,29,etf,47.52,4235496
+_RCL,Royal Caribbean Cruises,NYSE,Consumer Discretionary,Recreational Services,65.7,lrg,306.19,1447761
+_RDDT,Reddit Inc.,NYSE,Communication Services,Internet,3.7,lrg,97.83,3461904
+_RF,Regions Financial Corp.,NYSE,Financial,Banks,13.6,lrg,23.525,11391908
+_RJF,Raymond James Financial Inc.,NYSE,Financial,Investment Services,30.6,lrg,147.3,1443946
+_RKT,Rocket Companies Inc.,NYSE,Financial,Mortgage Finance,86.4,lrg,15.515,49244071
+_RMBS,"Rambus, Inc.",NASD,Technology,Semiconductors,23.5,mid,87.92,1194570
+_ROIV,Roivant Sciences Ltd.,NASD,Health Care,Biotechnology,96.6,lrg,42.48,8803406
+_ROST,"Ross Stores, Inc.",NASD,Consumer Discretionary,Apparel Retailers,20.2,lrg,197.99,4156946
+_RRC,Range Resources Corp.,NYSE,Energy,Exploration & Production,76.8,lrg,44.56,5054954
+_RSP,Invesco S&P 500 Equal Weight ETF,NYSE,,,63.8,etf,208.95,10028290
+_RYN,"Rayonier, Inc.",NYSE,Real Estate,Specialty REITs,46,mid,19.145,3844904
+_SARO,StandardAero Inc.,NYSE,Industrial,Aerospace,82.9,mid,28.64,3835167
+_SBRA,Sabra Healthcare REIT Inc.,NASD,Real Estate,Specialty REITs,88.3,mid,21.7,3212761
+_SF,Stifel Financial Corp.,NYSE,Financial,Investment Services,19.5,lrg,62.685,1817881
+_SHLD,Global X Defense Tech ETF,AMEX,,,82.2,etf,61.675,2086353
+_SIRI,Sirius XM Holdings Inc.,NASD,Communication Services,Entertainment,80.6,lrg,30.91,4245572
+_SITM,SiTime Corp.,NASD,Technology,Semiconductors,9.3,lrg,155.24,1168848
+_SLB,SLB Ltd.,NYSE,Energy,Oil Equipment & Services,15.3,lrg,41.875,13637740
+_SMCI,"Super Micro Computer, Inc",NASD,Technology,Computer Hardware,3.6,lrg,23.04,32691144
+_SMTC,Semtech Corp.,NASD,Technology,Semiconductors,28.6,mid,115.51,1443851
+_SN,SharkNinja Inc.,NYSE,Consumer Discretionary,Durable Household Products,99.3,lrg,242.73,1412246
+_SNDK,Sandisk Corp.,NASD,Technology,Semiconductors,0.4,lrg,92.01,103471991
+_SOLS,Solstice Advanced Materials Inc.,NASD,Materials,Specialty Chemicals,60.1,mid,70.59,1469398
+_SPGI,S&P Global Inc.,NYSE,Financial,Specialty Finance,65.4,lrg,448.185,1960751
+_SPY,SPDR S&P 500 ETF,NYSE,,,30.6,etf,696.1,58118839
+_SPYI,NEOS S&P 500 High Income ETF,AMEX,,,43.3,etf,48.09,4185588
+_SSB,South State Corp.,NYSE,Financial,Banks,17.4,lrg,85.33,1621899
+_ST,Sensata Technologies Holding N. V.,NYSE,Technology,Electronic Equipment,21.5,mid,36.42,1819823
+_STLD,"Steel Dynamics, Inc.",NASD,Materials,Steel,19.9,lrg,209.19,1234677
+_STT,State Street Corp.,NYSE,Financial,Asset Managers,26.5,lrg,150.54,1421240
+_STX,"Seagate Technology Holdings, Inc.",NASD,Technology,Computer Hardware,4.3,lrg,567.56,4155448
+_SWK,Stanley Black & Decker Inc.,NYSE,Industrial,Diversified Industrials,66.6,lrg,96.65,2461769
+_SWKS,Skyworks Solutions Inc.,NASD,Technology,Semiconductors,64.5,lrg,78.92,2582566
+_SYF,Synchrony Financial,NYSE,Financial,Consumer Finance,11.2,lrg,60.05,4612880
+_SYK,Stryker Corp.,NYSE,Health Care,Medical Equipment,40.5,lrg,291.125,2433982
+_TFC,Truist Financial Corporation,NYSE,Financial,Banks,14.7,lrg,40.8,11144961
+_TGT,Target Corp.,NYSE,Consumer Staples,General Retailers,84.1,lrg,162.31,3149937
+_TJX,"TJX Cos., Inc.",NYSE,Consumer Discretionary,Apparel Retailers,37.9,lrg,139.8,6877669
+_TKO,"TKO Group Holdings, Inc.",NYSE,Communication Services,Entertainment,92.9,lrg,221.29,1374220
+_TMUS,"T-Mobile US, Inc.",NASD,Communication Services,Mobile Telecommunications,27.4,lrg,154.07,5077612
+_TROW,"T. Rowe Price Associates, Inc.",NASD,Financial,Asset Managers,20.9,lrg,92.1,2618352
+_TRU,TransUnion.com,NYSE,Financial,Specialty Finance,42,lrg,69.94,2165058
+_TSCO,Tractor Supply Co.,NASD,Consumer Discretionary,Specialty Retailers,62.4,lrg,34.55,7858394
+_TSN,Tyson Foods Inc Cl A,NYSE,Consumer Staples,Food Products,83.4,lrg,63.33,3621965
+_TTC,Toro Co.,NYSE,Industrial,Commercial Vehicles,65.1,lrg,95.75,2237005
+_TTEK,Tetra Tech Inc.,NASD,Industrial,Waste & Disposal Services,69,mid,34.48,3077726
+_TWLO,Twilio Inc.,NYSE,Technology,Software,28.3,lrg,179.11,1915134
+_TXN,"Texas Instruments, Inc.",NASD,Technology,Semiconductors,32.1,lrg,273.26,7781964
+_UBER,"Uber Technologies, Inc.",NYSE,Industrial,Transportation Services,11.1,lrg,58.29,39033771
+_UBSI,"United Bankshares, Inc.",NASD,Financial,Banks,35.7,mid,40.59,1596109
+_UGI,UGI Corp Holding Co.,NYSE,Utilities,Gas Distribution,35.5,mid,31.34,4257512
+_UMBF,UMB Financial Corp.,NASD,Financial,Banks,18,lrg,113.39,1202163
+_UNH,"Unitedhealth Group, Inc.",NYSE,Health Care,Health Care Providers,22.9,lrg,338.88,7026169
+_UNM,Unum Group,NYSE,Financial,Life Insurance,12.6,lrg,71.35,2553743
+_UNP,Union Pacific Corp.,NYSE,Industrial,Railroad,62.3,lrg,275.73,3515334
+_UPS,"United Parcel Service, Inc.",NYSE,Industrial,Delivery Services,65.5,lrg,107.625,3020009
+_USB,US Bancorp,NYSE,Financial,Banks,20.3,lrg,50.72,8734904
+_USFD,US Foods Holding Corp.,NYSE,Consumer Staples,Food Retailers,82.8,lrg,108.92,2173963
+_VFC,VFCorp,NYSE,Consumer Discretionary,Clothing & Accessories,64.3,mid,17.47,8404994
+_VIAV,Viavi Solutions Inc.,NASD,Technology,Telecom Equipment,30,mid,33.27,2970111
+_VLO,Valero Energy Corp,NYSE,Energy,Exploration & Production,82.6,lrg,333.26,2681969
+_VLTO,Veralto Corp.,NYSE,Industrial,Diversified Industrials,91.5,lrg,114.62,2261053
+_VLY,Valley National Bancorp,NASD,Financial,Banks,28.6,mid,11.81,13974500
+_VNOM,"Viper Energy, Inc",NASD,Energy,Exploration & Production,38.4,mid,37.63,2416807
+_VNT,Vontier Corporation,NYSE,Technology,Electronic Equipment,91.5,mid,41.935,2224995
+_WAL,Western Alliance Bancorp.,NYSE,Financial,Banks,13.9,mid,60.74,1496376
+_WCLD,WisdomTree Cloud Computing Fund,NASD,,,99.2,etf,40.56,162500
+_WDAY,"Workday, Inc.",NASD,Technology,Software,66.7,lrg,160.31,2066662
+_WDC,Western Digital Corp.,NASD,Technology,Computer Hardware,7,lrg,347.8,7726201
+_WEC,"WEC Energy Group, Inc.",NYSE,Utilities,Multiutilities,62.8,lrg,112.98,2158221
+_WFC,Wells Fargo & Co.,NYSE,Financial,Banks,22.8,lrg,74.24,17918865
+_WLK,Westlake Chemical Corp.,NYSE,Materials,Specialty Chemicals,14.9,mid,55.86,2028505
+_WMG,Warner Music Group Corp,NASD,Communication Services,Entertainment,84.9,lrg,33.13,1895829
+_WSM,"Williams Sonoma, Inc.",NYSE,Consumer Discretionary,Specialty Retailers,7.5,lrg,182.28,1693249
+_WTRG,"Essential Utilities, Inc.",NYSE,Utilities,Water,92.5,lrg,46.33,3101082
+_XEL,Xcel Energy,NASD,Utilities,Conventional Electricity,54.6,lrg,76.7,10177714
+_XHB,SPDR S&P Homebuilders ETF,NYSE,,,26.5,etf,95.48,1900556
+_XLB,Materials Select Sector SPDR Fund,NYSE,,,34,etf,47.94,13126539
+_XLC,Communication Services Select Sector SPDR Fund,NYSE,,,76.5,etf,108.77,7489049
+_XLE,Energy Select Sector SPDR Fund,NYSE,,,52.5,etf,57.2,27578781
+_XLF,Financial Select Sector SPDR Fund,NYSE,,,43.9,etf,53.15,54323195
+_XLG,Invesco S&P 500 Top 50 ETF,NYSE,,,17.7,etf,55.4,2039986
+_XLI,Industrial Select Sector SPDR Fund,NYSE,,,28.6,etf,160.11,11177622
+_XLK,Technology Select Sector SPDR Fund,NYSE,,,10.4,etf,156.53,14678302
+_XLP,Consumer Staples Select Sector SPDR Fund,NYSE,,,86.9,etf,87.7,18383463
+_XLRE,Real Estate Select Sector SPDR Fund,NYSE,,,81.9,etf,43.76,6729229
+_XLU,Utilities Select Sector SPDR Fund,NYSE,,,51.7,etf,41.96,22201398
+_XLV,Health Care Select Sector SPDR Fund,NYSE,,,97.8,etf,176.34,13343540
+_XLY,Consumer Discretionary Select Sector SPDR Fund,NYSE,,,66.3,etf,113.33,7786350
+_XOM,Exxon Mobil Corp.,NYSE,Energy,Integrated Oil & Gas,41.9,lrg,146.72,12734743
+_XYZ,"Block, Inc.",NYSE,Financial,Consumer Finance,39.8,lrg,72.755,4021035
+_YUM,Yum! Brands Inc.,NYSE,Consumer Discretionary,Restaurants & Bars,82.2,lrg,164.97,1865214
+_ZION,Zions Bancorp,NASD,Financial,Banks,20.2,mid,53.9,3058241
+_ZTS,Zoetis Inc.,NYSE,Health Care,Pharmaceuticals,39.1,lrg,76.39,2967297

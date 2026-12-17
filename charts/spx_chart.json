@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "symbol": "$SPX",
+  "updated_at": "2026-12-17T23:03:35.508693Z",
+  "range": "ALL",
+  "toggles": {
+    "ema21": false,
+    "sma50": false,
+    "sma150": false,
+    "volMa65": true,
+    "priceLabels": false,
+    "zigzag": true
+  },
+  "zigzag_pct": 9.0,
+  "octave_box": {
+    "start_date": "2026-03-30",
+    "end_date": "2026-10-06",
+    "low_price": 6316.91,
+    "high_price": 7844.52,
+    "divisions": 8,
+    "duplicate_right": true,
+    "show_diagonals": true,
+    "grid_color": "#000000",
+    "grid_width": 1.0,
+    "diagonal_color": "#9ca3af",
+    "diagonal_width": 1.0
+  }
+}

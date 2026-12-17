@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "symbol": "BUG",
+  "updated_at": "2026-12-17T21:41:21.933340Z",
+  "range": "ALL",
+  "toggles": {
+    "ema21": false,
+    "sma50": true,
+    "sma150": true,
+    "volMa65": true,
+    "priceLabels": false
+  },
+  "octave_box": {
+    "start_date": "2026-04-10",
+    "end_date": "2026-12-08",
+    "low_price": 23.14,
+    "high_price": 59.19,
+    "divisions": 8,
+    "duplicate_right": true,
+    "show_diagonals": true,
+    "grid_color": "#000000",
+    "grid_width": 2.0,
+    "diagonal_color": "#9ca3af",
+    "diagonal_width": 1.0
+  }
+}

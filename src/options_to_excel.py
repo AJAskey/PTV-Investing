@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from datetime import date, timedelta
 from pathlib import Path
 import re
-from typing import Any
+import tempfile
+import time
+from typing import Any, TextIO
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -203,9 +206,15 @@ def _write_options_table(
     headers = [col[0] for col in COLUMNS]
     ws.append(headers)
 
+    # Update filter to be for those contracts that are in the money. They'll be true for 'in the money'.
     eligible = [
-        c for c in contracts if (c.get("openInterest") or 0) > min_open_interest
+        c
+        for c in contracts
+        if (c.get("openInterest") or 0) > min_open_interest
+        and c.get("inTheMoney") is True
+        and c.get("daysToExpiration") > 14
     ]
+
     for contract in eligible:
         row_values: list[Any] = []
         for _, key, _ in COLUMNS:
@@ -512,6 +521,7 @@ def _write_scenarios_sheet(
         mark = _get_contract_mark(contract)
         iv_pct = contract.get("volatility")
         oi = contract.get("openInterest")
+        chain_dte = contract.get("daysToExpiration")
         lng_name = contract.get("symbol", "")
         file_name = "_".join(filter(None, str(lng_name).split(" ")))
 
@@ -552,6 +562,7 @@ def _write_scenarios_sheet(
                     S=ul_price,
                     K=strike,
                     DTE=sell_dte,
+                    chain_dte=chain_dte,
                     r=r,
                     iv=ivm,
                     option_type=opt,
@@ -640,6 +651,58 @@ def _write_scenarios_sheet(
     _format_sheet_table(ws, table_name, headers, len(eligible))
 
 
+def _save_workbook_safely(
+    wb: Workbook,
+    output_path: Path,
+    logger: logging.Logger | None = None,
+    max_attempts: int = 5,
+    base_delay: float = 0.5,
+) -> None:
+    """Save an openpyxl workbook via a temp file with retry on transient Windows I/O errors."""
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path: Path | None = None
+    saved_tmp = False
+    try:
+        for attempt in range(1, max_attempts + 1):
+            try:
+                if not saved_tmp:
+                    fd, raw_tmp = tempfile.mkstemp(
+                        dir=output_path.parent,
+                        prefix=f".{output_path.stem}_",
+                        suffix=".tmp",
+                    )
+                    os.close(fd)
+                    tmp_path = Path(raw_tmp)
+                    wb.save(tmp_path)
+                    saved_tmp = True
+                assert tmp_path is not None
+                os.replace(tmp_path, output_path)
+                tmp_path = None
+                return
+            except OSError as exc:
+                if not saved_tmp and tmp_path is not None:
+                    try:
+                        tmp_path.unlink(missing_ok=True)
+                    except OSError:
+                        pass
+                    tmp_path = None
+                if attempt == max_attempts:
+                    raise
+                delay = base_delay * (2 ** (attempt - 1))
+                if logger:
+                    logger.warning(
+                        f"Transient error saving {output_path} (attempt {attempt}/{max_attempts}): "
+                        f"{exc}. Retrying in {delay:.1f}s..."
+                    )
+                time.sleep(delay)
+    finally:
+        if tmp_path is not None:
+            try:
+                tmp_path.unlink(missing_ok=True)
+            except OSError:
+                pass
+
+
 def convert_options_json_to_excel(
     ul_ticker: str,
     input_path: str | Path,
@@ -720,8 +783,7 @@ def convert_options_json_to_excel(
         logger=logger,
     )
 
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    wb.save(output_path)
+    _save_workbook_safely(wb, output_path, logger=logger)
     return len(calls), len(puts)
 
 

@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import json
 import os
+import re
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import List
 
@@ -8,11 +11,24 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.indicators import compute_ema, compute_sma, detect_swing_labels
-from app.models import ChartIndicators, ChartResponse, SymbolListItem
+from app.models import (
+    ChartIndicators,
+    ChartResponse,
+    SavedChartState,
+    SavedChartStateResponse,
+    SymbolListItem,
+)
 from app.providers import SchwabLocalFileProvider
 
 STOCKDATA_DIR = Path(
-    os.environ.get("PTV_STOCKDATA_DIR", r"E:\Dev\PTV-Investing-main\stockdata")
+    os.environ.get(
+        "PTV_STOCKDATA_DIR", str(Path(__file__).resolve().parents[2] / "stockdata")
+    )
+)
+CHARTS_DIR = Path(
+    os.environ.get(
+        "PTV_CHARTS_DIR", str(Path(__file__).resolve().parents[2] / "charts")
+    )
 )
 
 app = FastAPI(
@@ -41,6 +57,8 @@ def health() -> dict:
         "status": "ok",
         "stockdata_dir": str(STOCKDATA_DIR),
         "stockdata_exists": STOCKDATA_DIR.exists(),
+        "charts_dir": str(CHARTS_DIR),
+        "charts_dir_exists": CHARTS_DIR.exists(),
     }
 
 
@@ -66,3 +84,84 @@ def get_chart(symbol: str) -> ChartResponse:
         swing_labels=detect_swing_labels(candles, lookback=5),
     )
     return ChartResponse(summary=summary, candles=candles, indicators=indicators)
+
+
+def _safe_chart_filename(symbol: str) -> str:
+    clean = re.sub(r"[^A-Za-z0-9._-]", "_", symbol.strip()).strip("._")
+    if not clean:
+        raise HTTPException(status_code=400, detail="Invalid symbol name.")
+    return f"{clean.lower()}_chart.json"
+
+
+def _resolve_chart_path(symbol: str) -> Path:
+    filename = _safe_chart_filename(symbol)
+    default_path = CHARTS_DIR / filename
+    if default_path.exists():
+        return default_path
+    if CHARTS_DIR.exists():
+        target_lower = filename.lower()
+        for entry in CHARTS_DIR.iterdir():
+            if entry.is_file() and entry.name.lower() == target_lower:
+                return entry
+    return default_path
+
+
+@app.get("/api/charts/{symbol}/state", response_model=SavedChartStateResponse)
+def get_chart_state(symbol: str) -> SavedChartStateResponse:
+    path = _resolve_chart_path(symbol)
+    if not path.exists():
+        return SavedChartStateResponse(
+            exists=False,
+            filename=path.name,
+            path=str(path),
+            state=None,
+        )
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        state = SavedChartState.model_validate(raw)
+    except Exception as exc:
+        raise HTTPException(
+            status_code=422, detail=f"Invalid chart JSON in {path.name}: {exc}"
+        ) from exc
+
+    return SavedChartStateResponse(
+        exists=True,
+        filename=path.name,
+        path=str(path),
+        state=state,
+    )
+
+
+@app.put("/api/charts/{symbol}/state", response_model=SavedChartStateResponse)
+def save_chart_state(symbol: str, payload: SavedChartState) -> SavedChartStateResponse:
+    CHARTS_DIR.mkdir(parents=True, exist_ok=True)
+    path = _resolve_chart_path(symbol)
+    normalized = payload.model_copy(
+        update={
+            "symbol": symbol.upper(),
+            "updated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        }
+    )
+    path.write_text(
+        json.dumps(normalized.model_dump(), indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return SavedChartStateResponse(
+        exists=True,
+        filename=path.name,
+        path=str(path),
+        state=normalized,
+    )
+
+
+@app.delete("/api/charts/{symbol}/state", response_model=SavedChartStateResponse)
+def delete_chart_state(symbol: str) -> SavedChartStateResponse:
+    path = _resolve_chart_path(symbol)
+    if path.exists():
+        path.unlink()
+    return SavedChartStateResponse(
+        exists=False,
+        filename=path.name,
+        path=str(path),
+        state=None,
+    )
