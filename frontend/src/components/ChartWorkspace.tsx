@@ -61,6 +61,7 @@ export default function ChartWorkspace() {
   const [drawMode, setDrawMode] = useState(false);
   const [waveLabels, setWaveLabels] = useState<WaveLabel[]>([]);
   const [placingWaveLabel, setPlacingWaveLabel] = useState<WaveLabelCode | null>(null);
+  const [notes, setNotes] = useState<string>("");
   const [saveStatus, setSaveStatus] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [hasSavedFile, setHasSavedFile] = useState(false);
@@ -113,10 +114,12 @@ export default function ChartWorkspace() {
       }
       setOctaveBox(res.state.octave_box ?? null);
       setWaveLabels(res.state.wave_labels ?? []);
+      setNotes(res.state.notes ?? "");
       setSaveStatus(`Loaded ${res.filename}`);
     } else {
       setOctaveBox(null);
       setWaveLabels([]);
+      setNotes("");
       setSaveStatus(null);
     }
   }, []);
@@ -147,6 +150,8 @@ export default function ChartWorkspace() {
         } else {
           setHasSavedFile(false);
           setOctaveBox(null);
+          setWaveLabels([]);
+          setNotes("");
           setSaveStatus(null);
         }
         setLoadingChart(false);
@@ -174,6 +179,7 @@ export default function ChartWorkspace() {
         zigzag_pct: zigzagPct,
         octave_box: octaveBox,
         wave_labels: waveLabels,
+        notes,
       };
       const res = await fetch(
         `${API_BASE}/api/charts/${encodeURIComponent(selectedSymbol)}/state`,
@@ -238,6 +244,11 @@ export default function ChartWorkspace() {
     setPlacingWaveLabel(null);
   }, []);
 
+  const handleNotesChange = useCallback((value: string) => {
+    setNotes(value);
+    setSaveStatus("Unsaved changes");
+  }, []);
+
   const updateBox = (patch: Partial<OctaveBoxConfig>) => {
     setOctaveBox((prev) => (prev ? { ...prev, ...patch } : prev));
     setSaveStatus("Unsaved changes");
@@ -254,7 +265,12 @@ export default function ChartWorkspace() {
   // Up / Down arrow keys to flip quickly through watchlist
   const handleKeyNav = useCallback(
     (e: KeyboardEvent) => {
-      if (document.activeElement?.tagName === "INPUT") return;
+      if (
+        document.activeElement?.tagName === "INPUT" ||
+        document.activeElement?.tagName === "TEXTAREA"
+      ) {
+        return;
+      }
       if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
       if (filteredSymbols.length === 0) return;
       e.preventDefault();
@@ -676,6 +692,8 @@ export default function ChartWorkspace() {
               placingWaveLabel={placingWaveLabel}
               onWaveLabelPlaced={handleWaveLabelPlaced}
               onCancelWaveLabel={handleCancelWaveLabel}
+              notes={notes}
+              onNotesChange={handleNotesChange}
             />
           )}
         </section>

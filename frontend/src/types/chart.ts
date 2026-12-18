@@ -108,6 +108,7 @@ export interface SavedChartState {
   zigzag_pct?: number;
   octave_box: OctaveBoxConfig | null;
   wave_labels?: WaveLabel[];
+  notes?: string;
 }
 
 export interface SavedChartStateResponse {

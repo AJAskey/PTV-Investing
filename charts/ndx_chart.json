@@ -1,7 +1,7 @@
 {
   "version": 1,
   "symbol": "$NDX",
-  "updated_at": "2026-12-17T23:21:43.876555Z",
+  "updated_at": "2026-12-18T04:03:15.578273Z",
   "range": "ALL",
   "toggles": {
     "ema21": false,
@@ -66,5 +66,6 @@
       "date": "2026-11-06",
       "price": 25774.3
     }
-  ]
+  ],
+  "notes": "This is a very good place to add a note that I can edit later. \n"
 }

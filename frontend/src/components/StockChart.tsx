@@ -43,6 +43,8 @@ interface StockChartProps {
   placingWaveLabel: WaveLabelCode | null;
   onWaveLabelPlaced: (label: WaveLabel) => void;
   onCancelWaveLabel: () => void;
+  notes: string;
+  onNotesChange: (value: string) => void;
 }
 
 interface DragRect {
@@ -81,6 +83,8 @@ export default function StockChart({
   placingWaveLabel,
   onWaveLabelPlaced,
   onCancelWaveLabel,
+  notes,
+  onNotesChange,
 }: StockChartProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const chartRef = useRef<IChartApi | null>(null);
@@ -654,6 +658,33 @@ export default function StockChart({
           )}
         </div>
       )}
+
+      {/* Chart Notes Box in upper-right of Volume Pane (above Future Movement) */}
+      <div
+        className={`chart-notes-box ${notes.trim() ? "has-notes" : ""}`}
+        onMouseDown={(e) => e.stopPropagation()}
+        onWheel={(e) => e.stopPropagation()}
+      >
+        <textarea
+          className="chart-notes-textarea"
+          value={notes}
+          onChange={(e) => onNotesChange(e.target.value)}
+          placeholder="Add chart notes..."
+          aria-label="Chart notes"
+          spellCheck={true}
+        />
+        {notes.length > 0 && (
+          <button
+            type="button"
+            className="chart-notes-clear"
+            onClick={() => onNotesChange("")}
+            title="Clear chart notes"
+            aria-label="Clear chart notes"
+          >
+            &times;
+          </button>
+        )}
+      </div>
 
       <div
         ref={containerRef}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "symbol": "SPY",
+  "updated_at": "2026-12-18T04:05:14.298219Z",
+  "range": "ALL",
+  "toggles": {
+    "ema21": true,
+    "sma50": false,
+    "sma150": false,
+    "volMa65": true,
+    "priceLabels": false,
+    "zigzag": true
+  },
+  "zigzag_pct": 13.0,
+  "octave_box": {
+    "start_date": "2026-03-30",
+    "end_date": "2026-10-06",
+    "low_price": 629.28,
+    "high_price": 781.62,
+    "divisions": 8,
+    "duplicate_right": true,
+    "show_diagonals": true,
+    "grid_color": "#000000",
+    "grid_width": 0.5,
+    "diagonal_color": "#9ca3af",
+    "diagonal_width": 1.0
+  },
+  "wave_labels": [],
+  "notes": "Price has reclaimed 5/8 of the initial range in 3/8 of the time. Not bullish. "
+}

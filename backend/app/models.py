@@ -110,6 +110,7 @@ class SavedChartState(BaseModel):
     zigzag_pct: float = 5.0
     octave_box: Optional[OctaveBoxConfig] = None
     wave_labels: List[WaveLabel] = []
+    notes: str = ""
 
 
 class SavedChartStateResponse(BaseModel):

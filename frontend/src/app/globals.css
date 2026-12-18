@@ -584,6 +584,83 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* CHART NOTES BOX (top-right of volume pane, above Future Movement) */
+.chart-notes-box {
+  position: absolute;
+  top: 6px;
+  right: 68px;
+  width: clamp(170px, 18%, 240px);
+  height: calc(24% - 14px);
+  min-height: 52px;
+  max-height: 150px;
+  z-index: 15;
+  display: flex;
+  border: 1px dashed rgba(100, 116, 139, 0.45);
+  border-radius: 4px;
+  background: rgba(246, 245, 240, 0.72);
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.chart-notes-box.has-notes {
+  border-style: solid;
+  border-color: #a8a497;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.chart-notes-box:hover {
+  border-color: #64748b;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.chart-notes-box:focus-within {
+  border-style: solid;
+  border-color: #1f7a3d;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+.chart-notes-textarea {
+  width: 100%;
+  height: 100%;
+  padding: 5px 22px 5px 8px;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: #0f172a;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.chart-notes-textarea::placeholder {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.chart-notes-clear {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-notes-clear:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
 .error-banner {
   background: #fee2e2;
   color: #991b1b;
