@@ -7,9 +7,9 @@
     "change": 0.67,
     "percentChange": 1.63,
     "close": 41.05,
-    "quoteTime": 1797544840129,
+    "quoteTime": 1797548422163,
     "tradeTime": 1797542100466,
-    "bid": 40.91,
+    "bid": 41.11,
     "ask": 42.33,
     "last": 41.72,
     "mark": 41.72,
@@ -65,15 +65,15 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200347,
           "netChange": 0.0,
-          "volatility": 231.569,
+          "volatility": 242.482,
           "delta": 0.86,
           "gamma": 0.045,
-          "theta": -0.399,
+          "theta": -0.397,
           "vega": 0.005,
           "rho": 0.001,
           "openInterest": 0,
           "timeValue": -0.37,
-          "theoreticalOptionValue": 5.119,
+          "theoreticalOptionValue": 5.117,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -102,10 +102,10 @@
           "low52Week": 0.0,
           "breakEven": 41.35,
           "ssid": 151791765,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "38.0": [
@@ -130,15 +130,15 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200096,
           "netChange": 0.0,
-          "volatility": 195.978,
-          "delta": 0.839,
+          "volatility": 205.201,
+          "delta": 0.838,
           "gamma": 0.059,
-          "theta": -0.399,
+          "theta": -0.397,
           "vega": 0.005,
           "rho": 0.001,
           "openInterest": 0,
           "timeValue": -0.42,
-          "theoreticalOptionValue": 4.119,
+          "theoreticalOptionValue": 4.117,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -167,10 +167,10 @@
           "low52Week": 0.0,
           "breakEven": 41.3,
           "ssid": 151791464,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "39.0": [
@@ -195,15 +195,15 @@
           "tradeTimeInLong": 1794504761972,
           "quoteTimeInLong": 1797541200700,
           "netChange": 2.6,
-          "volatility": 103.286,
+          "volatility": 108.126,
           "delta": 0.906,
           "gamma": 0.077,
-          "theta": -0.124,
-          "vega": 0.004,
+          "theta": -0.122,
+          "vega": 0.003,
           "rho": 0.001,
           "openInterest": 0,
           "timeValue": 2.47,
-          "theoreticalOptionValue": 2.844,
+          "theoreticalOptionValue": 2.842,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -232,10 +232,10 @@
           "low52Week": 5.19,
           "breakEven": 41.35,
           "ssid": 151791788,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "40.0": [
@@ -260,15 +260,15 @@
           "tradeTimeInLong": 1797452043720,
           "quoteTimeInLong": 1797541200376,
           "netChange": -0.14,
-          "volatility": 122.023,
+          "volatility": 127.729,
           "delta": 0.763,
           "gamma": 0.119,
-          "theta": -0.399,
-          "vega": 0.007,
+          "theta": -0.397,
+          "vega": 0.006,
           "rho": 0.001,
           "openInterest": 0,
           "timeValue": -0.27,
-          "theoreticalOptionValue": 2.119,
+          "theoreticalOptionValue": 2.117,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -297,10 +297,10 @@
           "low52Week": 1.45,
           "breakEven": 41.58,
           "ssid": 135864010,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "41.0": [
@@ -325,15 +325,15 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200572,
           "netChange": 0.0,
-          "volatility": 200.735,
+          "volatility": 210.146,
           "delta": 0.59,
           "gamma": 0.091,
-          "theta": -1.373,
+          "theta": -1.371,
           "vega": 0.008,
           "rho": 0.001,
           "openInterest": 0,
           "timeValue": 0.755,
-          "theoreticalOptionValue": 2.093,
+          "theoreticalOptionValue": 2.091,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -362,10 +362,10 @@
           "low52Week": 0.0,
           "breakEven": 42.48,
           "ssid": 151791540,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "42.0": [
@@ -390,13 +390,13 @@
           "tradeTimeInLong": 1793975402235,
           "quoteTimeInLong": 1797541200344,
           "netChange": 1.46,
-          "volatility": 45.588,
+          "volatility": 47.855,
           "delta": 0.401,
-          "gamma": 0.397,
+          "gamma": 0.396,
           "theta": -0.275,
           "vega": 0.008,
           "rho": 0.0,
-          "openInterest": 1,
+          "openInterest": 0,
           "timeValue": 2.2,
           "theoreticalOptionValue": 0.275,
           "theoreticalVolatility": 29.0,
@@ -427,10 +427,10 @@
           "low52Week": 2.2,
           "breakEven": 42.28,
           "ssid": 151791737,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "43.0": [
@@ -455,13 +455,13 @@
           "tradeTimeInLong": 1795453424961,
           "quoteTimeInLong": 1797541200572,
           "netChange": 1.22,
-          "volatility": 70.187,
+          "volatility": 73.588,
           "delta": 0.21,
           "gamma": 0.192,
           "theta": -0.175,
           "vega": 0.006,
           "rho": 0.0,
-          "openInterest": 1,
+          "openInterest": 0,
           "timeValue": 1.75,
           "theoreticalOptionValue": 0.175,
           "theoreticalVolatility": 29.0,
@@ -492,10 +492,10 @@
           "low52Week": 1.75,
           "breakEven": 43.18,
           "ssid": 151791662,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "44.0": [
@@ -520,13 +520,13 @@
           "tradeTimeInLong": 1796921186115,
           "quoteTimeInLong": 1797541200057,
           "netChange": -0.18,
-          "volatility": 84.443,
+          "volatility": 88.506,
           "delta": 0.116,
           "gamma": 0.108,
           "theta": -0.1,
           "vega": 0.004,
           "rho": 0.0,
-          "openInterest": 87,
+          "openInterest": 0,
           "timeValue": 0.2,
           "theoreticalOptionValue": 0.1,
           "theoreticalVolatility": 29.0,
@@ -557,10 +557,10 @@
           "low52Week": 0.2,
           "breakEven": 44.1,
           "ssid": 151791786,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "45.0": [
@@ -585,13 +585,13 @@
           "tradeTimeInLong": 1797013083084,
           "quoteTimeInLong": 1797541200281,
           "netChange": -0.13,
-          "volatility": 196.548,
+          "volatility": 205.945,
           "delta": 0.243,
           "gamma": 0.075,
           "theta": -0.575,
-          "vega": 0.007,
+          "vega": 0.006,
           "rho": 0.0,
-          "openInterest": 255,
+          "openInterest": 0,
           "timeValue": 0.15,
           "theoreticalOptionValue": 0.575,
           "theoreticalVolatility": 29.0,
@@ -622,10 +622,10 @@
           "low52Week": 0.1,
           "breakEven": 45.58,
           "ssid": 135863587,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "46.0": [
@@ -650,13 +650,13 @@
           "tradeTimeInLong": 1795626124416,
           "quoteTimeInLong": 1797541200373,
           "netChange": 0.69,
-          "volatility": 152.406,
+          "volatility": 159.691,
           "delta": 0.114,
           "gamma": 0.059,
           "theta": -0.175,
           "vega": 0.004,
           "rho": 0.0,
-          "openInterest": 188,
+          "openInterest": 0,
           "timeValue": 0.9,
           "theoreticalOptionValue": 0.175,
           "theoreticalVolatility": 29.0,
@@ -687,10 +687,10 @@
           "low52Week": 0.55,
           "breakEven": 46.18,
           "ssid": 151791955,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ]
     },
@@ -717,7 +717,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201834,
           "netChange": 0.0,
-          "volatility": 42.194,
+          "volatility": 42.258,
           "delta": 0.86,
           "gamma": 0.045,
           "theta": -0.02,
@@ -754,10 +754,10 @@
           "low52Week": 0.0,
           "breakEven": 41.95,
           "ssid": 152961415,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "38.0": [
@@ -782,11 +782,11 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201834,
           "netChange": 0.0,
-          "volatility": 46.678,
+          "volatility": 46.749,
           "delta": 0.784,
           "gamma": 0.054,
           "theta": -0.029,
-          "vega": 0.035,
+          "vega": 0.034,
           "rho": 0.022,
           "openInterest": 0,
           "timeValue": 0.18,
@@ -819,10 +819,10 @@
           "low52Week": 0.0,
           "breakEven": 41.9,
           "ssid": 152961542,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "39.0": [
@@ -847,7 +847,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201834,
           "netChange": 0.0,
-          "volatility": 34.321,
+          "volatility": 34.373,
           "delta": 0.776,
           "gamma": 0.074,
           "theta": -0.022,
@@ -884,10 +884,10 @@
           "low52Week": 0.0,
           "breakEven": 42.18,
           "ssid": 152961283,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "40.0": [
@@ -912,13 +912,13 @@
           "tradeTimeInLong": 1795195976840,
           "quoteTimeInLong": 1797541201834,
           "netChange": 2.34,
-          "volatility": 33.124,
+          "volatility": 33.176,
           "delta": 0.695,
           "gamma": 0.09,
           "theta": -0.025,
           "vega": 0.041,
           "rho": 0.021,
-          "openInterest": 1,
+          "openInterest": 0,
           "timeValue": 2.77,
           "theoreticalOptionValue": 2.559,
           "theoreticalVolatility": 29.0,
@@ -949,10 +949,10 @@
           "low52Week": 4.49,
           "breakEven": 42.3,
           "ssid": 152641963,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "41.0": [
@@ -977,7 +977,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201834,
           "netChange": 0.0,
-          "volatility": 29.512,
+          "volatility": 29.558,
           "delta": 0.604,
           "gamma": 0.111,
           "theta": -0.024,
@@ -1014,10 +1014,10 @@
           "low52Week": 0.0,
           "breakEven": 42.65,
           "ssid": 152961685,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "42.0": [
@@ -1042,13 +1042,13 @@
           "tradeTimeInLong": 1797440704299,
           "quoteTimeInLong": 1797541200435,
           "netChange": -0.08,
-          "volatility": 28.005,
+          "volatility": 28.041,
           "delta": 0.487,
           "gamma": 0.121,
           "theta": -0.024,
           "vega": 0.047,
           "rho": 0.015,
-          "openInterest": 15,
+          "openInterest": 0,
           "timeValue": 1.2,
           "theoreticalOptionValue": 1.2,
           "theoreticalVolatility": 29.0,
@@ -1079,10 +1079,10 @@
           "low52Week": 1.2,
           "breakEven": 43.2,
           "ssid": 152961551,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "43.0": [
@@ -1107,13 +1107,13 @@
           "tradeTimeInLong": 1797367511224,
           "quoteTimeInLong": 1797541200438,
           "netChange": -0.26,
-          "volatility": 44.414,
+          "volatility": 44.476,
           "delta": 0.432,
           "gamma": 0.075,
           "theta": -0.036,
           "vega": 0.046,
           "rho": 0.013,
-          "openInterest": 2,
+          "openInterest": 0,
           "timeValue": 0.7,
           "theoreticalOptionValue": 1.55,
           "theoreticalVolatility": 29.0,
@@ -1144,10 +1144,10 @@
           "low52Week": 0.7,
           "breakEven": 44.55,
           "ssid": 152961393,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "44.0": [
@@ -1172,13 +1172,13 @@
           "tradeTimeInLong": 1797529460971,
           "quoteTimeInLong": 1797541200064,
           "netChange": -0.02,
-          "volatility": 32.069,
+          "volatility": 32.113,
           "delta": 0.297,
           "gamma": 0.092,
           "theta": -0.023,
           "vega": 0.041,
           "rho": 0.009,
-          "openInterest": 39,
+          "openInterest": 0,
           "timeValue": 0.66,
           "theoreticalOptionValue": 0.675,
           "theoreticalVolatility": 29.0,
@@ -1209,10 +1209,10 @@
           "low52Week": 0.4,
           "breakEven": 44.68,
           "ssid": 152961633,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "45.0": [
@@ -1237,13 +1237,13 @@
           "tradeTimeInLong": 1797525985960,
           "quoteTimeInLong": 1797541203646,
           "netChange": -0.04,
-          "volatility": 40.235,
+          "volatility": 40.291,
           "delta": 0.273,
           "gamma": 0.07,
           "theta": -0.028,
           "vega": 0.039,
           "rho": 0.008,
-          "openInterest": 24,
+          "openInterest": 0,
           "timeValue": 0.36,
           "theoreticalOptionValue": 0.75,
           "theoreticalVolatility": 29.0,
@@ -1274,10 +1274,10 @@
           "low52Week": 0.36,
           "breakEven": 45.75,
           "ssid": 152641931,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "46.0": [
@@ -1302,7 +1302,7 @@
           "tradeTimeInLong": 1797536345530,
           "quoteTimeInLong": 1797541200397,
           "netChange": 0.09,
-          "volatility": 34.267,
+          "volatility": 34.315,
           "delta": 0.17,
           "gamma": 0.063,
           "theta": -0.018,
@@ -1339,10 +1339,10 @@
           "low52Week": 0.35,
           "breakEven": 46.35,
           "ssid": 152961331,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ]
     },
@@ -1369,7 +1369,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200434,
           "netChange": 0.0,
-          "volatility": 51.578,
+          "volatility": 51.614,
           "delta": 0.742,
           "gamma": 0.035,
           "theta": -0.022,
@@ -1377,7 +1377,7 @@
           "rho": 0.037,
           "openInterest": 0,
           "timeValue": 0.88,
-          "theoreticalOptionValue": 6.192,
+          "theoreticalOptionValue": 6.193,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -1406,10 +1406,10 @@
           "low52Week": 0.0,
           "breakEven": 42.6,
           "ssid": 155176324,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "38.0": [
@@ -1434,7 +1434,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200434,
           "netChange": 0.0,
-          "volatility": 46.502,
+          "volatility": 46.535,
           "delta": 0.714,
           "gamma": 0.042,
           "theta": -0.021,
@@ -1471,10 +1471,10 @@
           "low52Week": 0.0,
           "breakEven": 42.7,
           "ssid": 155176072,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "39.0": [
@@ -1499,12 +1499,12 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200333,
           "netChange": 0.0,
-          "volatility": 41.251,
+          "volatility": 41.281,
           "delta": 0.679,
           "gamma": 0.05,
           "theta": -0.019,
           "vega": 0.062,
-          "rho": 0.038,
+          "rho": 0.037,
           "openInterest": 0,
           "timeValue": 1.23,
           "theoreticalOptionValue": 4.293,
@@ -1536,10 +1536,10 @@
           "low52Week": 0.0,
           "breakEven": 42.95,
           "ssid": 155176060,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "40.0": [
@@ -1564,7 +1564,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200460,
           "netChange": 0.0,
-          "volatility": 36.495,
+          "volatility": 36.522,
           "delta": 0.633,
           "gamma": 0.059,
           "theta": -0.018,
@@ -1601,10 +1601,10 @@
           "low52Week": 0.0,
           "breakEven": 43.48,
           "ssid": 155176234,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "41.0": [
@@ -1629,7 +1629,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200361,
           "netChange": 0.0,
-          "volatility": 34.187,
+          "volatility": 34.212,
           "delta": 0.571,
           "gamma": 0.066,
           "theta": -0.018,
@@ -1666,10 +1666,10 @@
           "low52Week": 0.0,
           "breakEven": 43.75,
           "ssid": 155176278,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "42.0": [
@@ -1694,11 +1694,11 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200306,
           "netChange": 0.0,
-          "volatility": 36.557,
+          "volatility": 36.579,
           "delta": 0.508,
           "gamma": 0.063,
           "theta": -0.019,
-          "vega": 0.07,
+          "vega": 0.069,
           "rho": 0.031,
           "openInterest": 0,
           "timeValue": 2.375,
@@ -1731,10 +1731,10 @@
           "low52Week": 0.0,
           "breakEven": 44.38,
           "ssid": 155176067,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "43.0": [
@@ -1759,7 +1759,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200434,
           "netChange": 0.0,
-          "volatility": 37.534,
+          "volatility": 37.557,
           "delta": 0.449,
           "gamma": 0.06,
           "theta": -0.02,
@@ -1796,10 +1796,10 @@
           "low52Week": 0.0,
           "breakEven": 45.03,
           "ssid": 155176445,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "44.0": [
@@ -1824,7 +1824,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200674,
           "netChange": 0.0,
-          "volatility": 38.818,
+          "volatility": 38.841,
           "delta": 0.398,
           "gamma": 0.057,
           "theta": -0.02,
@@ -1861,10 +1861,10 @@
           "low52Week": 0.0,
           "breakEven": 45.75,
           "ssid": 155176150,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "45.0": [
@@ -1889,7 +1889,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200674,
           "netChange": 0.0,
-          "volatility": 41.328,
+          "volatility": 41.353,
           "delta": 0.358,
           "gamma": 0.052,
           "theta": -0.021,
@@ -1926,10 +1926,10 @@
           "low52Week": 0.0,
           "breakEven": 46.6,
           "ssid": 155176047,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "46.0": [
@@ -1954,7 +1954,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200285,
           "netChange": 0.0,
-          "volatility": 44.927,
+          "volatility": 44.954,
           "delta": 0.331,
           "gamma": 0.046,
           "theta": -0.022,
@@ -1991,10 +1991,10 @@
           "low52Week": 0.0,
           "breakEven": 47.55,
           "ssid": 155176312,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ]
     },
@@ -2021,8 +2021,8 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201295,
           "netChange": 0.0,
-          "volatility": 31.674,
-          "delta": 0.822,
+          "volatility": 31.69,
+          "delta": 0.821,
           "gamma": 0.066,
           "theta": -0.004,
           "vega": 0.048,
@@ -2058,10 +2058,10 @@
           "low52Week": 0.0,
           "breakEven": 42.75,
           "ssid": 154503992,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "38.0": [
@@ -2086,7 +2086,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201830,
           "netChange": 0.0,
-          "volatility": 30.074,
+          "volatility": 30.09,
           "delta": 0.761,
           "gamma": 0.074,
           "theta": -0.005,
@@ -2123,10 +2123,10 @@
           "low52Week": 0.0,
           "breakEven": 42.85,
           "ssid": 154503877,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "39.0": [
@@ -2151,7 +2151,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201830,
           "netChange": 0.0,
-          "volatility": 28.522,
+          "volatility": 28.537,
           "delta": 0.692,
           "gamma": 0.081,
           "theta": -0.006,
@@ -2159,7 +2159,7 @@
           "rho": 0.034,
           "openInterest": 0,
           "timeValue": 1.48,
-          "theoreticalOptionValue": 3.344,
+          "theoreticalOptionValue": 3.345,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -2188,10 +2188,10 @@
           "low52Week": 0.0,
           "breakEven": 43.2,
           "ssid": 154504051,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "40.0": [
@@ -2216,15 +2216,15 @@
           "tradeTimeInLong": 1797444025787,
           "quoteTimeInLong": 1797541200149,
           "netChange": 0.09,
-          "volatility": 26.585,
+          "volatility": 26.599,
           "delta": 0.615,
           "gamma": 0.088,
           "theta": -0.006,
           "vega": 0.074,
           "rho": 0.034,
-          "openInterest": 28,
+          "openInterest": 0,
           "timeValue": 1.9,
-          "theoreticalOptionValue": 2.591,
+          "theoreticalOptionValue": 2.592,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -2253,10 +2253,10 @@
           "low52Week": 2.4,
           "breakEven": 44.15,
           "ssid": 143125799,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "41.0": [
@@ -2281,7 +2281,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201828,
           "netChange": 0.0,
-          "volatility": 41.811,
+          "volatility": 41.828,
           "delta": 0.531,
           "gamma": 0.049,
           "theta": -0.013,
@@ -2318,10 +2318,10 @@
           "low52Week": 0.0,
           "breakEven": 44.28,
           "ssid": 154504186,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "42.0": [
@@ -2346,13 +2346,13 @@
           "tradeTimeInLong": 1797435462853,
           "quoteTimeInLong": 1797541200070,
           "netChange": -0.23,
-          "volatility": 37.911,
+          "volatility": 37.927,
           "delta": 0.473,
           "gamma": 0.054,
           "theta": -0.012,
           "vega": 0.081,
           "rho": 0.035,
-          "openInterest": 260,
+          "openInterest": 0,
           "timeValue": 2.4,
           "theoreticalOptionValue": 2.525,
           "theoreticalVolatility": 29.0,
@@ -2383,10 +2383,10 @@
           "low52Week": 2.4,
           "breakEven": 44.53,
           "ssid": 154503981,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "43.0": [
@@ -2411,13 +2411,13 @@
           "tradeTimeInLong": 1796932357894,
           "quoteTimeInLong": 1797541201828,
           "netChange": 0.09,
-          "volatility": 39.277,
+          "volatility": 39.293,
           "delta": 0.426,
           "gamma": 0.05,
           "theta": -0.013,
           "vega": 0.08,
           "rho": 0.033,
-          "openInterest": 27,
+          "openInterest": 0,
           "timeValue": 2.3,
           "theoreticalOptionValue": 2.25,
           "theoreticalVolatility": 29.0,
@@ -2448,10 +2448,10 @@
           "low52Week": 2.3,
           "breakEven": 45.25,
           "ssid": 154503900,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "44.0": [
@@ -2476,13 +2476,13 @@
           "tradeTimeInLong": 1797264405729,
           "quoteTimeInLong": 1797541201830,
           "netChange": 0.1,
-          "volatility": 40.719,
+          "volatility": 40.736,
           "delta": 0.385,
           "gamma": 0.047,
           "theta": -0.013,
           "vega": 0.078,
           "rho": 0.03,
-          "openInterest": 52,
+          "openInterest": 0,
           "timeValue": 2.0,
           "theoreticalOptionValue": 2.025,
           "theoreticalVolatility": 29.0,
@@ -2513,10 +2513,10 @@
           "low52Week": 1.9,
           "breakEven": 46.03,
           "ssid": 154504275,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "45.0": [
@@ -2541,13 +2541,13 @@
           "tradeTimeInLong": 1797435147117,
           "quoteTimeInLong": 1797541200444,
           "netChange": -0.58,
-          "volatility": 43.007,
+          "volatility": 43.026,
           "delta": 0.354,
           "gamma": 0.043,
           "theta": -0.014,
           "vega": 0.076,
           "rho": 0.029,
-          "openInterest": 474,
+          "openInterest": 0,
           "timeValue": 1.0,
           "theoreticalOptionValue": 1.9,
           "theoreticalVolatility": 29.0,
@@ -2578,10 +2578,10 @@
           "low52Week": 1.0,
           "breakEven": 46.9,
           "ssid": 143125760,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "46.0": [
@@ -2606,13 +2606,13 @@
           "tradeTimeInLong": 1796924771692,
           "quoteTimeInLong": 1797541200674,
           "netChange": -0.09,
-          "volatility": 40.145,
+          "volatility": 40.162,
           "delta": 0.299,
           "gamma": 0.042,
           "theta": -0.012,
           "vega": 0.071,
           "rho": 0.025,
-          "openInterest": 1,
+          "openInterest": 0,
           "timeValue": 1.2,
           "theoreticalOptionValue": 1.425,
           "theoreticalVolatility": 29.0,
@@ -2643,10 +2643,10 @@
           "low52Week": 1.2,
           "breakEven": 47.43,
           "ssid": 154504273,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ]
     },
@@ -2673,13 +2673,13 @@
           "tradeTimeInLong": 1794840872604,
           "quoteTimeInLong": 1797541201839,
           "netChange": 1.91,
-          "volatility": 37.21,
+          "volatility": 37.22,
           "delta": 0.703,
           "gamma": 0.034,
           "theta": -0.008,
           "vega": 0.098,
           "rho": 0.084,
-          "openInterest": 1,
+          "openInterest": 0,
           "timeValue": 3.68,
           "theoreticalOptionValue": 6.396,
           "theoreticalVolatility": 29.0,
@@ -2710,10 +2710,10 @@
           "low52Week": 7.9,
           "breakEven": 43.45,
           "ssid": 150220981,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "38.0": [
@@ -2738,7 +2738,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201839,
           "netChange": 0.0,
-          "volatility": 33.677,
+          "volatility": 33.686,
           "delta": 0.674,
           "gamma": 0.04,
           "theta": -0.007,
@@ -2775,10 +2775,10 @@
           "low52Week": 0.0,
           "breakEven": 43.75,
           "ssid": 150221020,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "39.0": [
@@ -2803,7 +2803,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201837,
           "netChange": 0.0,
-          "volatility": 31.639,
+          "volatility": 31.648,
           "delta": 0.634,
           "gamma": 0.044,
           "theta": -0.007,
@@ -2811,7 +2811,7 @@
           "rho": 0.084,
           "openInterest": 0,
           "timeValue": 2.78,
-          "theoreticalOptionValue": 4.639,
+          "theoreticalOptionValue": 4.64,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -2840,10 +2840,10 @@
           "low52Week": 0.0,
           "breakEven": 44.5,
           "ssid": 150221373,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "40.0": [
@@ -2868,13 +2868,13 @@
           "tradeTimeInLong": 1797444025787,
           "quoteTimeInLong": 1797541200115,
           "netChange": 0.15,
-          "volatility": 31.109,
+          "volatility": 31.118,
           "delta": 0.588,
           "gamma": 0.045,
           "theta": -0.007,
           "vega": 0.112,
           "rho": 0.082,
-          "openInterest": 32,
+          "openInterest": 0,
           "timeValue": 2.94,
           "theoreticalOptionValue": 4.046,
           "theoreticalVolatility": 29.0,
@@ -2905,10 +2905,10 @@
           "low52Week": 3.9,
           "breakEven": 44.7,
           "ssid": 150221314,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "41.0": [
@@ -2933,7 +2933,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201837,
           "netChange": 0.0,
-          "volatility": 29.773,
+          "volatility": 29.781,
           "delta": 0.54,
           "gamma": 0.048,
           "theta": -0.007,
@@ -2941,7 +2941,7 @@
           "rho": 0.079,
           "openInterest": 0,
           "timeValue": 3.58,
-          "theoreticalOptionValue": 3.405,
+          "theoreticalOptionValue": 3.406,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -2970,10 +2970,10 @@
           "low52Week": 0.0,
           "breakEven": 45.3,
           "ssid": 150221328,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "42.0": [
@@ -2998,7 +2998,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201839,
           "netChange": 0.0,
-          "volatility": 37.467,
+          "volatility": 37.474,
           "delta": 0.511,
           "gamma": 0.037,
           "theta": -0.01,
@@ -3035,10 +3035,10 @@
           "low52Week": 0.0,
           "breakEven": 45.85,
           "ssid": 150221174,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "43.0": [
@@ -3063,7 +3063,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201839,
           "netChange": 0.0,
-          "volatility": 38.314,
+          "volatility": 38.321,
           "delta": 0.477,
           "gamma": 0.036,
           "theta": -0.01,
@@ -3100,10 +3100,10 @@
           "low52Week": 0.0,
           "breakEven": 46.55,
           "ssid": 150221333,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "44.0": [
@@ -3128,13 +3128,13 @@
           "tradeTimeInLong": 1795452742449,
           "quoteTimeInLong": 1797541201837,
           "netChange": 1.07,
-          "volatility": 37.12,
+          "volatility": 37.128,
           "delta": 0.437,
           "gamma": 0.037,
           "theta": -0.01,
           "vega": 0.114,
           "rho": 0.068,
-          "openInterest": 3,
+          "openInterest": 0,
           "timeValue": 3.8,
           "theoreticalOptionValue": 3.05,
           "theoreticalVolatility": 29.0,
@@ -3165,10 +3165,10 @@
           "low52Week": 3.8,
           "breakEven": 47.05,
           "ssid": 150221088,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "45.0": [
@@ -3193,13 +3193,13 @@
           "tradeTimeInLong": 1797431411984,
           "quoteTimeInLong": 1797541200185,
           "netChange": -0.18,
-          "volatility": 36.932,
+          "volatility": 36.94,
           "delta": 0.402,
           "gamma": 0.036,
           "theta": -0.01,
           "vega": 0.112,
           "rho": 0.064,
-          "openInterest": 46,
+          "openInterest": 0,
           "timeValue": 2.25,
           "theoreticalOptionValue": 2.7,
           "theoreticalVolatility": 29.0,
@@ -3230,10 +3230,10 @@
           "low52Week": 2.1,
           "breakEven": 47.7,
           "ssid": 150220953,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "46.0": [
@@ -3258,13 +3258,13 @@
           "tradeTimeInLong": 1793820151844,
           "quoteTimeInLong": 1797541200700,
           "netChange": 0.97,
-          "volatility": 35.541,
+          "volatility": 35.548,
           "delta": 0.361,
           "gamma": 0.036,
           "theta": -0.009,
           "vega": 0.109,
           "rho": 0.059,
-          "openInterest": 7,
+          "openInterest": 0,
           "timeValue": 3.1,
           "theoreticalOptionValue": 2.25,
           "theoreticalVolatility": 29.0,
@@ -3295,10 +3295,10 @@
           "low52Week": 1.96,
           "breakEven": 48.25,
           "ssid": 150221308,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ]
     }
@@ -3327,7 +3327,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201192,
           "netChange": 0.0,
-          "volatility": 231.569,
+          "volatility": 242.482,
           "delta": -0.141,
           "gamma": 0.045,
           "theta": -0.375,
@@ -3364,10 +3364,10 @@
           "low52Week": 0.0,
           "breakEven": 36.63,
           "ssid": 151791526,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "38.0": [
@@ -3392,13 +3392,13 @@
           "tradeTimeInLong": 1797268772415,
           "quoteTimeInLong": 1797541200079,
           "netChange": 0.03,
-          "volatility": 195.978,
+          "volatility": 205.201,
           "delta": -0.162,
           "gamma": 0.059,
           "theta": -0.375,
           "vega": 0.005,
           "rho": 0.0,
-          "openInterest": 5,
+          "openInterest": 0,
           "timeValue": 0.1,
           "theoreticalOptionValue": 0.375,
           "theoreticalVolatility": 29.0,
@@ -3429,10 +3429,10 @@
           "low52Week": 0.1,
           "breakEven": 37.63,
           "ssid": 151791901,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "39.0": [
@@ -3457,13 +3457,13 @@
           "tradeTimeInLong": 1797258605393,
           "quoteTimeInLong": 1797541200081,
           "netChange": 0.1,
-          "volatility": 103.286,
+          "volatility": 108.126,
           "delta": -0.095,
           "gamma": 0.077,
           "theta": -0.1,
-          "vega": 0.004,
+          "vega": 0.003,
           "rho": 0.0,
-          "openInterest": 12,
+          "openInterest": 0,
           "timeValue": 0.3,
           "theoreticalOptionValue": 0.1,
           "theoreticalVolatility": 29.0,
@@ -3494,10 +3494,10 @@
           "low52Week": 0.3,
           "breakEven": 38.9,
           "ssid": 151791527,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "40.0": [
@@ -3522,13 +3522,13 @@
           "tradeTimeInLong": 1797436605381,
           "quoteTimeInLong": 1797541200193,
           "netChange": -0.34,
-          "volatility": 122.023,
+          "volatility": 127.729,
           "delta": -0.238,
           "gamma": 0.119,
           "theta": -0.375,
-          "vega": 0.007,
+          "vega": 0.006,
           "rho": 0.0,
-          "openInterest": 267,
+          "openInterest": 0,
           "timeValue": 0.11,
           "theoreticalOptionValue": 0.375,
           "theoreticalVolatility": 29.0,
@@ -3559,10 +3559,10 @@
           "low52Week": 0.11,
           "breakEven": 39.63,
           "ssid": 135863080,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "41.0": [
@@ -3587,13 +3587,13 @@
           "tradeTimeInLong": 1794412461115,
           "quoteTimeInLong": 1797541200178,
           "netChange": -0.2,
-          "volatility": 200.735,
+          "volatility": 210.146,
           "delta": -0.411,
           "gamma": 0.091,
           "theta": -1.35,
           "vega": 0.008,
           "rho": 0.0,
-          "openInterest": 61,
+          "openInterest": 0,
           "timeValue": 0.8,
           "theoreticalOptionValue": 1.35,
           "theoreticalVolatility": 29.0,
@@ -3624,10 +3624,10 @@
           "low52Week": 0.8,
           "breakEven": 39.65,
           "ssid": 151791798,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "42.0": [
@@ -3652,15 +3652,15 @@
           "tradeTimeInLong": 1797537098085,
           "quoteTimeInLong": 1797541200636,
           "netChange": -1.34,
-          "volatility": 45.588,
-          "delta": -0.601,
-          "gamma": 0.401,
-          "theta": -0.252,
+          "volatility": 47.855,
+          "delta": -0.602,
+          "gamma": 0.4,
+          "theta": -0.254,
           "vega": 0.008,
           "rho": -0.001,
           "openInterest": 9,
           "timeValue": 0.07,
-          "theoreticalOptionValue": 0.532,
+          "theoreticalOptionValue": 0.534,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -3689,10 +3689,10 @@
           "low52Week": 0.35,
           "breakEven": 41.45,
           "ssid": 151791718,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "43.0": [
@@ -3717,15 +3717,15 @@
           "tradeTimeInLong": 1797536871807,
           "quoteTimeInLong": 1797541200572,
           "netChange": -1.36,
-          "volatility": 70.187,
-          "delta": -0.794,
-          "gamma": 0.195,
-          "theta": -0.154,
+          "volatility": 73.588,
+          "delta": -0.793,
+          "gamma": 0.194,
+          "theta": -0.156,
           "vega": 0.006,
           "rho": -0.001,
-          "openInterest": 2,
+          "openInterest": 0,
           "timeValue": -0.16,
-          "theoreticalOptionValue": 1.434,
+          "theoreticalOptionValue": 1.436,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -3754,10 +3754,10 @@
           "low52Week": 1.1,
           "breakEven": 41.38,
           "ssid": 151791835,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "44.0": [
@@ -3782,15 +3782,15 @@
           "tradeTimeInLong": 1797002535196,
           "quoteTimeInLong": 1797541201836,
           "netChange": -0.03,
-          "volatility": 84.443,
-          "delta": -0.887,
-          "gamma": 0.107,
-          "theta": -0.081,
+          "volatility": 88.506,
+          "delta": -0.886,
+          "gamma": 0.106,
+          "theta": -0.082,
           "vega": 0.004,
           "rho": -0.001,
-          "openInterest": 8,
+          "openInterest": 0,
           "timeValue": 1.02,
-          "theoreticalOptionValue": 2.361,
+          "theoreticalOptionValue": 2.362,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -3819,10 +3819,10 @@
           "low52Week": 1.0,
           "breakEven": 41.25,
           "ssid": 151791669,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "45.0": [
@@ -3847,15 +3847,15 @@
           "tradeTimeInLong": 1796844769134,
           "quoteTimeInLong": 1797541200061,
           "netChange": -1.25,
-          "volatility": 196.548,
+          "volatility": 205.945,
           "delta": -0.757,
           "gamma": 0.074,
-          "theta": -0.552,
-          "vega": 0.007,
+          "theta": -0.554,
+          "vega": 0.006,
           "rho": -0.001,
-          "openInterest": 1041,
+          "openInterest": 0,
           "timeValue": -0.3,
-          "theoreticalOptionValue": 3.832,
+          "theoreticalOptionValue": 3.834,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -3884,10 +3884,10 @@
           "low52Week": 1.5,
           "breakEven": 41.5,
           "ssid": 135863669,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "46.0": [
@@ -3912,15 +3912,15 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200412,
           "netChange": 0.0,
-          "volatility": 152.406,
-          "delta": -0.884,
+          "volatility": 159.691,
+          "delta": -0.883,
           "gamma": 0.055,
-          "theta": -0.151,
+          "theta": -0.153,
           "vega": 0.004,
           "rho": -0.001,
           "openInterest": 0,
           "timeValue": 0.02,
-          "theoreticalOptionValue": 4.431,
+          "theoreticalOptionValue": 4.433,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -3949,10 +3949,10 @@
           "low52Week": 0.0,
           "breakEven": 41.7,
           "ssid": 151791675,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ]
     },
@@ -3979,13 +3979,13 @@
           "tradeTimeInLong": 1796330437163,
           "quoteTimeInLong": 1797541201192,
           "netChange": 0.08,
-          "volatility": 42.194,
+          "volatility": 42.258,
           "delta": -0.141,
           "gamma": 0.045,
           "theta": -0.019,
           "vega": 0.026,
           "rho": -0.005,
-          "openInterest": 30,
+          "openInterest": 0,
           "timeValue": 0.35,
           "theoreticalOptionValue": 0.375,
           "theoreticalVolatility": 29.0,
@@ -4016,10 +4016,10 @@
           "low52Week": 0.35,
           "breakEven": 36.63,
           "ssid": 152961679,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "38.0": [
@@ -4044,13 +4044,13 @@
           "tradeTimeInLong": 1796917296341,
           "quoteTimeInLong": 1797541201192,
           "netChange": 0.08,
-          "volatility": 46.678,
+          "volatility": 46.749,
           "delta": -0.217,
           "gamma": 0.054,
           "theta": -0.028,
-          "vega": 0.035,
+          "vega": 0.034,
           "rho": -0.008,
-          "openInterest": 5,
+          "openInterest": 0,
           "timeValue": 0.53,
           "theoreticalOptionValue": 0.725,
           "theoreticalVolatility": 29.0,
@@ -4081,10 +4081,10 @@
           "low52Week": 0.45,
           "breakEven": 37.28,
           "ssid": 152961396,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "39.0": [
@@ -4109,13 +4109,13 @@
           "tradeTimeInLong": 1797022166559,
           "quoteTimeInLong": 1797541200700,
           "netChange": 0.14,
-          "volatility": 34.321,
+          "volatility": 34.373,
           "delta": -0.225,
           "gamma": 0.074,
           "theta": -0.021,
           "vega": 0.035,
           "rho": -0.008,
-          "openInterest": 2,
+          "openInterest": 0,
           "timeValue": 0.82,
           "theoreticalOptionValue": 0.55,
           "theoreticalVolatility": 29.0,
@@ -4146,10 +4146,10 @@
           "low52Week": 0.82,
           "breakEven": 38.45,
           "ssid": 152961620,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "40.0": [
@@ -4174,13 +4174,13 @@
           "tradeTimeInLong": 1797438002224,
           "quoteTimeInLong": 1797541200466,
           "netChange": -0.07,
-          "volatility": 33.124,
+          "volatility": 33.176,
           "delta": -0.306,
           "gamma": 0.09,
           "theta": -0.023,
           "vega": 0.041,
           "rho": -0.011,
-          "openInterest": 31,
+          "openInterest": 0,
           "timeValue": 1.0,
           "theoreticalOptionValue": 0.8,
           "theoreticalVolatility": 29.0,
@@ -4211,10 +4211,10 @@
           "low52Week": 0.5,
           "breakEven": 39.2,
           "ssid": 152642076,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "41.0": [
@@ -4239,13 +4239,13 @@
           "tradeTimeInLong": 1797437995246,
           "quoteTimeInLong": 1797541200636,
           "netChange": -0.16,
-          "volatility": 29.512,
+          "volatility": 29.558,
           "delta": -0.397,
           "gamma": 0.111,
           "theta": -0.023,
           "vega": 0.045,
           "rho": -0.014,
-          "openInterest": 11,
+          "openInterest": 0,
           "timeValue": 1.35,
           "theoreticalOptionValue": 1.025,
           "theoreticalVolatility": 29.0,
@@ -4276,10 +4276,10 @@
           "low52Week": 0.85,
           "breakEven": 39.98,
           "ssid": 152961442,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "42.0": [
@@ -4304,15 +4304,15 @@
           "tradeTimeInLong": 1797001634558,
           "quoteTimeInLong": 1797541201834,
           "netChange": 0.13,
-          "volatility": 28.005,
+          "volatility": 28.041,
           "delta": -0.514,
           "gamma": 0.122,
           "theta": -0.022,
           "vega": 0.047,
           "rho": -0.017,
-          "openInterest": 5,
+          "openInterest": 0,
           "timeValue": 2.04,
-          "theoreticalOptionValue": 1.442,
+          "theoreticalOptionValue": 1.441,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -4341,10 +4341,10 @@
           "low52Week": 2.32,
           "breakEven": 40.7,
           "ssid": 152961501,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "43.0": [
@@ -4369,15 +4369,15 @@
           "tradeTimeInLong": 1796406437015,
           "quoteTimeInLong": 1797541200283,
           "netChange": -1.13,
-          "volatility": 44.414,
+          "volatility": 44.476,
           "delta": -0.569,
           "gamma": 0.075,
           "theta": -0.035,
           "vega": 0.046,
-          "rho": -0.02,
-          "openInterest": 2,
+          "rho": -0.019,
+          "openInterest": 0,
           "timeValue": 0.47,
-          "theoreticalOptionValue": 2.792,
+          "theoreticalOptionValue": 2.791,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -4406,10 +4406,10 @@
           "low52Week": 1.75,
           "breakEven": 40.42,
           "ssid": 152961404,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "44.0": [
@@ -4434,13 +4434,13 @@
           "tradeTimeInLong": 1795551013499,
           "quoteTimeInLong": 1797541200438,
           "netChange": -1.55,
-          "volatility": 32.069,
+          "volatility": 32.113,
           "delta": -0.705,
           "gamma": 0.092,
           "theta": -0.022,
           "vega": 0.041,
           "rho": -0.022,
-          "openInterest": 1,
+          "openInterest": 0,
           "timeValue": -0.23,
           "theoreticalOptionValue": 2.918,
           "theoreticalVolatility": 29.0,
@@ -4471,10 +4471,10 @@
           "low52Week": 2.05,
           "breakEven": 40.92,
           "ssid": 152961702,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "45.0": [
@@ -4499,15 +4499,15 @@
           "tradeTimeInLong": 1796135428500,
           "quoteTimeInLong": 1797541200435,
           "netChange": -1.91,
-          "volatility": 40.235,
+          "volatility": 40.291,
           "delta": -0.728,
           "gamma": 0.07,
           "theta": -0.026,
           "vega": 0.039,
           "rho": -0.023,
-          "openInterest": 1,
+          "openInterest": 0,
           "timeValue": -0.88,
-          "theoreticalOptionValue": 3.993,
+          "theoreticalOptionValue": 3.992,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -4536,10 +4536,10 @@
           "low52Week": 2.4,
           "breakEven": 41.3,
           "ssid": 152642287,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "46.0": [
@@ -4564,9 +4564,9 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200427,
           "netChange": 0.0,
-          "volatility": 34.267,
+          "volatility": 34.315,
           "delta": -0.831,
-          "gamma": 0.061,
+          "gamma": 0.062,
           "theta": -0.017,
           "vega": 0.03,
           "rho": -0.023,
@@ -4601,10 +4601,10 @@
           "low52Week": 0.0,
           "breakEven": 41.3,
           "ssid": 152961347,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ]
     },
@@ -4631,7 +4631,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200460,
           "netChange": 0.0,
-          "volatility": 51.578,
+          "volatility": 51.614,
           "delta": -0.256,
           "gamma": 0.036,
           "theta": -0.023,
@@ -4668,10 +4668,10 @@
           "low52Week": 0.0,
           "breakEven": 35.45,
           "ssid": 155176342,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "38.0": [
@@ -4696,7 +4696,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200460,
           "netChange": 0.0,
-          "volatility": 46.502,
+          "volatility": 46.535,
           "delta": -0.285,
           "gamma": 0.042,
           "theta": -0.022,
@@ -4733,10 +4733,10 @@
           "low52Week": 0.0,
           "breakEven": 36.4,
           "ssid": 155176329,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "39.0": [
@@ -4761,7 +4761,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200460,
           "netChange": 0.0,
-          "volatility": 41.251,
+          "volatility": 41.281,
           "delta": -0.32,
           "gamma": 0.05,
           "theta": -0.021,
@@ -4798,10 +4798,10 @@
           "low52Week": 0.0,
           "breakEven": 37.35,
           "ssid": 155176138,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "40.0": [
@@ -4826,7 +4826,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200383,
           "netChange": 0.0,
-          "volatility": 36.495,
+          "volatility": 36.522,
           "delta": -0.366,
           "gamma": 0.059,
           "theta": -0.019,
@@ -4863,10 +4863,10 @@
           "low52Week": 0.0,
           "breakEven": 38.25,
           "ssid": 155176265,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "41.0": [
@@ -4891,7 +4891,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200347,
           "netChange": 0.0,
-          "volatility": 34.187,
+          "volatility": 34.212,
           "delta": -0.428,
           "gamma": 0.066,
           "theta": -0.019,
@@ -4928,10 +4928,10 @@
           "low52Week": 0.0,
           "breakEven": 38.95,
           "ssid": 155176267,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "42.0": [
@@ -4956,7 +4956,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200476,
           "netChange": 0.0,
-          "volatility": 36.557,
+          "volatility": 36.579,
           "delta": -0.491,
           "gamma": 0.062,
           "theta": -0.021,
@@ -4964,7 +4964,7 @@
           "rho": -0.041,
           "openInterest": 0,
           "timeValue": 2.145,
-          "theoreticalOptionValue": 2.734,
+          "theoreticalOptionValue": 2.733,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -4993,10 +4993,10 @@
           "low52Week": 0.0,
           "breakEven": 39.58,
           "ssid": 155176221,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "43.0": [
@@ -5021,7 +5021,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200134,
           "netChange": 0.0,
-          "volatility": 37.534,
+          "volatility": 37.557,
           "delta": -0.549,
           "gamma": 0.06,
           "theta": -0.021,
@@ -5058,10 +5058,10 @@
           "low52Week": 0.0,
           "breakEven": 40.13,
           "ssid": 155176423,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "44.0": [
@@ -5086,7 +5086,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200262,
           "netChange": 0.0,
-          "volatility": 38.818,
+          "volatility": 38.841,
           "delta": -0.601,
           "gamma": 0.057,
           "theta": -0.021,
@@ -5094,7 +5094,7 @@
           "rho": -0.051,
           "openInterest": 0,
           "timeValue": 1.12,
-          "theoreticalOptionValue": 4.11,
+          "theoreticalOptionValue": 4.109,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -5123,10 +5123,10 @@
           "low52Week": 0.0,
           "breakEven": 40.6,
           "ssid": 155176286,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "45.0": [
@@ -5151,7 +5151,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200202,
           "netChange": 0.0,
-          "volatility": 41.328,
+          "volatility": 41.353,
           "delta": -0.64,
           "gamma": 0.052,
           "theta": -0.022,
@@ -5159,7 +5159,7 @@
           "rho": -0.055,
           "openInterest": 0,
           "timeValue": 0.895,
-          "theoreticalOptionValue": 4.96,
+          "theoreticalOptionValue": 4.959,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -5188,10 +5188,10 @@
           "low52Week": 0.0,
           "breakEven": 40.83,
           "ssid": 155176379,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "46.0": [
@@ -5216,7 +5216,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200150,
           "netChange": 0.0,
-          "volatility": 44.927,
+          "volatility": 44.954,
           "delta": -0.667,
           "gamma": 0.046,
           "theta": -0.023,
@@ -5224,7 +5224,7 @@
           "rho": -0.059,
           "openInterest": 0,
           "timeValue": 0.52,
-          "theoreticalOptionValue": 5.91,
+          "theoreticalOptionValue": 5.909,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -5253,10 +5253,10 @@
           "low52Week": 0.0,
           "breakEven": 41.2,
           "ssid": 155176207,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ]
     },
@@ -5283,7 +5283,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200700,
           "netChange": 0.0,
-          "volatility": 31.674,
+          "volatility": 31.69,
           "delta": -0.248,
           "gamma": 0.047,
           "theta": -0.014,
@@ -5320,10 +5320,10 @@
           "low52Week": 0.0,
           "breakEven": 35.92,
           "ssid": 154504103,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "38.0": [
@@ -5348,13 +5348,13 @@
           "tradeTimeInLong": 1797348210726,
           "quoteTimeInLong": 1797541201192,
           "netChange": 0.11,
-          "volatility": 30.074,
+          "volatility": 30.09,
           "delta": -0.298,
           "gamma": 0.054,
           "theta": -0.016,
           "vega": 0.071,
-          "rho": -0.035,
-          "openInterest": 5,
+          "rho": -0.034,
+          "openInterest": 0,
           "timeValue": 1.5,
           "theoreticalOptionValue": 1.3,
           "theoreticalVolatility": 29.0,
@@ -5385,10 +5385,10 @@
           "low52Week": 1.5,
           "breakEven": 36.7,
           "ssid": 154504287,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "39.0": [
@@ -5413,13 +5413,13 @@
           "tradeTimeInLong": 1797433783126,
           "quoteTimeInLong": 1797541200304,
           "netChange": 0.22,
-          "volatility": 28.522,
+          "volatility": 28.537,
           "delta": -0.355,
           "gamma": 0.061,
           "theta": -0.016,
           "vega": 0.076,
           "rho": -0.041,
-          "openInterest": 1,
+          "openInterest": 0,
           "timeValue": 2.0,
           "theoreticalOptionValue": 1.575,
           "theoreticalVolatility": 29.0,
@@ -5450,10 +5450,10 @@
           "low52Week": 2.0,
           "breakEven": 37.42,
           "ssid": 154504226,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "40.0": [
@@ -5478,13 +5478,13 @@
           "tradeTimeInLong": 1797435663420,
           "quoteTimeInLong": 1797541201644,
           "netChange": 0.17,
-          "volatility": 26.585,
+          "volatility": 26.599,
           "delta": -0.42,
           "gamma": 0.069,
           "theta": -0.017,
           "vega": 0.08,
           "rho": -0.049,
-          "openInterest": 534,
+          "openInterest": 0,
           "timeValue": 2.35,
           "theoreticalOptionValue": 1.875,
           "theoreticalVolatility": 29.0,
@@ -5515,10 +5515,10 @@
           "low52Week": 1.35,
           "breakEven": 38.13,
           "ssid": 143125850,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "41.0": [
@@ -5543,15 +5543,15 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541203646,
           "netChange": 0.0,
-          "volatility": 41.811,
-          "delta": -0.466,
+          "volatility": 41.828,
+          "delta": -0.465,
           "gamma": 0.044,
           "theta": -0.024,
           "vega": 0.081,
           "rho": -0.058,
           "openInterest": 0,
           "timeValue": 3.3,
-          "theoreticalOptionValue": 3.633,
+          "theoreticalOptionValue": 3.632,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -5580,10 +5580,10 @@
           "low52Week": 0.0,
           "breakEven": 37.7,
           "ssid": 154504312,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "42.0": [
@@ -5608,7 +5608,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541202330,
           "netChange": 0.0,
-          "volatility": 37.911,
+          "volatility": 37.927,
           "delta": -0.52,
           "gamma": 0.049,
           "theta": -0.023,
@@ -5645,10 +5645,10 @@
           "low52Week": 0.0,
           "breakEven": 38.48,
           "ssid": 154503978,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "43.0": [
@@ -5673,7 +5673,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541202710,
           "netChange": 0.0,
-          "volatility": 39.277,
+          "volatility": 39.293,
           "delta": -0.562,
           "gamma": 0.046,
           "theta": -0.024,
@@ -5681,7 +5681,7 @@
           "rho": -0.071,
           "openInterest": 0,
           "timeValue": 2.52,
-          "theoreticalOptionValue": 4.644,
+          "theoreticalOptionValue": 4.643,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -5710,10 +5710,10 @@
           "low52Week": 0.0,
           "breakEven": 39.2,
           "ssid": 154504247,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "44.0": [
@@ -5738,7 +5738,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201828,
           "netChange": 0.0,
-          "volatility": 40.719,
+          "volatility": 40.736,
           "delta": -0.599,
           "gamma": 0.044,
           "theta": -0.025,
@@ -5775,10 +5775,10 @@
           "low52Week": 0.0,
           "breakEven": 39.6,
           "ssid": 154504167,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "45.0": [
@@ -5803,13 +5803,13 @@
           "tradeTimeInLong": 1797434699328,
           "quoteTimeInLong": 1797541200120,
           "netChange": -0.21,
-          "volatility": 43.007,
+          "volatility": 43.026,
           "delta": -0.628,
           "gamma": 0.04,
           "theta": -0.026,
           "vega": 0.076,
           "rho": -0.082,
-          "openInterest": 2657,
+          "openInterest": 0,
           "timeValue": 1.82,
           "theoreticalOptionValue": 6.313,
           "theoreticalVolatility": 29.0,
@@ -5840,10 +5840,10 @@
           "low52Week": 2.7,
           "breakEven": 40.2,
           "ssid": 143126234,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "46.0": [
@@ -5868,7 +5868,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201828,
           "netChange": 0.0,
-          "volatility": 40.145,
+          "volatility": 40.162,
           "delta": -0.681,
           "gamma": 0.04,
           "theta": -0.024,
@@ -5876,7 +5876,7 @@
           "rho": -0.089,
           "openInterest": 0,
           "timeValue": 1.57,
-          "theoreticalOptionValue": 6.848,
+          "theoreticalOptionValue": 6.847,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -5905,10 +5905,10 @@
           "low52Week": 0.0,
           "breakEven": 40.15,
           "ssid": 154504242,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ]
     },
@@ -5935,7 +5935,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541204526,
           "netChange": 0.0,
-          "volatility": 37.21,
+          "volatility": 37.22,
           "delta": -0.299,
           "gamma": 0.031,
           "theta": -0.012,
@@ -5972,10 +5972,10 @@
           "low52Week": 0.0,
           "breakEven": 34.58,
           "ssid": 150221115,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "38.0": [
@@ -6000,7 +6000,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200699,
           "netChange": 0.0,
-          "volatility": 33.677,
+          "volatility": 33.686,
           "delta": -0.329,
           "gamma": 0.036,
           "theta": -0.011,
@@ -6037,10 +6037,10 @@
           "low52Week": 0.0,
           "breakEven": 35.53,
           "ssid": 150220943,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "39.0": [
@@ -6065,7 +6065,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541200769,
           "netChange": 0.0,
-          "volatility": 31.639,
+          "volatility": 31.648,
           "delta": -0.367,
           "gamma": 0.04,
           "theta": -0.011,
@@ -6102,10 +6102,10 @@
           "low52Week": 0.0,
           "breakEven": 36.3,
           "ssid": 150221348,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "40.0": [
@@ -6130,13 +6130,13 @@
           "tradeTimeInLong": 1795193196488,
           "quoteTimeInLong": 1797541200700,
           "netChange": -0.81,
-          "volatility": 31.109,
+          "volatility": 31.118,
           "delta": -0.41,
           "gamma": 0.042,
           "theta": -0.012,
           "vega": 0.113,
           "rho": -0.101,
-          "openInterest": 11,
+          "openInterest": 0,
           "timeValue": 2.66,
           "theoreticalOptionValue": 3.125,
           "theoreticalVolatility": 29.0,
@@ -6167,10 +6167,10 @@
           "low52Week": 2.4,
           "breakEven": 36.88,
           "ssid": 150221068,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "41.0": [
@@ -6195,13 +6195,13 @@
           "tradeTimeInLong": 1797347765934,
           "quoteTimeInLong": 1797541201839,
           "netChange": -0.69,
-          "volatility": 29.773,
+          "volatility": 29.781,
           "delta": -0.455,
           "gamma": 0.044,
           "theta": -0.012,
           "vega": 0.115,
           "rho": -0.112,
-          "openInterest": 2,
+          "openInterest": 0,
           "timeValue": 3.25,
           "theoreticalOptionValue": 3.5,
           "theoreticalVolatility": 29.0,
@@ -6232,10 +6232,10 @@
           "low52Week": 3.25,
           "breakEven": 37.5,
           "ssid": 150221162,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": false,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "42.0": [
@@ -6260,7 +6260,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201837,
           "netChange": 0.0,
-          "volatility": 37.467,
+          "volatility": 37.474,
           "delta": -0.479,
           "gamma": 0.035,
           "theta": -0.014,
@@ -6297,10 +6297,10 @@
           "low52Week": 0.0,
           "breakEven": 37.88,
           "ssid": 150221017,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "43.0": [
@@ -6325,7 +6325,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201837,
           "netChange": 0.0,
-          "volatility": 38.314,
+          "volatility": 38.321,
           "delta": -0.511,
           "gamma": 0.035,
           "theta": -0.015,
@@ -6362,10 +6362,10 @@
           "low52Week": 0.0,
           "breakEven": 38.25,
           "ssid": 150221355,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "44.0": [
@@ -6390,15 +6390,15 @@
           "tradeTimeInLong": 1797434699328,
           "quoteTimeInLong": 1797541200680,
           "netChange": -0.23,
-          "volatility": 37.12,
+          "volatility": 37.128,
           "delta": -0.549,
           "gamma": 0.035,
           "theta": -0.014,
           "vega": 0.114,
           "rho": -0.145,
-          "openInterest": 7,
+          "openInterest": 0,
           "timeValue": 3.17,
-          "theoreticalOptionValue": 6.172,
+          "theoreticalOptionValue": 6.171,
           "theoreticalVolatility": 29.0,
           "optionDeliverablesList": [
             {
@@ -6427,10 +6427,10 @@
           "low52Week": 4.75,
           "breakEven": 38.85,
           "ssid": 150221372,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "45.0": [
@@ -6455,13 +6455,13 @@
           "tradeTimeInLong": 1796675010097,
           "quoteTimeInLong": 1797541201837,
           "netChange": -1.62,
-          "volatility": 36.932,
+          "volatility": 36.94,
           "delta": -0.583,
           "gamma": 0.035,
           "theta": -0.014,
           "vega": 0.112,
           "rho": -0.155,
-          "openInterest": 6,
+          "openInterest": 0,
           "timeValue": 1.47,
           "theoreticalOptionValue": 6.827,
           "theoreticalVolatility": 29.0,
@@ -6492,10 +6492,10 @@
           "low52Week": 4.75,
           "breakEven": 39.1,
           "ssid": 150221346,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ],
       "46.0": [
@@ -6520,7 +6520,7 @@
           "tradeTimeInLong": 0,
           "quoteTimeInLong": 1797541201837,
           "netChange": 0.0,
-          "volatility": 35.541,
+          "volatility": 35.548,
           "delta": -0.623,
           "gamma": 0.035,
           "theta": -0.014,
@@ -6557,10 +6557,10 @@
           "low52Week": 0.0,
           "breakEven": 39.55,
           "ssid": 150220932,
-          "nonStandard": false,
-          "pennyPilot": false,
           "inTheMoney": true,
-          "mini": false
+          "mini": false,
+          "nonStandard": false,
+          "pennyPilot": false
         }
       ]
     }

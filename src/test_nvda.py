@@ -72,15 +72,15 @@ def main() -> None:
 
     client = SchwabClient()
 
-    quote_data = client.get_quotes(symbol)
-    (out_dir / "nvda_quote.json").write_text(json.dumps(quote_data, indent=2), encoding="utf-8")
-    print_quote_summary(symbol, quote_data)
+    # quote_data = client.get_quotes(symbol)
+    # (out_dir / "nvda_quote.json").write_text(json.dumps(quote_data, indent=2), encoding="utf-8")
+    # print_quote_summary(symbol, quote_data)
 
     chain_data = client.get_options_chain(symbol, contract_type="ALL", strike_count=10)
     (out_dir / "nvda_options_chain.json").write_text(json.dumps(chain_data, indent=2), encoding="utf-8")
     print_options_summary(chain_data)
 
-    print(f"\nSaved raw JSON responses to {out_dir / 'nvda_quote.json'} and {out_dir / 'nvda_options_chain.json'}.")
+    print(f"\nSaved raw JSON response to {out_dir / 'nvda_options_chain.json'}.")
 
 
 if __name__ == "__main__":

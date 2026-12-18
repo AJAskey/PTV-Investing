@@ -208,16 +208,16 @@ class SchwabClient:
             raise SchwabAPIError(f"GET {path} failed ({resp.status_code}): {resp.text}")
         return resp.json()
 
-    def get_quotes(
-        self,
-        symbols: str | list[str],
-        fields: str = "quote,fundamental,reference",
-    ) -> dict[str, Any]:
-        """Fetch latest quotes for one or more ticker symbols."""
-        symbol_str = symbols if isinstance(symbols, str) else ",".join(symbols)
-        return self._get(
-            "/quotes", params={"symbols": symbol_str.upper(), "fields": fields}
-        )
+    # def get_quotes(
+    #     self,
+    #     symbols: str | list[str],
+    #     fields: str = "quote,fundamental,reference",
+    # ) -> dict[str, Any]:
+    #     """Fetch latest quotes for one or more ticker symbols."""
+    #     symbol_str = symbols if isinstance(symbols, str) else ",".join(symbols)
+    #     return self._get(
+    #         "/quotes", params={"symbols": symbol_str.upper(), "fields": fields}
+    #     )
 
     def get_options_chain(
         self,
@@ -296,7 +296,7 @@ def download_ticker_data(
     cutoff_hour: int = 15,
     logger: logging.Logger | None = None,
 ) -> dict[str, Any]:
-    """Download quote, optional options chain, and price history for one ticker."""
+    """Download optional options chain and price history for one ticker."""
     if logger is None:
         logger = gen_logging.setup_logging(logger_name="schwab_client")
 
@@ -322,16 +322,16 @@ def download_ticker_data(
 
     active_client = client or SchwabClient(logger=logger)
 
-    quote_data = active_client.get_quotes(sym)
-    quote_file = target_dir / f"{sym.lower()}_quote.json"
-    quote_file.write_text(json.dumps(quote_data, indent=2), encoding="utf-8")
-
-    q = quote_data.get(sym, {}).get("quote", {})
-    logger.info(f"=== {sym} Latest Quote ===")
-    logger.info(f"  Last Price : {q.get('lastPrice')}")
-    logger.info(f"  Bid / Ask  : {q.get('bidPrice')} / {q.get('askPrice')}")
-    logger.info(f"  Volume     : {q.get('totalVolume')}")
-    logger.info(f"  Saved      : {quote_file}")
+    # quote_data = active_client.get_quotes(sym)
+    # quote_file = target_dir / f"{sym.lower()}_quote.json"
+    # quote_file.write_text(json.dumps(quote_data, indent=2), encoding="utf-8")
+    #
+    # q = quote_data.get(sym, {}).get("quote", {})
+    # logger.info(f"=== {sym} Latest Quote ===")
+    # logger.info(f"  Last Price : {q.get('lastPrice')}")
+    # logger.info(f"  Bid / Ask  : {q.get('bidPrice')} / {q.get('askPrice')}")
+    # logger.info(f"  Volume     : {q.get('totalVolume')}")
+    # logger.info(f"  Saved      : {quote_file}")
 
     chain_data: dict[str, Any] | None = None
     if include_options:
@@ -372,7 +372,7 @@ def download_ticker_data(
     return {
         "symbol": sym,
         "skipped": False,
-        "quote": quote_data,
+        # "quote": quote_data,
         "options_chain": chain_data,
         "price_history": history_data,
     }
@@ -386,7 +386,7 @@ def main(
         import argparse
 
         parser = argparse.ArgumentParser(
-            description="Download latest quote, options chain, and price history from Schwab."
+            description="Download options chain and price history from Schwab."
         )
         parser.add_argument(
             "symbol", nargs="?", default="NVDA", help="Ticker symbol (default: NVDA)"

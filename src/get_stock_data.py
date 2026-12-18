@@ -42,7 +42,7 @@ with open(f"{common.subdata_path}/analysis/HP_file.txt", "a+") as high_profit_fi
             download_ticker_data(
                 ticker,
                 client=client,
-                include_options=True,  # set False if you only need quote + 250d history for TA-Lib,
+                include_options=True,  # set False if you only need 250d history for TA-Lib,
                 logger=logger,
             )
         except SchwabAPIError as exc:
