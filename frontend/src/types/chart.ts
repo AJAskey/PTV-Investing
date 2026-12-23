@@ -75,6 +75,7 @@ export interface OverlayToggles {
   volMa65: boolean;
   priceLabels: boolean;
   zigzag: boolean;
+  gannSwing: boolean;
 }
 
 export interface OctaveBoxConfig {
@@ -99,6 +100,13 @@ export interface WaveLabel {
   price: number;
 }
 
+export interface HorizontalLine {
+  text: string;
+  level: number;
+  color: string;
+  size: number;
+}
+
 export interface SavedChartState {
   version: number;
   symbol: string;
@@ -109,6 +117,7 @@ export interface SavedChartState {
   octave_box: OctaveBoxConfig | null;
   wave_labels?: WaveLabel[];
   notes?: string;
+  hlines?: HorizontalLine[];
 }
 
 export interface SavedChartStateResponse {
@@ -116,4 +125,39 @@ export interface SavedChartStateResponse {
   filename: string;
   path: string;
   state: SavedChartState | null;
+}
+
+export type SwingDirection = "up" | "down";
+export type PivotRelation = "HH" | "LH" | "EH" | "HL" | "LL" | "EL";
+
+export interface SwingLeg {
+  swing_number: number;
+  direction: SwingDirection;
+  start_date: string;
+  end_date: string;
+  start_index: number;
+  end_index: number;
+  start_price: number;
+  end_price: number;
+  high: number;
+  low: number;
+  bars: number;
+  calendar_days: number;
+  price_change: number;
+  price_change_pct: number;
+  retracement_pct?: number | null;
+  pivot_relation?: PivotRelation | null;
+  total_volume: number;
+  avg_volume: number;
+  is_complete: boolean;
+}
+
+export interface SwingChartData {
+  symbol: string;
+  swing_count: number;
+  break_prev_swing: boolean;
+  bar_count: number;
+  first_date?: string | null;
+  last_date?: string | null;
+  swings: SwingLeg[];
 }

@@ -1,14 +1,16 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import StockChart from "./StockChart";
 import type {
   ChartResponse,
+  HorizontalLine,
   OctaveBoxConfig,
   OverlayToggles,
   RangeKey,
   SavedChartState,
   SavedChartStateResponse,
+  SwingChartData,
   SymbolListItem,
   WaveLabel,
   WaveLabelCode,
@@ -36,6 +38,7 @@ export default function ChartWorkspace() {
   const [filter, setFilter] = useState("");
   const [selectedSymbol, setSelectedSymbol] = useState<string>("AIQ");
   const [chartData, setChartData] = useState<ChartResponse | null>(null);
+  const [swingChart, setSwingChart] = useState<SwingChartData | null>(null);
   const [loadingSymbols, setLoadingSymbols] = useState(true);
   const [loadingChart, setLoadingChart] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,6 +51,7 @@ export default function ChartWorkspace() {
     volMa65: true,
     priceLabels: false,
     zigzag: false,
+    gannSwing: false,
   });
 
   const [zigzagPctInput, setZigzagPctInput] = useState<string>("5");
@@ -62,9 +66,14 @@ export default function ChartWorkspace() {
   const [waveLabels, setWaveLabels] = useState<WaveLabel[]>([]);
   const [placingWaveLabel, setPlacingWaveLabel] = useState<WaveLabelCode | null>(null);
   const [notes, setNotes] = useState<string>("");
+  const [hlines, setHlines] = useState<HorizontalLine[]>([]);
   const [saveStatus, setSaveStatus] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [hasSavedFile, setHasSavedFile] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [showFsHint, setShowFsHint] = useState(false);
+  const chartBodyRef = useRef<HTMLElement | null>(null);
+  const fsHintTimerRef = useRef<number | null>(null);
 
   // Load symbol list from local Schwab stockdata directory
   useEffect(() => {
@@ -104,6 +113,7 @@ export default function ChartWorkspace() {
         volMa65: Boolean(res.state.toggles.volMa65),
         priceLabels: Boolean(res.state.toggles.priceLabels),
         zigzag: Boolean(res.state.toggles.zigzag),
+        gannSwing: Boolean(res.state.toggles.gannSwing),
       });
       if (typeof res.state.zigzag_pct === "number" && res.state.zigzag_pct > 0) {
         setZigzagPctInput(String(res.state.zigzag_pct));
@@ -115,11 +125,13 @@ export default function ChartWorkspace() {
       setOctaveBox(res.state.octave_box ?? null);
       setWaveLabels(res.state.wave_labels ?? []);
       setNotes(res.state.notes ?? "");
+      setHlines(res.state.hlines ?? []);
       setSaveStatus(`Loaded ${res.filename}`);
     } else {
       setOctaveBox(null);
       setWaveLabels([]);
       setNotes("");
+      setHlines([]);
       setSaveStatus(null);
     }
   }, []);
@@ -141,10 +153,14 @@ export default function ChartWorkspace() {
       fetch(`${API_BASE}/api/charts/${encodeURIComponent(selectedSymbol)}/state`)
         .then((res) => (res.ok ? (res.json() as Promise<SavedChartStateResponse>) : null))
         .catch(() => null),
+      fetch(`${API_BASE}/api/swings/${encodeURIComponent(selectedSymbol)}`)
+        .then((res) => (res.ok ? (res.json() as Promise<SwingChartData>) : null))
+        .catch(() => null),
     ])
-      .then(([payload, saved]) => {
+      .then(([payload, saved, swingsPayload]) => {
         if (!active) return;
         setChartData(payload);
+        setSwingChart(swingsPayload);
         if (saved) {
           applySavedState(saved);
         } else {
@@ -152,6 +168,7 @@ export default function ChartWorkspace() {
           setOctaveBox(null);
           setWaveLabels([]);
           setNotes("");
+          setHlines([]);
           setSaveStatus(null);
         }
         setLoadingChart(false);
@@ -180,6 +197,7 @@ export default function ChartWorkspace() {
         octave_box: octaveBox,
         wave_labels: waveLabels,
         notes,
+        hlines,
       };
       const res = await fetch(
         `${API_BASE}/api/charts/${encodeURIComponent(selectedSymbol)}/state`,
@@ -290,6 +308,76 @@ export default function ChartWorkspace() {
     window.addEventListener("keydown", handleKeyNav);
     return () => window.removeEventListener("keydown", handleKeyNav);
   }, [handleKeyNav]);
+
+  // Sync native browser fullscreen state and support Esc exit in CSS fallback mode
+  useEffect(() => {
+    const onFsChange = () => {
+      const active = document.fullscreenElement === chartBodyRef.current;
+      setIsFullscreen(active);
+      if (!active) {
+        setShowFsHint(false);
+      }
+      window.dispatchEvent(new Event("resize"));
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isFullscreen && !document.fullscreenElement) {
+        setIsFullscreen(false);
+        setShowFsHint(false);
+      }
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("fullscreenchange", onFsChange);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isFullscreen]);
+
+  useEffect(() => {
+    return () => {
+      if (fsHintTimerRef.current !== null) {
+        window.clearTimeout(fsHintTimerRef.current);
+      }
+    };
+  }, []);
+
+  const enterFullscreen = useCallback(async () => {
+    const el = chartBodyRef.current;
+    if (!el) return;
+    setDrawMode(false);
+    setPlacingWaveLabel(null);
+    setShowFsHint(true);
+    if (fsHintTimerRef.current !== null) {
+      window.clearTimeout(fsHintTimerRef.current);
+    }
+    fsHintTimerRef.current = window.setTimeout(() => {
+      setShowFsHint(false);
+    }, 2500);
+
+    try {
+      if (el.requestFullscreen) {
+        await el.requestFullscreen();
+        setIsFullscreen(true);
+      } else {
+        setIsFullscreen(true);
+      }
+    } catch {
+      // Fallback to full-viewport CSS expansion if browser blocks native fullscreen
+      setIsFullscreen(true);
+    }
+  }, []);
+
+  const exitFullscreen = useCallback(async () => {
+    setShowFsHint(false);
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Ignore exit errors and still restore layout
+    }
+    setIsFullscreen(false);
+  }, []);
 
   const toggle = (key: keyof OverlayToggles) => {
     setToggles((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -471,6 +559,14 @@ export default function ChartWorkspace() {
               />
               <span className="zigzag-pct-unit">%</span>
             </div>
+            <button
+              type="button"
+              className={`tb-btn ${toggles.gannSwing ? "on-gann-swing" : ""}`}
+              onClick={() => toggle("gannSwing")}
+              title="Toggle Gann 3-Bar Swing overlay from swings/<symbol>_swings.json"
+            >
+              3-Bar Swing
+            </button>
           </div>
 
           <div className="toolbar-group">
@@ -605,6 +701,15 @@ export default function ChartWorkspace() {
                 {r}
               </button>
             ))}
+            <button
+              type="button"
+              className="tb-btn tb-btn-fullscreen"
+              disabled={!chartData}
+              onClick={enterFullscreen}
+              title="Expand chart to full screen for image grabbing (Esc to exit)"
+            >
+              &#x26F6; Full Screen
+            </button>
           </div>
         </section>
 
@@ -675,12 +780,28 @@ export default function ChartWorkspace() {
         )}
 
         {/* CHART BODY */}
-        <section className="chart-body">
+        <section
+          ref={chartBodyRef}
+          className={`chart-body ${isFullscreen ? "is-fullscreen" : ""}`}
+        >
+          {isFullscreen && (
+            <div className={`fs-exit-zone ${showFsHint ? "show-hint" : ""}`}>
+              <button
+                type="button"
+                className="fs-exit-btn"
+                onClick={exitFullscreen}
+                title="Exit full screen (Esc)"
+              >
+                &times; Exit Full Screen (Esc)
+              </button>
+            </div>
+          )}
           {error && <div className="error-banner">{error}</div>}
           {loadingChart && !chartData && <div className="loading-msg">Loading OHLC bars...</div>}
           {chartData && (
             <StockChart
               data={chartData}
+              swingChart={swingChart}
               toggles={toggles}
               zigzagPct={zigzagPct}
               range={range}
@@ -694,6 +815,7 @@ export default function ChartWorkspace() {
               onCancelWaveLabel={handleCancelWaveLabel}
               notes={notes}
               onNotesChange={handleNotesChange}
+              hlines={hlines}
             />
           )}
         </section>

@@ -1,11 +1,11 @@
 import common
 
 
-def get_tickers():
+def get_tickers(input: str = f"{common.ptv_path}/Input/sc-input.csv") -> list:
     """
     Reads the tickers from the stocks.txt file and returns them as a list.
     """
-    with open(f"{common.ptv_path}/Input/sc-input.csv", "r") as file:
+    with open(f"{input}", "r") as file:
         lines = file.read().splitlines()
     t = []
     for line in lines:

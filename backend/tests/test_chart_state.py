@@ -4,7 +4,13 @@ import json
 from pathlib import Path
 
 from app import main
-from app.models import OctaveBoxConfig, OverlayTogglesModel, SavedChartState, WaveLabel
+from app.models import (
+    HorizontalLine,
+    OctaveBoxConfig,
+    OverlayTogglesModel,
+    SavedChartState,
+    WaveLabel,
+)
 
 
 def test_chart_state_roundtrip(tmp_path: Path, monkeypatch) -> None:
@@ -46,6 +52,10 @@ def test_chart_state_roundtrip(tmp_path: Path, monkeypatch) -> None:
             WaveLabel(label="A", date="2026-06-12", price=60.10),
         ],
         notes="Price dropped 5/8 in 3/8 time.",
+        hlines=[
+            HorizontalLine(text="Call Wall", level=7250, color="red", size=3),
+            HorizontalLine(text="Put Wall", level=7000, color="green", size="2 px"),
+        ],
     )
     saved = main.save_chart_state("SPY", payload)
     assert saved.exists is True
@@ -57,6 +67,10 @@ def test_chart_state_roundtrip(tmp_path: Path, monkeypatch) -> None:
     assert len(saved.state.wave_labels) == 2
     assert saved.state.wave_labels[0].label == "1"
     assert saved.state.notes == "Price dropped 5/8 in 3/8 time."
+    assert len(saved.state.hlines) == 2
+    assert saved.state.hlines[0].text == "Call Wall"
+    assert saved.state.hlines[0].level == 7250
+    assert saved.state.hlines[1].size == 2.0
 
     # Verify JSON file on disk is readable and editable
     saved_file = tmp_path / "spy_chart.json"
@@ -80,3 +94,29 @@ def test_chart_state_roundtrip(tmp_path: Path, monkeypatch) -> None:
     deleted = main.delete_chart_state("SPY")
     assert deleted.exists is False
     assert not saved_file.exists()
+
+
+def test_chart_state_numbered_hlines_and_px_size(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(main, "CHARTS_DIR", tmp_path)
+    raw = {
+        "version": 1,
+        "symbol": "SPY",
+        "range": "ALL",
+        "notes": "",
+        "hline1": {"text": "Call Wall", "level": 7250, "color": "red", "size": "3 px"},
+        "hline2": {"text": "Put Wall", "level": 7000, "color": "blue", "size": 2},
+    }
+    (tmp_path / "spy_chart.json").write_text(json.dumps(raw, indent=2), encoding="utf-8")
+
+    loaded = main.get_chart_state("SPY")
+    assert loaded.exists is True
+    assert loaded.state is not None
+    assert len(loaded.state.hlines) == 2
+    assert loaded.state.hlines[0].text == "Call Wall"
+    assert loaded.state.hlines[0].level == 7250
+    assert loaded.state.hlines[0].color == "red"
+    assert loaded.state.hlines[0].size == 3.0
+    assert loaded.state.hlines[1].text == "Put Wall"
+    assert loaded.state.hlines[1].level == 7000
+    assert loaded.state.hlines[1].color == "blue"
+    assert loaded.state.hlines[1].size == 2.0

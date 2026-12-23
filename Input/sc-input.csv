@@ -1,330 +1,182 @@
 "Symbol","Name","Exchange","Sector","Industry","SCTR","Universe","Close","Volume"
-"_AA","Alcoa Corp.","NYSE","Materials","Aluminum",,"",35.300,5377704
-"_AAL","American Airlines Group Inc.","NASD","Industrial","Airlines",,"",12.010,37198769
-"_ACGL","Arch Capt. Grp. Ltd.","NASD","Financial","Property-Casualty Insurance",,"",99.710,2940833
-"_ACM","Aecom Technology Corp.","NYSE","Industrial","Heavy Construction",,"",81.500,1019815
-"_ADBE","Adobe Systems, Inc.","NASD","Technology","Software",,"",202.450,4825376
-"_ADC","Agree Realty Corp.","NYSE","Real Estate","Retail REITs",,"",71.350,1774123
-"_ADM","Archer Daniels Midland Co.","NYSE","Consumer Staples","Food Products",,"",61.720,3317301
-"_ADSK","Autodesk, Inc.","NASD","Technology","Software",,"",218.530,2001059
-"_AEE","Ameren Corp.","NYSE","Utilities","Multiutilities",,"",106.760,3176169
-"_AFL","Aflac, Inc.","NYSE","Financial","Life Insurance",,"",113.310,2829328
-"_AHR","American Healthcare REIT Inc.","NYSE","Real Estate","Specialty REITs",,"",63.390,3027322
-"_AIG","American Intl Group, Inc.","NYSE","Financial","Property-Casualty Insurance",,"",73.760,3889451
-"_AKAM","Akamai Technologies, Inc.","NASD","Technology","Software",,"",112.420,4873655
-"_ALB","Albemarle Corp.","NYSE","Materials","Specialty Chemicals",,"",82.160,2310945
-"_ALGM","Allegro Microsystems Inc.","NASD","Technology","Semiconductors",,"",34.590,3467035
-"_AMAT","Applied Materials, Inc.","NASD","Technology","Semiconductors",,"",326.570,8384143
-"_AMCR","Amcor plc","NYSE","Materials","Containers & Packaging",,"",40.480,6090696
-"_AMGN","Amgen, Inc.","NASD","Health Care","Biotechnology",,"",471.950,2939911
-"_ANET","Arista Networks, Inc.","NYSE","Technology","Telecom Equipment",,"",219.670,9363525
-"_APA","APA Corporation","NASD","Energy","Exploration & Production",,"",39.140,6245797
-"_APD","Air Products and Chemicals, Inc.","NYSE","Materials","Commodity Chemicals",,"",288.830,2022800
-"_APP","Applovin Corp.","NASD","Technology","Software",,"",450.080,4198191
-"_APTV","Aptiv Plc","NYSE","Consumer Discretionary","Auto Parts",,"",36.200,3800305
-"_AR","Antero Resources Corp.","NYSE","Energy","Exploration & Production",,"",32.360,5017306
-"_ARE","Alexandria R E Eqty, Inc.","NYSE","Real Estate","Industrial & Office REITs",,"",38.490,3574398
-"_ARWR","Arrowhead Pharmaceuticals, Inc.","NASD","Health Care","Biotechnology",,"",46.450,1796161
-"_ATI","Allegheny Technologies","NYSE","Materials","Steel",,"",209.600,1593633
-"_AVAV","AeroVironment Inc.","NASD","Industrial","Defense",,"",133.920,1844379
-"_AVGO","Broadcom Inc.","NASD","Technology","Semiconductors",,"",389.050,42477319
-"_AVT","Avnet, Inc.","NASD","Technology","Electrical Components",,"",78.530,1287835
-"_AVTR","Avantor, Inc.","NYSE","Materials","Specialty Chemicals",,"",13.620,6213183
-"_AWK","American Water Works Co. Inc.","NYSE","Utilities","Water",,"",153.580,1883624
-"_AXON","Axon Enterprise, Inc.","NASD","Industrial","Defense",,"",414.610,1736178
-"_BA","Boeing Co.","NYSE","Industrial","Aerospace",,"",152.200,8972226
-"_BAC","Bank Of America Corp.","NYSE","Financial","Banks",,"",46.110,53484008
-"_BAH","Booz Allen Hamilton Holding Corp.","NYSE","Industrial","Business Support Services",,"",102.080,2169587
-"_BDX","Becton Dickinson and Co.","NYSE","Health Care","Medical Supplies",,"",207.300,1745103
-"_BE","Bloom Energy Corp.","NYSE","Industrial","Industrial Suppliers",,"",212.210,15843937
-"_BEN","Franklin Resources, Inc.","NYSE","Financial","Asset Managers",,"",31.260,3445714
-"_BG","Bunge Global SA","NYSE","Consumer Staples","Food Products",,"",87.870,1472582
-"_BIIB","Biogen Inc.","NASD","Health Care","Biotechnology",,"",296.520,1362985
-"_BILL","Bill.com Holdings Inc.","NYSE","Technology","Software",,"",61.840,1852450
-"_BJ","BJ's Wholesale Club Holdings, Inc.","NYSE","Consumer Discretionary","Specialty Retailers",,"",94.110,1976161
-"_BKR","Baker Hughes Company","NASD","Energy","Oil Equipment & Services",,"",45.740,9795067
-"_BMRN","BioMarin Pharmaceutical, Inc.","NASD","Health Care","Biotechnology",,"",65.340,1902611
-"_BMY","Bristol Myers Squibb Co.","NYSE","Health Care","Pharmaceuticals",,"",53.930,19244175
-"_BNY","Bank of New York Mellon Corp","NYSE","Financial","Asset Managers",,"",139.320,2962242
-"_BSY","Bentley Systems, Inc.","NASD","Technology","Software",,"",38.160,2551513
-"_BUG","Global X Cybersecurity ETF","NASD","","",,"",56.640,6118259
-"_BURL","Burlington Stores, Inc.","NYSE","Consumer Discretionary","Apparel Retailers",,"",220.370,1249920
-"_BWA","BorgWarner, Inc.","NYSE","Consumer Discretionary","Auto Parts",,"",47.940,3276218
-"_BWXT","BWX Technologies, Inc.","NYSE","Industrial","Industrial Machinery",,"",133.090,1050471
-"_C","Citigroup, Inc.","NYSE","Financial","Banks",,"",108.270,12130821
-"_CAT","Caterpillar, Inc.","NYSE","Industrial","Commercial Vehicles",,"",569.640,3747931
-"_CB","Chubb Ltd.","NYSE","Financial","Property-Casualty Insurance",,"",352.820,2234158
-"_CBSH","Commerce Bancshares, Inc.","NASD","Financial","Banks",,"",45.240,1788525
-"_CDE","Coeur Mining Inc","NYSE","Materials","Gold Mining",,"",12.420,14501660
-"_CFG","Citizens Financial Group Inc.","NYSE","Financial","Banks",,"",54.520,5060184
-"_CHTR","Charter Communications Inc.","NASD","Communication Services","Entertainment",,"",173.140,2564298
-"_CHWY","Chewy Inc.","NYSE","Consumer Discretionary","Specialty Retailers",,"",25.690,5776215
-"_CI","CIGNA Corp.","NYSE","Health Care","Health Care Providers",,"",253.760,3221427
-"_CIEN","CIENA Corp.","NYSE","Technology","Telecom Equipment",,"",297.930,4146042
-"_CLF","Cleveland-Cliffs Inc","NYSE","Materials","Steel",,"",10.940,16444106
-"_CLX","Clorox Co.","NYSE","Consumer Staples","Nondurable Home Products",,"",108.750,1905891
-"_CMC","Commercial Metals Co.","NYSE","Materials","Steel",,"",54.690,1071667
-"_CMCSA","Comcast Corp.","NASD","Communication Services","Entertainment",,"",25.540,28402489
-"_CMG","Chipotle Mexican Grill Inc.","NYSE","Consumer Discretionary","Restaurants & Bars",,"",34.590,23483760
-"_CMI","Cummins Inc.","NYSE","Industrial","Commercial Vehicles",,"",435.250,1333408
-"_CNC","Centene Corp.","NYSE","Health Care","Health Care Providers",,"",62.230,5316835
-"_CNM","Core & Main Inc.","NYSE","Industrial","Business Support Services",,"",37.530,2567383
-"_COF","Capital One Fncl Corp.","NYSE","Financial","Consumer Finance",,"",169.270,6135557
-"_COHR","Coherent Corp.","NYSE","Technology","Electronic Equipment",,"",287.370,7399419
-"_COIN","Coinbase Global Inc.","NASD","Financial","Investment Services",,"",92.870,9243773
-"_COLB","Columbia Banking System, Inc.","NASD","Financial","Banks",,"",25.500,4206136
-"_COST","Costco Wholesale Corp.","NASD","Consumer Staples","General Retailers",,"",1019.700,2018832
-"_CRBG","Corebridge Financial Inc.","NYSE","Financial","Specialty Finance",,"",31.390,7605926
-"_CRH","CRH, PLC","NYSE","Industrial","Building Materials",,"",85.260,5416989
-"_CRM","Salesforce.com, Inc.","NYSE","Technology","Software",,"",159.240,10742160
-"_CSCO","Cisco Systems, Inc.","NASD","Technology","Telecom Equipment",,"",125.220,45188022
-"_CSX","CSX Corp.","NASD","Industrial","Railroad",,"",47.200,10048082
-"_CVNA","Carvana Co.","NYSE","Consumer Discretionary","Specialty Retailers",,"",77.370,8792956
-"_CVS","CVS Health Corp.","NYSE","Health Care","Health Care Providers",,"",78.270,11724967
-"_CYTK","Cytokinetics Inc.","NASD","Health Care","Biotechnology",,"",51.140,3087112
-"_D","Dominion Energy, Inc.","NYSE","Utilities","Multiutilities",,"",64.580,4493767
-"_DAR","Darling Ingredients Inc.","NYSE","Consumer Staples","Food Products",,"",47.480,1556934
-"_DDOG","Datadog Inc.","NASD","Technology","Software",,"",201.230,5447065
-"_DECK","Deckers Outdoor Corp.","NYSE","Consumer Discretionary","Footwear",,"",74.420,4022610
-"_DELL","Dell Technologies, Inc.","NYSE","Technology","Computer Hardware",,"",349.760,6516898
-"_DHI","DR Horton Inc.","NYSE","Consumer Discretionary","Home Construction",,"",132.350,3117357
-"_DINO","HF Sinclair Corporation","NYSE","Energy","Exploration & Production",,"",85.740,2743691
-"_DIS","Walt Disney Co.","NYSE","Communication Services","Entertainment",,"",126.370,11233650
-"_DKS","Dick's Sporting Goods Inc.","NYSE","Consumer Discretionary","Specialty Retailers",,"",128.320,2190454
-"_DLTR","Dollar Tree, Inc.","NASD","Consumer Staples","General Retailers",,"",147.500,1878918
-"_DOW","Dow Holdings Inc.","NYSE","Materials","Commodity Chemicals",,"",25.750,8063219
-"_DT","Dynatrace Inc.","NYSE","Technology","Software",,"",50.470,6384879
-"_DUK","Duke Energy Corp.","NYSE","Utilities","Multiutilities",,"",125.280,5585419
-"_DUOL","Duolingo Inc.","NASD","Technology","Software",,"",172.180,1414379
-"_EBAY","eBay, Inc.","NASD","Consumer Discretionary","Special Consumer Services",,"",99.630,6177348
-"_EFX","Equifax, Inc.","NYSE","Industrial","Business Support Services",,"",166.370,1525278
-"_ELV","Elevance Health, Inc.","NYSE","Health Care","Health Care Providers",,"",366.950,2020541
-"_ENTG","Entegris, Inc.","NASD","Technology","Semiconductors",,"",161.460,3543030
-"_EOG","EOG Resources, Inc.","NYSE","Energy","Exploration & Production",,"",138.600,4005092
-"_EQH","Equitable Holdings, Inc.","NYSE","Financial","Insurance Brokers",,"",48.930,4209833
-"_EQT","EQT Corp.","NYSE","Energy","Exploration & Production",,"",45.740,10719168
-"_ETR","Entergy Corp Hldg Co.","NYSE","Utilities","Conventional Electricity",,"",103.610,4767931
-"_EVRG","Evergy, Inc.","NASD","Utilities","Conventional Electricity",,"",81.970,2892479
-"_EWBC","East West Bancorp, Inc.","NASD","Financial","Banks",,"",113.120,2088928
-"_EXC","Exelon Corp.","NASD","Utilities","Conventional Electricity",,"",43.280,8068768
-"_EXR","Extra Space Storage Inc.","NYSE","Real Estate","Specialty REITs",,"",155.230,1229538
-"_FBIN","Fortune Brands Innovations, Inc.","NYSE","Industrial","Building Materials",,"",45.090,2586286
-"_FCX","Freeport-McMoRan, Inc.","NYSE","Materials","Nonferrous Metals",,"",50.490,13036104
-"_FDX","FedEx Corp.","NYSE","Industrial","Delivery Services",,"",299.650,1403431
-"_FDXF","FedEx Freight Holding Company Inc.","NYSE","Industrial","Delivery Services",,"",119.960,1117466
-"_FE","Firstenergy Corp.","NYSE","Utilities","Conventional Electricity",,"",44.490,3453751
-"_FFIV","F5 Networks, Inc.","NASD","Technology","Telecom Equipment",,"",441.850,1533868
-"_FHN","First Horizon National Corp.","NYSE","Financial","Banks",,"",20.120,8669442
-"_FIS","Fidelity National Information Services, Inc.","NYSE","Financial","Financial Administration",,"",23.980,10231141
-"_FISV","Fiserv, Inc.","NASD","Financial","Financial Administration",,"",48.840,7647226
-"_FITB","Fifth Third Bancorp","NYSE","Financial","Banks",,"",45.970,5844057
-"_FIVE","Five Below, Inc.","NASD","Consumer Discretionary","Specialty Retailers",,"",192.390,1319289
-"_FLEX","Flex Ltd.","NASD","Technology","Electrical Components",,"",87.200,7042320
-"_FN","Fabrinet","NYSE","Technology","Electrical Components",,"",393.010,1228026
-"_FNB","F.N.B. Corp.","NYSE","Financial","Banks",,"",15.010,5257421
-"_FNF","Fidelity National Financial, Inc.","NYSE","Financial","Mortgage Finance",,"",41.720,3884259
-"_FSLR","First Solar Inc.","NASD","Technology","Renewable Energy Equipment",,"",148.210,2495549
-"_FTI","TechnipFMC Plc","NYSE","Energy","Oil Equipment & Services",,"",59.900,4281211
-"_FTNT","Fortinet Inc.","NASD","Technology","Software",,"",179.480,4498503
-"_FTV","Fortive Corp.","NYSE","Industrial","Diversified Industrials",,"",63.630,2282338
-"_GEHC","GE HealthCare Technologies Inc.","NASD","Health Care","Medical Equipment",,"",76.730,3573524
-"_GEN","Gen Digital Inc.","NASD","Technology","Software",,"",30.850,9828046
-"_GILD","Gilead Sciences, Inc.","NASD","Health Care","Biotechnology",,"",154.560,9904895
-"_GIS","General Mills Inc.","NYSE","Consumer Staples","Food Products",,"",30.800,14665942
-"_GKOS","Glaukos Corp.","NYSE","Health Care","Medical Equipment",,"",262.200,1431859
-"_GL","Globe Life Inc.","NYSE","Financial","Life Insurance",,"",139.280,1023388
-"_GME","Gamestop Corp.","NYSE","Consumer Discretionary","Specialty Retailers",,"",21.230,9412604
-"_GMED","Globus Medical, Inc. ","NYSE","Health Care","Medical Equipment",,"",77.230,1338677
-"_GS","Goldman Sachs Group, Inc.","NYSE","Financial","Investment Services",,"",814.510,1930001
-"_GXO","GXO Logistics Inc.","NYSE","Industrial","Transportation Services",,"",55.190,1275786
-"_HAL","Halliburton Co.","NYSE","Energy","Oil Equipment & Services",,"",28.660,9534277
-"_HALO","Halozyme Therapeutics Inc.","NASD","Health Care","Biotechnology",,"",101.960,1246745
-"_HAS","Hasbro, Inc.","NASD","Consumer Discretionary","Toys",,"",115.150,2213893
-"_HBAN","Huntington Bancshares Inc.","NASD","Financial","Banks",,"",13.070,34332231
-"_HIG","Hartford Financial Services Group, Inc.","NYSE","Financial","Property-Casualty Insurance",,"",123.970,1879837
-"_HL","Hecla Mining Co.","NYSE","Materials","Gold Mining",,"",11.530,16680555
-"_HOMB","Home BancShares Inc.","NYSE","Financial","Banks",,"",25.270,2194532
-"_HONA","Honeywell Aerospace Inc.","NASD","Industrial","Aerospace",,"",168.990,3218696
-"_HOOD","Robinhood Markets Inc.","NASD","Financial","Investment Services",,"",72.430,25224533
-"_HR","Healthcare Realty Trust Incorporated","NYSE","Real Estate","Specialty REITs",,"",20.220,5167155
-"_HRL","Hormel Foods Corp.","NYSE","Consumer Staples","Food Products",,"",18.480,6953175
-"_HUBS","HubSpot Inc.","NYSE","Technology","Software",,"",162.560,1216782
-"_HUM","Humana, Inc.","NYSE","Health Care","Health Care Providers",,"",429.110,1609172
-"_HWM","Howmet Aerospace Inc.","NYSE","Industrial","Diversified Industrials",,"",240.920,2290534
-"_HYG","iShares iBoxx $ High Yield Corporate Bond ETF","NYSE","","",,"",76.260,44516727
-"_HZN","Bright Horizon Energy Corp.","NYSE","Utilities","Conventional Electricity",,"",76.020,4437050
-"_IBB","iShares Nasdaq Biotechnology ETF","NASD","","",,"",221.780,6013157
-"_IBM","International Business Machines","NYSE","Technology","Computer Services",,"",270.820,6879693
-"_IGV","iShares Expanded Tech-Software Sector ETF","NYSE","","",,"",101.200,9449505
-"_ILMN","Illumina, Inc.","NASD","Health Care","Biotechnology",,"",231.320,1613792
-"_INTC","Intel Corp.","NASD","Technology","Semiconductors",,"",58.590,118288852
-"_INTU","Intuit, Inc.","NASD","Technology","Software",,"",274.020,3634979
-"_IP","International Paper Co.","NYSE","Materials","Paper",,"",29.350,7012444
-"_JBL","Jabil, Inc.","NYSE","Technology","Electrical Components",,"",308.000,3093798
-"_JHX","James Hardie Industries NV","NYSE","Industrial","Building Materials",,"",24.050,8997628
-"_JKHY","Jack Henry & Associates, Inc.","NASD","Financial","Financial Administration",,"",149.490,1438552
-"_JNJ","Johnson & Johnson","NYSE","Health Care","Pharmaceuticals",,"",252.920,8137561
-"_JPM","J.P. Morgan Chase & Co.","NYSE","Financial","Banks",,"",300.900,9342469
-"_KEY","Keycorp","NYSE","Financial","Banks",,"",17.800,16408655
-"_KEYS","Keysight Technologies Inc.","NYSE","Technology","Electronic Equipment",,"",330.580,1821663
-"_KHC","Kraft Heinz Co.","NYSE","Consumer Staples","Food Products",,"",23.500,18440324
-"_KRE","SPDR S&P Regional Banking ETF","NYSE","","",,"",61.330,30250103
-"_KTOS","Kratos Defense & Security Solutions, Inc.","NASD","Industrial","Defense",,"",32.590,3033469
-"_LDOS","Leidos Holdings, Inc.","NYSE","Industrial","Defense",,"",134.740,1396572
-"_LEN","Lennar Corp.","NYSE","Consumer Discretionary","Home Construction",,"",66.090,16965366
-"_LITE","Lumentum Holdings Inc.","NASD","Technology","Telecom Equipment",,"",699.420,4163217
-"_LNT","Alliant Energy Corp.","NASD","Utilities","Conventional Electricity",,"",69.490,3502474
-"_LOW","Lowes Companies, Inc.","NYSE","Consumer Discretionary","Home Improvement Retailers",,"",215.640,2461999
-"_LSCC","Lattice Semiconductor Corp.","NASD","Technology","Semiconductors",,"",181.360,6101366
-"_LULU","Lululemon Athletica Inc.","NASD","Consumer Discretionary","Clothing & Accessories",,"",92.370,2650866
-"_LUV","Southwest Airlines Co.","NYSE","Industrial","Airlines",,"",41.120,7350360
-"_LVS","Las Vegas Sands Corp.","NYSE","Consumer Discretionary","Gambling",,"",35.470,7902358
-"_LYB","LyondellBasell Industries NV","NYSE","Materials","Commodity Chemicals",,"",46.500,7067997
-"_MAS","Masco Corp.","NYSE","Industrial","Building Materials",,"",77.100,2392898
-"_MCD","McDonalds Corp.","NYSE","Consumer Discretionary","Restaurants & Bars",,"",279.680,3377226
-"_MDT","Medtronic, Inc.","NYSE","Health Care","Medical Equipment",,"",93.390,8687911
-"_MET","Metlife, Inc.","NYSE","Financial","Life Insurance",,"",88.860,5411970
-"_META","Meta Platforms, Inc.","NASD","Communication Services","Internet",,"",703.800,16967540
-"_MLI","Mueller Industries Inc.","NYSE","Industrial","Industrial Machinery",,"",51.920,1628612
-"_MP","MP Materials Corp.","NYSE","Materials","General Mining",,"",33.200,8215184
-"_MPC","Marathon Petroleum Corp.","NYSE","Energy","Integrated Oil & Gas",,"",353.000,2106990
-"_MPWR","Monolithic Power Systems, Inc.","NASD","Technology","Semiconductors",,"",1539.970,1245859
-"_MRNA","Moderna Inc.","NASD","Health Care","Pharmaceuticals",,"",242.050,37822818
-"_MRVL","Marvell Technology Inc","NASD","Technology","Semiconductors",,"",176.685,32741887
-"_MS","Morgan Stanley","NYSE","Financial","Investment Services",,"",167.800,7027213
-"_MSFT","Microsoft Corp.","NASD","Technology","Software",,"",439.200,35540189
-"_MTB","M&T Bank Corp.","NYSE","Financial","Banks",,"",187.960,1482793
-"_MTDR","Matador Resources Co.","NYSE","Energy","Exploration & Production",,"",42.660,2304024
-"_MTSI","MACOM Technology Solutions Holdings, Inc.","NASD","Technology","Semiconductors",,"",271.100,1584051
-"_MU","Micron Technology, Inc.","NASD","Technology","Semiconductors",,"",859.810,50051878
-"_NEE","NextEra Energy Inc.","NYSE","Utilities","Conventional Electricity",,"",81.330,10520304
-"_NFG","National Fuel Gas Co.","NYSE","Utilities","Gas Distribution",,"",67.460,1193209
-"_NI","Nisource, Inc.","NYSE","Utilities","Gas Distribution",,"",42.550,4875173
-"_NOW","ServiceNow, Inc.","NYSE","Technology","Software",,"",79.140,18476228
-"_NRG","NRG Energy Inc.","NYSE","Utilities","Conventional Electricity",,"",106.110,3514277
-"_NTAP","NetApp Inc.","NASD","Technology","Computer Hardware",,"",190.740,2738867
-"_NTNX","Nutanix, Inc.","NASD","Technology","Software",,"",48.830,3490316
-"_NVDA","NVIDIA Corp.","NASD","Technology","Semiconductors",,"",137.770,385737035
-"_NVT","nVent Electric plc.","NYSE","Technology","Electronic Equipment",,"",120.050,3229037
-"_NWSA","News Corp.","NASD","Communication Services","Publishing",,"",25.790,2883129
-"_NXPI","NXP Semiconductor N.V.","NASD","Technology","Semiconductors",,"",272.760,5193352
-"_OC","Owens Corning Inc.","NYSE","Industrial","Building Materials",,"",129.260,1600975
-"_OGE","OGE Energy Corp.","NYSE","Utilities","Conventional Electricity",,"",49.550,1465876
-"_OKTA","Okta, Inc.","NASD","Technology","Software",,"",212.770,2922596
-"_OMC","Omnicom Group, Inc.","NYSE","Communication Services","Media Agencies",,"",85.700,3439457
-"_ONB","Old National Bancorp","NASD","Financial","Banks",,"",20.710,4740036
-"_OTIS","Otis Worldwide Corp.","NYSE","Industrial","Industrial Machinery",,"",68.310,4320602
-"_OVV","Ovintiv Inc","NYSE","Energy","Exploration & Production",,"",54.750,3565699
-"_OXY","Occidental Petroleum Corp.","NYSE","Energy","Exploration & Production",,"",49.240,9346769
-"_P","Everpure Inc.","NYSE","Technology","Computer Hardware",,"",127.020,3241790
-"_PANW","Palo Alto Networks Inc.","NASD","Technology","Telecom Equipment",,"",465.990,5915241
-"_PB","Prosperity Bancshares, Inc.","NYSE","Financial","Banks",,"",61.890,1265933
-"_PBF","PBF Energy Inc.","NYSE","Energy","Exploration & Production",,"",58.510,2871056
-"_PCG","PG&E Corp.","NYSE","Utilities","Conventional Electricity",,"",14.740,26220855
-"_PFE","Pfizer, Inc.","NYSE","Health Care","Pharmaceuticals",,"",26.010,43288930
-"_PFG","Principal Financial Group","NASD","Financial","Life Insurance",,"",94.640,1857181
-"_PG","Procter & Gamble Co.","NYSE","Consumer Staples","Personal Products",,"",171.900,8097850
-"_PHM","PulteGroup, Inc.","NYSE","Consumer Discretionary","Home Construction",,"",115.140,2343611
-"_PINS","Pinterest Inc.","NYSE","Communication Services","Internet",,"",19.830,8152169
-"_PLTR","Palantir Technologies, Inc.","NASD","Technology","Software",,"",194.800,20255996
-"_PM","Philip Morris Intl Inc.","NYSE","Consumer Staples","Tobacco",,"",178.920,8683035
-"_PNC","PNC Financial Services Gr","NYSE","Financial","Banks",,"",196.010,2540469
-"_PNFP","Pinnacle Financial Partners, Inc.","NYSE","Financial","Banks",,"",83.970,1434895
-"_PNR","Pentair, Inc.","NYSE","Industrial","Industrial Machinery",,"",65.390,1962311
-"_PPG","PPG Industries, Inc.","NYSE","Materials","Specialty Chemicals",,"",113.990,1703807
-"_PR","Permian Resources Corporation","NYSE","Energy","Exploration & Production",,"",19.480,13792056
-"_PRU","Prudential Financial Inc.","NYSE","Financial","Life Insurance",,"",106.560,2302148
-"_PTC","PTC, Inc.","NASD","Technology","Software",,"",196.690,1066339
-"_PWR","Quanta Services, Inc.","NYSE","Industrial","Heavy Construction",,"",652.510,1887257
-"_QLYS","Qualys, Inc.","NASD","Technology","Software",,"",225.800,1003266
-"_QQQ","Invesco QQQ Trust","NASD","","",,"",667.390,59266294
-"_QQQI","NEOS Nasdaq 100 High Income ETF","NASD","","",,"",49.380,5594068
-"_RDDT","Reddit Inc.","NYSE","Communication Services","Internet",,"",100.530,4108238
-"_RF","Regions Financial Corp.","NYSE","Financial","Banks",,"",23.920,13112016
-"_RJF","Raymond James Financial Inc.","NYSE","Financial","Investment Services",,"",149.870,1393056
-"_RKT","Rocket Companies Inc.","NYSE","Financial","Mortgage Finance",,"",15.190,40138394
-"_RMBS","Rambus, Inc.","NASD","Technology","Semiconductors",,"",95.550,2033362
-"_ROIV","Roivant Sciences Ltd.","NASD","Health Care","Biotechnology",,"",42.300,7362220
-"_ROP","Roper Technologies, Inc.","NASD","Technology","Software",,"",445.420,1014656
-"_ROST","Ross Stores, Inc.","NASD","Consumer Discretionary","Apparel Retailers",,"",198.210,3486058
-"_RRC","Range Resources Corp.","NYSE","Energy","Exploration & Production",,"",44.900,4215427
-"_RSP","Invesco S&P 500 Equal Weight ETF","NYSE","","",,"",212.570,9665085
-"_RYN","Rayonier, Inc.","NYSE","Real Estate","Specialty REITs",,"",18.690,3192906
-"_SARO","StandardAero Inc.","NYSE","Industrial","Aerospace",,"",28.490,5166896
-"_SBRA","Sabra Healthcare REIT Inc.","NASD","Real Estate","Specialty REITs",,"",21.930,2673383
-"_SF","Stifel Financial Corp.","NYSE","Financial","Investment Services",,"",63.930,1368459
-"_SGI","Somnigroup International Inc.","NYSE","Consumer Discretionary","Furnishings",,"",57.790,2391847
-"_SHLD","Global X Defense Tech ETF","AMEX","","",,"",62.260,902275
-"_SIRI","Sirius XM Holdings Inc.","NASD","Communication Services","Entertainment",,"",31.245,3310751
-"_SITM","SiTime Corp.","NASD","Technology","Semiconductors",,"",176.800,2182887
-"_SLB","SLB Ltd.","NYSE","Energy","Oil Equipment & Services",,"",43.410,10665815
-"_SMCI","Super Micro Computer, Inc","NASD","Technology","Computer Hardware",,"",25.440,35950649
-"_SMTC","Semtech Corp.","NASD","Technology","Semiconductors",,"",123.620,2514204
-"_SN","SharkNinja Inc.","NYSE","Consumer Discretionary","Durable Household Products",,"",248.440,1403990
-"_SNPS","Synopsys, Inc.","NASD","Technology","Software",,"",474.320,2055734
-"_SOLS","Solstice Advanced Materials Inc.","NASD","Materials","Specialty Chemicals",,"",73.680,1879200
-"_SPY","SPDR S&P 500 ETF","NYSE","","",,"",719.140,75627069
-"_SPYI","NEOS S&P 500 High Income ETF","AMEX","","",,"",49.600,4298235
-"_SSB","South State Corp.","NYSE","Financial","Banks",,"",86.660,1112090
-"_ST","Sensata Technologies Holding N. V.","NYSE","Technology","Electronic Equipment",,"",37.350,3298751
-"_STLD","Steel Dynamics, Inc.","NASD","Materials","Steel",,"",204.810,2141499
-"_STT","State Street Corp.","NYSE","Financial","Asset Managers",,"",154.720,3328395
-"_STX","Seagate Technology Holdings, Inc.","NASD","Technology","Computer Hardware",,"",630.780,5556494
-"_SWK","Stanley Black & Decker Inc.","NYSE","Industrial","Diversified Industrials",,"",97.670,1846617
-"_SYF","Synchrony Financial","NYSE","Financial","Consumer Finance",,"",61.820,3577266
-"_SYK","Stryker Corp.","NYSE","Health Care","Medical Equipment",,"",290.880,3267329
-"_TER","Teradyne, Inc.","NASD","Technology","Semiconductors",,"",255.200,3784458
-"_TFC","Truist Financial Corporation","NYSE","Financial","Banks",,"",41.880,12913555
-"_TGT","Target Corp.","NYSE","Consumer Staples","General Retailers",,"",163.190,2676253
-"_TKO","TKO Group Holdings, Inc.","NYSE","Communication Services","Entertainment",,"",210.540,1489458
-"_TOL","Toll Brothers, Inc.","NYSE","Consumer Discretionary","Home Construction",,"",129.960,1774060
-"_TPR","Tapestry, Inc.","NYSE","Consumer Discretionary","Clothing & Accessories",,"",118.810,1580686
-"_TROW","T. Rowe Price Associates, Inc.","NASD","Financial","Asset Managers",,"",93.820,2612569
-"_TRU","TransUnion.com","NYSE","Financial","Specialty Finance",,"",70.260,2469988
-"_TSCO","Tractor Supply Co.","NASD","Consumer Discretionary","Specialty Retailers",,"",35.700,8485487
-"_TTC","Toro Co.","NYSE","Industrial","Commercial Vehicles",,"",95.370,1356732
-"_TTEK","Tetra Tech Inc.","NASD","Industrial","Waste & Disposal Services",,"",34.380,2395316
-"_TWLO","Twilio Inc.","NYSE","Technology","Software",,"",177.180,2171811
-"_TXNM","TXNM Energy, Inc.","NYSE","Utilities","Conventional Electricity",,"",59.080,1156770
-"_UBER","Uber Technologies, Inc.","NYSE","Industrial","Transportation Services",,"",58.930,29355666
-"_UBSI","United Bankshares, Inc.","NASD","Financial","Banks",,"",41.440,1657981
-"_UGI","UGI Corp Holding Co.","NYSE","Utilities","Gas Distribution",,"",32.030,3489079
-"_UNH","Unitedhealth Group, Inc.","NYSE","Health Care","Health Care Providers",,"",349.160,5749097
-"_UNM","Unum Group","NYSE","Financial","Life Insurance",,"",73.320,1791941
-"_UNP","Union Pacific Corp.","NYSE","Industrial","Railroad",,"",278.780,3795272
-"_UPS","United Parcel Service, Inc.","NYSE","Industrial","Delivery Services",,"",109.160,4795172
-"_USB","US Bancorp","NYSE","Financial","Banks",,"",51.830,8451834
-"_USFD","US Foods Holding Corp.","NYSE","Consumer Staples","Food Retailers",,"",108.270,1795739
-"_VFC","VFCorp","NYSE","Consumer Discretionary","Clothing & Accessories",,"",18.010,6627536
-"_VIAV","Viavi Solutions Inc.","NASD","Technology","Telecom Equipment",,"",36.940,7005409
-"_VLY","Valley National Bancorp","NASD","Financial","Banks",,"",12.110,10990793
-"_VNO","Vornado Realty Trust","NYSE","Real Estate","Industrial & Office REITs",,"",37.260,2054076
-"_VNT","Vontier Corporation","NYSE","Technology","Electronic Equipment",,"",42.470,1861014
-"_VOYA","Voya Financial, Inc.","NYSE","Financial","Life Insurance",,"",87.280,1305130
-"_VST","Vistra Energy Corp.","NYSE","Utilities","Conventional Electricity",,"",135.500,5240192
-"_WAL","Western Alliance Bancorp.","NYSE","Financial","Banks",,"",62.310,1241668
-"_WCLD","WisdomTree Cloud Computing Fund","NASD","","",,"",41.370,127537
-"_WDAY","Workday, Inc.","NASD","Technology","Software",,"",162.490,3028948
-"_WDC","Western Digital Corp.","NASD","Technology","Computer Hardware",,"",380.030,9759545
-"_WEC","WEC Energy Group, Inc.","NYSE","Utilities","Multiutilities",,"",114.160,3347955
-"_WLK","Westlake Chemical Corp.","NYSE","Materials","Specialty Chemicals",,"",57.010,1039186
-"_WSM","Williams Sonoma, Inc.","NYSE","Consumer Discretionary","Specialty Retailers",,"",180.300,1381784
-"_WTRG","Essential Utilities, Inc.","NYSE","Utilities","Water",,"",46.480,2373170
-"_XEL","Xcel Energy","NASD","Utilities","Conventional Electricity",,"",77.560,5919217
-"_XHB","SPDR S&P Homebuilders ETF","NYSE","","",,"",96.020,1893664
-"_XLB","Materials Select Sector SPDR Fund","NYSE","","",,"",48.470,10960146
-"_XLC","Communication Services Select Sector SPDR Fund","NYSE","","",,"",111.120,7619187
-"_XLE","Energy Select Sector SPDR Fund","NYSE","","",,"",58.690,29918070
-"_XLF","Financial Select Sector SPDR Fund","NYSE","","",,"",54.250,45054360
-"_XLG","Invesco S&P 500 Top 50 ETF","NYSE","","",,"",57.700,1421332
-"_XLI","Industrial Select Sector SPDR Fund","NYSE","","",,"",163.640,9045644
-"_XLK","Technology Select Sector SPDR Fund","NYSE","","",,"",165.480,15238026
-"_XLP","Consumer Staples Select Sector SPDR Fund","NYSE","","",,"",88.020,13674454
-"_XLRE","Real Estate Select Sector SPDR Fund","NYSE","","",,"",44.210,7139570
-"_XLU","Utilities Select Sector SPDR Fund","NYSE","","",,"",42.720,24939828
-"_XLV","Health Care Select Sector SPDR Fund","NYSE","","",,"",177.800,11353428
-"_XLY","Consumer Discretionary Select Sector SPDR Fund","NYSE","","",,"",115.360,7258089
-"_XOM","Exxon Mobil Corp.","NYSE","Energy","Integrated Oil & Gas",,"",150.130,13028228
-"_YUM","Yum! Brands Inc.","NYSE","Consumer Discretionary","Restaurants & Bars",,"",163.930,2196923
-"_ZION","Zions Bancorp","NASD","Financial","Banks",,"",55.200,2675344
-"_ZTS","Zoetis Inc.","NYSE","Health Care","Pharmaceuticals",,"",78.700,5473859
+"_ADM","Archer Daniels Midland Co.","NYSE","Consumer Staples","Food Products",9.2,"lrg",61.630,2785257
+"_ADSK","Autodesk, Inc.","NASD","Technology","Software",39.9,"lrg",220.120,2234199
+"_AEE","Ameren Corp.","NYSE","Utilities","Multiutilities",38.0,"lrg",107.820,1684541
+"_AFL","Aflac, Inc.","NYSE","Financial","Life Insurance",32.2,"lrg",115.070,2007929
+"_AKAM","Akamai Technologies, Inc.","NASD","Technology","Software",85.5,"lrg",118.580,4911580
+"_ALGM","Allegro Microsystems Inc.","NASD","Technology","Semiconductors",21.3,"mid",33.430,2144347
+"_AMAT","Applied Materials, Inc.","NASD","Technology","Semiconductors",0.7,"lrg",299.945,6756192
+"_AMKR","Amkor Technology, Inc.","NASD","Technology","Semiconductors",1.8,"mid",30.250,5041858
+"_AMT","American Tower Corp.","NYSE","Real Estate","Specialty REITs",85.1,"lrg",200.660,3432582
+"_ANET","Arista Networks, Inc.","NYSE","Technology","Telecom Equipment",96.0,"lrg",226.300,6340599
+"_ANF","Abercrombie & Fitch Co.","NYSE","Consumer Discretionary","Apparel Retailers",98.9,"mid",181.370,1133078
+"_ANT","Anthropic, PBC","NASD","Technology","Software",91.0,"lrg",137.850,167686886
+"_APP","Applovin Corp.","NASD","Technology","Software",94.3,"lrg",497.600,4748170
+"_APTV","Aptiv Plc","NYSE","Consumer Discretionary","Auto Parts",8.0,"mid",36.810,3472551
+"_AVGO","Broadcom Inc.","NASD","Technology","Semiconductors",78.3,"lrg",388.940,25760668
+"_AVTR","Avantor, Inc.","NYSE","Materials","Specialty Chemicals",77.7,"lrg",13.860,6239261
+"_AXON","Axon Enterprise, Inc.","NASD","Industrial","Defense",66.6,"lrg",431.990,1118130
+"_BAC","Bank Of America Corp.","NYSE","Financial","Banks",15.3,"lrg",46.530,30342107
+"_BAH","Booz Allen Hamilton Holding Corp.","NYSE","Industrial","Business Support Services",98.7,"lrg",107.760,1656787
+"_BE","Bloom Energy Corp.","NYSE","Industrial","Industrial Suppliers",24.9,"lrg",207.010,8089485
+"_BIIB","Biogen Inc.","NASD","Health Care","Biotechnology",96.6,"lrg",298.190,1082210
+"_BILL","Bill.com Holdings Inc.","NYSE","Technology","Software",96.6,"mid",61.660,2417519
+"_BUG","Global X Cybersecurity ETF","NASD","","",99.8,"etf",60.090,4291790
+"_C","Citigroup, Inc.","NYSE","Financial","Banks",13.9,"lrg",110.430,7932173
+"_CBSH","Commerce Bancshares, Inc.","NASD","Financial","Banks",17.6,"mid",44.550,1315331
+"_CCI","Crown Castle Intl Corp.","NYSE","Real Estate","Specialty REITs",82.8,"lrg",90.370,2684905
+"_CEG","Constellation Energy Corp.","NASD","Utilities","Conventional Electricity",68.2,"lrg",279.810,2776679
+"_CELH","Celsius Holdings Inc.","NASD","Consumer Staples","Soft Drinks",86.1,"mid",35.160,6189942
+"_CFG","Citizens Financial Group Inc.","NYSE","Financial","Banks",9.5,"lrg",54.750,4732923
+"_CHTR","Charter Communications Inc.","NASD","Communication Services","Entertainment",94.6,"lrg",175.690,1533479
+"_CHWY","Chewy Inc.","NYSE","Consumer Discretionary","Specialty Retailers",95.2,"mid",27.180,8655114
+"_CLF","Cleveland-Cliffs Inc","NYSE","Materials","Steel",87.1,"mid",12.920,23937397
+"_CNM","Core & Main Inc.","NYSE","Industrial","Business Support Services",14.5,"mid",37.330,1571104
+"_COF","Capital One Fncl Corp.","NYSE","Financial","Consumer Finance",12.6,"lrg",169.880,4371833
+"_COHR","Coherent Corp.","NYSE","Technology","Electronic Equipment",11.8,"lrg",248.630,12393786
+"_COIN","Coinbase Global Inc.","NASD","Financial","Investment Services",1.4,"lrg",97.080,7360545
+"_COLB","Columbia Banking System, Inc.","NASD","Financial","Banks",19.5,"mid",25.420,3394454
+"_CORT","Corcept Therapeutics Inc.","NASD","Health Care","Pharmaceuticals",55.1,"mid",79.440,1203094
+"_CRM","Salesforce.com, Inc.","NYSE","Technology","Software",9.9,"lrg",154.690,8512886
+"_CRWD","CrowdStrike Holdings, Inc.","NASD","Technology","Software",96.1,"lrg",253.460,6933208
+"_CSCO","Cisco Systems, Inc.","NASD","Technology","Telecom Equipment",92.9,"lrg",130.620,27654606
+"_CVNA","Carvana Co.","NYSE","Consumer Discretionary","Specialty Retailers",90.4,"lrg",81.020,4559829
+"_CVS","CVS Health Corp.","NYSE","Health Care","Health Care Providers",14.1,"lrg",79.170,8023582
+"_CYTK","Cytokinetics Inc.","NASD","Health Care","Biotechnology",7.9,"mid",50.180,1628985
+"_DAR","Darling Ingredients Inc.","NYSE","Consumer Staples","Food Products",35.2,"mid",48.480,1803617
+"_DDOG","Datadog Inc.","NASD","Technology","Software",35.1,"lrg",196.450,3545690
+"_DHI","DR Horton Inc.","NYSE","Consumer Discretionary","Home Construction",9.4,"lrg",129.980,3083861
+"_DINO","HF Sinclair Corporation","NYSE","Energy","Exploration & Production",77.5,"lrg",88.430,1227223
+"_DIS","Walt Disney Co.","NYSE","Communication Services","Entertainment",93.7,"lrg",132.150,8444412
+"_DOW","Dow Holdings Inc.","NYSE","Materials","Commodity Chemicals",16.4,"lrg",25.980,7504400
+"_DT","Dynatrace Inc.","NYSE","Technology","Software",83.4,"lrg",51.490,3812199
+"_EBAY","eBay, Inc.","NASD","Consumer Discretionary","Special Consumer Services",22.1,"lrg",101.130,4211284
+"_ECHO","EchoStar Holding Corp.","NASD","Communication Services","Media Agencies",67.9,"lrg",100.480,2316623
+"_ELF","e.l.f. Beauty, Inc.","NYSE","Consumer Staples","Personal Products",78.8,"mid",96.130,3859350
+"_ELV","Elevance Health, Inc.","NYSE","Health Care","Health Care Providers",43.7,"lrg",380.950,1833060
+"_FHN","First Horizon National Corp.","NYSE","Financial","Banks",10.8,"lrg",20.170,5603634
+"_FIS","Fidelity National Information Services, Inc.","NYSE","Financial","Financial Administration",2.3,"lrg",24.550,7015539
+"_FISV","Fiserv, Inc.","NASD","Financial","Financial Administration",20.9,"lrg",49.210,4055374
+"_FITB","Fifth Third Bancorp","NYSE","Financial","Banks",15.8,"lrg",46.580,4906113
+"_FIVE","Five Below, Inc.","NASD","Consumer Discretionary","Specialty Retailers",8.7,"lrg",175.450,3048207
+"_FLEX","Flex Ltd.","NASD","Technology","Electrical Components",7.6,"lrg",84.530,9884766
+"_FNB","F.N.B. Corp.","NYSE","Financial","Banks",17.5,"mid",15.000,4456308
+"_FTI","TechnipFMC Plc","NYSE","Energy","Oil Equipment & Services",30.1,"lrg",61.360,3010249
+"_FTNT","Fortinet Inc.","NASD","Technology","Software",97.5,"lrg",196.730,4460416
+"_GAP","Gap, Inc.","NYSE","Consumer Discretionary","Apparel Retailers",29.1,"mid",18.940,6865071
+"_GIS","General Mills Inc.","NYSE","Consumer Staples","Food Products",12.0,"lrg",30.320,10634023
+"_GME","Gamestop Corp.","NYSE","Consumer Discretionary","Specialty Retailers",14.4,"lrg",20.540,5686176
+"_GMED","Globus Medical, Inc. ","NYSE","Health Care","Medical Equipment",61.2,"mid",79.160,1127713
+"_HBAN","Huntington Bancshares Inc.","NASD","Financial","Banks",8.4,"lrg",13.280,22912538
+"_HL","Hecla Mining Co.","NYSE","Materials","Gold Mining",10.8,"mid",11.440,30543232
+"_HOMB","Home BancShares Inc.","NYSE","Financial","Banks",27.0,"mid",25.380,1568400
+"_HOOD","Robinhood Markets Inc.","NASD","Financial","Investment Services",16.7,"lrg",75.310,13528487
+"_HR","Healthcare Realty Trust Incorporated","NYSE","Real Estate","Specialty REITs",73.7,"mid",20.500,4892932
+"_HRL","Hormel Foods Corp.","NYSE","Consumer Staples","Food Products",4.3,"lrg",18.260,6205400
+"_HUBS","HubSpot Inc.","NYSE","Technology","Software",4.1,"lrg",158.670,1043557
+"_HWM","Howmet Aerospace Inc.","NYSE","Industrial","Diversified Industrials",52.9,"lrg",243.890,1515018
+"_HYG","iShares iBoxx $ High Yield Corporate Bond ETF","NYSE","","",57.0,"etf",76.120,21717149
+"_IBB","iShares Nasdaq Biotechnology ETF","NASD","","",98.7,"etf",219.480,1284329
+"_IBM","International Business Machines","NYSE","Technology","Computer Services",82.9,"lrg",280.760,5238020
+"_IGV","iShares Expanded Tech-Software Sector ETF","NYSE","","",98.4,"etf",103.490,5328594
+"_ILMN","Illumina, Inc.","NASD","Health Care","Biotechnology",90.5,"lrg",232.470,1204652
+"_JBL","Jabil, Inc.","NYSE","Technology","Electrical Components",50.8,"lrg",298.540,1545774
+"_JHX","James Hardie Industries NV","NYSE","Industrial","Building Materials",20.7,"lrg",24.280,5461569
+"_JKHY","Jack Henry & Associates, Inc.","NASD","Financial","Financial Administration",59.2,"lrg",154.300,1026524
+"_JPM","J.P. Morgan Chase & Co.","NYSE","Financial","Banks",28.2,"lrg",307.500,10756330
+"_KEY","Keycorp","NYSE","Financial","Banks",9.6,"lrg",17.900,11579837
+"_KRE","SPDR S&P Regional Banking ETF","NYSE","","",4.6,"etf",60.610,13893745
+"_KTOS","Kratos Defense & Security Solutions, Inc.","NASD","Industrial","Defense",18.6,"mid",34.450,3017080
+"_LDOS","Leidos Holdings, Inc.","NYSE","Industrial","Defense",88.7,"lrg",139.660,1126530
+"_LEN","Lennar Corp.","NYSE","Consumer Discretionary","Home Construction",1.6,"lrg",62.760,6842942
+"_LITE","Lumentum Holdings Inc.","NASD","Technology","Telecom Equipment",15.4,"lrg",632.870,3974372
+"_LRCX","Lam Research Corp.","NASD","Technology","Semiconductors",0.6,"lrg",180.080,11874938
+"_LSCC","Lattice Semiconductor Corp.","NASD","Technology","Semiconductors",99.1,"lrg",187.380,3865225
+"_LULU","Lululemon Athletica Inc.","NASD","Consumer Discretionary","Clothing & Accessories",5.9,"lrg",91.710,3571490
+"_LVS","Las Vegas Sands Corp.","NYSE","Consumer Discretionary","Gambling",6.4,"lrg",34.990,4654410
+"_LYB","LyondellBasell Industries NV","NYSE","Materials","Commodity Chemicals",8.1,"lrg",47.290,4331929
+"_MAS","Masco Corp.","NYSE","Industrial","Building Materials",37.6,"lrg",77.480,1917151
+"_META","Meta Platforms, Inc.","NASD","Communication Services","Internet",93.6,"lrg",732.040,11969675
+"_MLI","Mueller Industries Inc.","NYSE","Industrial","Industrial Machinery",14.9,"lrg",51.930,1086357
+"_MP","MP Materials Corp.","NYSE","Materials","General Mining",36.9,"mid",40.830,34169972
+"_MRNA","Moderna Inc.","NASD","Health Care","Pharmaceuticals",99.9,"lrg",249.310,9707004
+"_MRVL","Marvell Technology Inc","NASD","Technology","Semiconductors",6.7,"lrg",161.530,25363426
+"_MSTR","Strategy Inc","NASD","Technology","Software",0.4,"lrg",61.510,39672791
+"_MTB","M&T Bank Corp.","NYSE","Financial","Banks",10.4,"lrg",189.200,1245538
+"_MTDR","Matador Resources Co.","NYSE","Energy","Exploration & Production",31.7,"mid",44.750,2069294
+"_MTSI","MACOM Technology Solutions Holdings, Inc.","NASD","Technology","Semiconductors",18.4,"lrg",255.820,1730836
+"_NFG","National Fuel Gas Co.","NYSE","Utilities","Gas Distribution",38.1,"mid",70.050,1201722
+"_NI","Nisource, Inc.","NYSE","Utilities","Gas Distribution",30.7,"lrg",42.950,4413982
+"_NOW","ServiceNow, Inc.","NYSE","Technology","Software",4.2,"lrg",78.900,15877141
+"_NRG","NRG Energy Inc.","NYSE","Utilities","Conventional Electricity",21.9,"lrg",107.820,4139790
+"_NTAP","NetApp Inc.","NASD","Technology","Computer Hardware",92.2,"lrg",200.260,2087603
+"_NTNX","Nutanix, Inc.","NASD","Technology","Software",28.8,"lrg",50.350,2682236
+"_NVDA","NVIDIA Corp.","NASD","Technology","Semiconductors",2.5,"lrg",134.930,204438189
+"_NYT","New York Times Co.","NYSE","Communication Services","Publishing",81.7,"lrg",77.760,1609418
+"_OKE","Oneok, Inc.","NYSE","Energy","Pipelines",68.4,"lrg",92.380,2944483
+"_ONB","Old National Bancorp","NASD","Financial","Banks",21.8,"mid",21.140,2939916
+"_OTIS","Otis Worldwide Corp.","NYSE","Industrial","Industrial Machinery",29.2,"lrg",70.710,2726855
+"_OXY","Occidental Petroleum Corp.","NYSE","Energy","Exploration & Production",43.6,"lrg",52.370,9084443
+"_P","Everpure Inc.","NYSE","Technology","Computer Hardware",99.3,"lrg",136.570,2365470
+"_PANW","Palo Alto Networks Inc.","NASD","Technology","Telecom Equipment",99.2,"lrg",492.880,5962728
+"_PB","Prosperity Bancshares, Inc.","NYSE","Financial","Banks",24.5,"mid",61.900,1179204
+"_PFG","Principal Financial Group","NASD","Financial","Life Insurance",24.4,"lrg",97.450,1043024
+"_PHM","PulteGroup, Inc.","NYSE","Consumer Discretionary","Home Construction",13.7,"lrg",112.770,1796282
+"_PINS","Pinterest Inc.","NYSE","Communication Services","Internet",65.5,"lrg",20.700,11791783
+"_PLTR","Palantir Technologies, Inc.","NASD","Technology","Software",98.8,"lrg",205.750,18845113
+"_PNC","PNC Financial Services Gr","NYSE","Financial","Banks",15.1,"lrg",200.080,1708394
+"_PNFP","Pinnacle Financial Partners, Inc.","NYSE","Financial","Banks",15.6,"lrg",85.330,1009926
+"_QQQ","Invesco QQQ Trust","NASD","","",35.0,"etf",669.190,37645814
+"_QQQI","NEOS Nasdaq 100 High Income ETF","NASD","","",56.1,"etf",49.760,3351415
+"_RDDT","Reddit Inc.","NYSE","Communication Services","Internet",19.3,"lrg",114.230,4391212
+"_RF","Regions Financial Corp.","NYSE","Financial","Banks",11.4,"lrg",24.170,11070856
+"_RKLB","Rocket Lab USA, Inc.","NASD","Industrial","Aerospace",11.0,"lrg",56.240,16809720
+"_RKT","Rocket Companies Inc.","NYSE","Financial","Mortgage Finance",74.5,"lrg",15.680,31013102
+"_RMBS","Rambus, Inc.","NASD","Technology","Semiconductors",53.8,"mid",95.070,1751436
+"_ROST","Ross Stores, Inc.","NASD","Consumer Discretionary","Apparel Retailers",16.6,"lrg",194.580,2532598
+"_RSP","Invesco S&P 500 Equal Weight ETF","NYSE","","",81.6,"etf",214.520,8175329
+"_SF","Stifel Financial Corp.","NYSE","Financial","Investment Services",20.0,"lrg",64.420,1790310
+"_SHLD","Global X Defense Tech ETF","AMEX","","",98.2,"etf",65.600,961280
+"_SHOP","Shopify, Inc.","NASD","Technology","Software",97.4,"lrg",176.010,24058712
+"_SMTC","Semtech Corp.","NASD","Technology","Semiconductors",33.7,"mid",117.240,1996132
+"_SPCX","Space Exploration Technologies Corp","NASD","Industrial","Aerospace",60.1,"lrg",150.350,86201531
+"_SPY","SPDR S&P 500 ETF","NYSE","","",64.8,"etf",728.700,42375788
+"_SPYI","NEOS S&P 500 High Income ETF","AMEX","","",83.4,"etf",50.410,2186595
+"_STT","State Street Corp.","NYSE","Financial","Asset Managers",30.0,"lrg",156.330,2247908
+"_STX","Seagate Technology Holdings, Inc.","NASD","Technology","Computer Hardware",9.3,"lrg",588.950,3188454
+"_SYF","Synchrony Financial","NYSE","Financial","Consumer Finance",11.3,"lrg",62.690,2631522
+"_TFC","Truist Financial Corporation","NYSE","Financial","Banks",14.5,"lrg",42.190,7796678
+"_TKO","TKO Group Holdings, Inc.","NYSE","Communication Services","Entertainment",86.8,"lrg",224.130,1118286
+"_TOL","Toll Brothers, Inc.","NYSE","Consumer Discretionary","Home Construction",12.7,"lrg",130.160,1683768
+"_TRGP","Targa Resources Corp.","NYSE","Energy","Exploration & Production",84.3,"lrg",312.310,1185618
+"_TTC","Toro Co.","NYSE","Industrial","Commercial Vehicles",20.4,"lrg",91.480,1291321
+"_TWLO","Twilio Inc.","NYSE","Technology","Software",17.2,"lrg",175.130,1915403
+"_UBER","Uber Technologies, Inc.","NYSE","Industrial","Transportation Services",14.0,"lrg",60.920,17149455
+"_UGI","UGI Corp Holding Co.","NYSE","Utilities","Gas Distribution",37.3,"mid",32.060,2866277
+"_USB","US Bancorp","NYSE","Financial","Banks",18.3,"lrg",52.720,8567420
+"_VFC","VFCorp","NYSE","Consumer Discretionary","Clothing & Accessories",53.5,"mid",17.390,8401447
+"_VIAV","Viavi Solutions Inc.","NASD","Technology","Telecom Equipment",35.5,"mid",34.105,3266327
+"_VLO","Valero Energy Corp","NYSE","Energy","Exploration & Production",93.4,"lrg",365.690,2385580
+"_VLY","Valley National Bancorp","NASD","Financial","Banks",25.9,"mid",12.070,7326647
+"_VNO","Vornado Realty Trust","NYSE","Real Estate","Industrial & Office REITs",68.8,"mid",37.280,1563912
+"_VNT","Vontier Corporation","NYSE","Technology","Electronic Equipment",91.8,"mid",43.370,1731014
+"_VST","Vistra Energy Corp.","NYSE","Utilities","Conventional Electricity",57.8,"lrg",148.220,3819197
+"_WAL","Western Alliance Bancorp.","NYSE","Financial","Banks",14.6,"mid",62.270,1215315
+"_WCLD","WisdomTree Cloud Computing Fund","NASD","","",99.5,"etf",42.690,96904
+"_WDC","Western Digital Corp.","NASD","Technology","Computer Hardware",10.0,"lrg",351.500,6729089
+"_WMB","Williams Cos., Inc.","NYSE","Energy","Pipelines",63.0,"lrg",73.570,7262945
+"_WSM","Williams Sonoma, Inc.","NYSE","Consumer Discretionary","Specialty Retailers",3.8,"lrg",175.410,1624554
+"_XHB","SPDR S&P Homebuilders ETF","NYSE","","",7.4,"etf",94.820,1399545
+"_XLB","Materials Select Sector SPDR Fund","NYSE","","",26.4,"etf",48.890,10137603
+"_XLC","Communication Services Select Sector SPDR Fund","NYSE","","",98.1,"etf",116.230,5007038
+"_XLE","Energy Select Sector SPDR Fund","NYSE","","",97.2,"etf",61.450,33011024
+"_XLF","Financial Select Sector SPDR Fund","NYSE","","",81.1,"etf",55.250,24874388
+"_XLG","Invesco S&P 500 Top 50 ETF","NYSE","","",42.4,"etf",58.560,1119952
+"_XLI","Industrial Select Sector SPDR Fund","NYSE","","",29.3,"etf",166.440,5746519
+"_XLK","Technology Select Sector SPDR Fund","NYSE","","",19.1,"etf",164.740,11212709
+"_XLP","Consumer Staples Select Sector SPDR Fund","NYSE","","",88.4,"etf",87.960,11443472
+"_XLRE","Real Estate Select Sector SPDR Fund","NYSE","","",90.5,"etf",44.240,4333506
+"_XLU","Utilities Select Sector SPDR Fund","NYSE","","",48.5,"etf",43.090,15079676
+"_XLV","Health Care Select Sector SPDR Fund","NYSE","","",97.1,"etf",178.540,8744309
+"_XLY","Consumer Discretionary Select Sector SPDR Fund","NYSE","","",89.9,"etf",118.080,4337321
+"_ZION","Zions Bancorp","NASD","Financial","Banks",21.6,"mid",55.610,1184118

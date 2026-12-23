@@ -18,20 +18,25 @@ import {
 } from "lightweight-charts";
 import type {
   ChartResponse,
+  HorizontalLine,
   OctaveBoxConfig,
   OverlayToggles,
   RangeKey,
+  SwingChartData,
   WaveLabel,
   WaveLabelCode,
 } from "@/types/chart";
 import { OctaveBoxPrimitive, findNearestBarIndex } from "./OctaveBoxPrimitive";
 import { WaveLabelsPrimitive } from "./WaveLabelsPrimitive";
+import { GannSwingPrimitive } from "./GannSwingPrimitive";
+import { HorizontalLinesPrimitive } from "./HorizontalLinesPrimitive";
 import { computeZigZag } from "@/lib/zigzag";
 
 export type { OverlayToggles, RangeKey };
 
 interface StockChartProps {
   data: ChartResponse;
+  swingChart: SwingChartData | null;
   toggles: OverlayToggles;
   zigzagPct: number;
   range: RangeKey;
@@ -45,6 +50,7 @@ interface StockChartProps {
   onCancelWaveLabel: () => void;
   notes: string;
   onNotesChange: (value: string) => void;
+  hlines: HorizontalLine[];
 }
 
 interface DragRect {
@@ -72,6 +78,7 @@ const DOWN_COLOR = "#e06010"; // Crisp StockCharts-style orange
 
 export default function StockChart({
   data,
+  swingChart,
   toggles,
   zigzagPct,
   range,
@@ -85,6 +92,7 @@ export default function StockChart({
   onCancelWaveLabel,
   notes,
   onNotesChange,
+  hlines,
 }: StockChartProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const chartRef = useRef<IChartApi | null>(null);
@@ -99,6 +107,8 @@ export default function StockChart({
   const markersRef = useRef<ISeriesMarkersPluginApi<Time> | null>(null);
   const octavePrimitiveRef = useRef<OctaveBoxPrimitive | null>(null);
   const waveLabelsPrimitiveRef = useRef<WaveLabelsPrimitive | null>(null);
+  const gannSwingPrimitiveRef = useRef<GannSwingPrimitive | null>(null);
+  const hlinesPrimitiveRef = useRef<HorizontalLinesPrimitive | null>(null);
 
   const [hover, setHover] = useState<HoverReadout | null>(null);
   const [dragRect, setDragRect] = useState<DragRect | null>(null);
@@ -263,8 +273,12 @@ export default function StockChart({
     const markersPlugin = createSeriesMarkers(priceSeries, []);
     const octavePrimitive = new OctaveBoxPrimitive();
     const waveLabelsPrimitive = new WaveLabelsPrimitive();
+    const gannSwingPrimitive = new GannSwingPrimitive();
+    const hlinesPrimitive = new HorizontalLinesPrimitive();
     priceSeries.attachPrimitive(octavePrimitive);
     priceSeries.attachPrimitive(waveLabelsPrimitive);
+    priceSeries.attachPrimitive(gannSwingPrimitive);
+    priceSeries.attachPrimitive(hlinesPrimitive);
 
     chartRef.current = chart;
     volSeriesRef.current = volSeries;
@@ -277,14 +291,20 @@ export default function StockChart({
     markersRef.current = markersPlugin;
     octavePrimitiveRef.current = octavePrimitive;
     waveLabelsPrimitiveRef.current = waveLabelsPrimitive;
+    gannSwingPrimitiveRef.current = gannSwingPrimitive;
+    hlinesPrimitiveRef.current = hlinesPrimitive;
 
     return () => {
       priceSeries.detachPrimitive(octavePrimitive);
       priceSeries.detachPrimitive(waveLabelsPrimitive);
+      priceSeries.detachPrimitive(gannSwingPrimitive);
+      priceSeries.detachPrimitive(hlinesPrimitive);
       chart.remove();
       chartRef.current = null;
       octavePrimitiveRef.current = null;
       waveLabelsPrimitiveRef.current = null;
+      gannSwingPrimitiveRef.current = null;
+      hlinesPrimitiveRef.current = null;
     };
   }, []);
 
@@ -449,6 +469,20 @@ export default function StockChart({
   useEffect(() => {
     waveLabelsPrimitiveRef.current?.setData(data.candles, waveLabels);
   }, [data.candles, waveLabels]);
+
+  // 6b2. Sync Gann 3-Bar Swing primitive
+  useEffect(() => {
+    gannSwingPrimitiveRef.current?.setData(
+      data.candles,
+      swingChart,
+      toggles.gannSwing
+    );
+  }, [data.candles, swingChart, toggles.gannSwing]);
+
+  // 6b3. Sync manual JSON Horizontal Lines primitive
+  useEffect(() => {
+    hlinesPrimitiveRef.current?.setData(hlines);
+  }, [data.candles, hlines]);
 
   // 6c. Click-to-place Elliott Wave label on Pane 1 (Price Pane)
   useEffect(() => {

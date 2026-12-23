@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "symbol": "QQQ",
+  "updated_at": "2026-12-20T01:26:57.822222Z",
+  "range": "90D",
+  "toggles": {
+    "ema21": false,
+    "sma50": false,
+    "sma150": false,
+    "volMa65": true,
+    "priceLabels": false,
+    "zigzag": false,
+    "gannSwing": true
+  },
+  "zigzag_pct": 5.0,
+  "octave_box": null,
+  "wave_labels": [],
+  "notes": "",
+  "hlines": [
+    {
+      "text": "Call Wall",
+      "level": 660.0,
+      "color": "red",
+      "size": 3.0
+    },
+    {
+      "text": "Put Wall",
+      "level": 650.0,
+      "color": "blue",
+      "size": 3.0
+    }
+  ]
+}

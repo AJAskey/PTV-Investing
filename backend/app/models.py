@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+import re
 from typing import List, Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 class Candle(BaseModel):
@@ -79,6 +80,7 @@ class OverlayTogglesModel(BaseModel):
     volMa65: bool = True
     priceLabels: bool = False
     zigzag: bool = False
+    gannSwing: bool = False
 
 
 class OctaveBoxConfig(BaseModel):
@@ -101,6 +103,21 @@ class WaveLabel(BaseModel):
     price: float
 
 
+class HorizontalLine(BaseModel):
+    text: str = ""
+    level: float
+    color: str = "red"
+    size: float = Field(default=2.0, gt=0, le=20)
+
+    @field_validator("size", mode="before")
+    @classmethod
+    def _parse_size(cls, value: object) -> object:
+        if isinstance(value, str):
+            cleaned = re.sub(r"\s*px\s*$", "", value.strip(), flags=re.IGNORECASE)
+            return float(cleaned)
+        return value
+
+
 class SavedChartState(BaseModel):
     version: int = 1
     symbol: str
@@ -111,6 +128,31 @@ class SavedChartState(BaseModel):
     octave_box: Optional[OctaveBoxConfig] = None
     wave_labels: List[WaveLabel] = []
     notes: str = ""
+    hlines: List[HorizontalLine] = []
+
+    @model_validator(mode="before")
+    @classmethod
+    def _collect_numbered_hlines(cls, data: object) -> object:
+        if not isinstance(data, dict):
+            return data
+        numbered_keys = [
+            k for k in data.keys() if re.fullmatch(r"hline\d*", k, flags=re.IGNORECASE)
+        ]
+        if not numbered_keys:
+            return data
+        out = dict(data)
+        existing = list(out.get("hlines") or [])
+
+        def _sort_key(k: str) -> tuple[int, str]:
+            m = re.search(r"(\d+)$", k)
+            return (int(m.group(1)) if m else 0, k.lower())
+
+        for key in sorted(numbered_keys, key=_sort_key):
+            val = out.pop(key)
+            if isinstance(val, dict):
+                existing.append(val)
+        out["hlines"] = existing
+        return out
 
 
 class SavedChartStateResponse(BaseModel):

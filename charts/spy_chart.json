@@ -1,7 +1,7 @@
 {
   "version": 1,
   "symbol": "SPY",
-  "updated_at": "2026-12-18T04:05:14.298219Z",
+  "updated_at": "2026-12-19T19:38:37.209682Z",
   "range": "ALL",
   "toggles": {
     "ema21": true,
@@ -9,9 +9,10 @@
     "sma150": false,
     "volMa65": true,
     "priceLabels": false,
-    "zigzag": true
+    "zigzag": false,
+    "gannSwing": true
   },
-  "zigzag_pct": 13.0,
+  "zigzag_pct": 5.0,
   "octave_box": {
     "start_date": "2026-03-30",
     "end_date": "2026-10-06",
@@ -21,10 +22,24 @@
     "duplicate_right": true,
     "show_diagonals": true,
     "grid_color": "#000000",
-    "grid_width": 0.5,
+    "grid_width": 1.0,
     "diagonal_color": "#9ca3af",
     "diagonal_width": 1.0
   },
   "wave_labels": [],
-  "notes": "Price has reclaimed 5/8 of the initial range in 3/8 of the time. Not bullish. "
+  "notes": "",
+  "hlines": [
+    {
+      "text": "Call Wall",
+      "level": 750.0,
+      "color": "red",
+      "size": 3.0
+    },
+    {
+      "text": "Put Wall",
+      "level": 700.0,
+      "color": "blue",
+      "size": 3.0
+    }
+  ]
 }

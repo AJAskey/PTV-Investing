@@ -348,6 +348,12 @@ body {
   border-color: #15803d;
 }
 
+.tb-btn.on-gann-swing {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
 .zigzag-control {
   display: inline-flex;
   align-items: center;
@@ -436,6 +442,18 @@ body {
 .tb-btn-save:hover {
   background: #166534;
   border-color: #166534;
+}
+
+.tb-btn-fullscreen {
+  margin-left: 6px;
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.tb-btn-fullscreen:hover {
+  background: #1e293b;
+  border-color: #1e293b;
 }
 
 .tb-btn:disabled {
@@ -543,6 +561,56 @@ body {
   position: relative;
   min-height: 0;
   padding: 6px;
+}
+
+.chart-body.is-fullscreen,
+.chart-body:fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1000;
+  padding: 0;
+  background: #f6f5f0;
+}
+
+.chart-body.is-fullscreen .chart-shell,
+.chart-body:fullscreen .chart-shell {
+  border: none;
+}
+
+.fs-exit-zone {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  padding: 8px 24px 18px 24px;
+}
+
+.fs-exit-btn {
+  opacity: 0;
+  pointer-events: none;
+  padding: 5px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.86);
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.2s ease, background 0.15s ease;
+}
+
+.fs-exit-zone:hover .fs-exit-btn,
+.fs-exit-zone.show-hint .fs-exit-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.fs-exit-btn:hover {
+  background: #0f172a;
 }
 
 .chart-shell {
