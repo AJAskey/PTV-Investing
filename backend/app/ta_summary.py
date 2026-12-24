@@ -12,6 +12,8 @@ from pydantic import BaseModel
 from app.models import Candle
 from app.providers import SchwabLocalFileProvider
 
+import gen_logging
+
 TA_CSV_COLUMNS = [
     "ADX14",
     "Di+14",
@@ -20,6 +22,8 @@ TA_CSV_COLUMNS = [
     "StdDev20",
     "ATR20",
 ]
+
+logger = gen_logging.setup_logging(logger_name="TA_Summary")
 
 
 class TASummary(BaseModel):

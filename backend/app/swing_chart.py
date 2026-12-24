@@ -8,11 +8,15 @@ from typing import Dict, List, Literal, Optional, Sequence, Tuple
 
 from pydantic import BaseModel, Field
 
+import gen_logging
+
 from app.models import Candle
 from app.providers import SchwabLocalFileProvider
 
 SwingDirection = Literal["up", "down"]
 PivotRelation = Literal["HH", "LH", "EH", "HL", "LL", "EL"]
+
+logger = gen_logging.setup_logging(logger_name="Swing_Chart")
 
 
 class Swing(BaseModel):
@@ -32,8 +36,12 @@ class Swing(BaseModel):
     calendar_days: int  # Calendar days from start_date to end_date (Optuma 'C')
     price_change: float
     price_change_pct: float
-    retracement_pct: Optional[float] = None  # % of previous swing's price range retraced
-    pivot_relation: Optional[PivotRelation] = None  # HH/LH/EH (up) or HL/LL/EL (down) vs prior same-dir swing
+    retracement_pct: Optional[float] = (
+        None  # % of previous swing's price range retraced
+    )
+    pivot_relation: Optional[PivotRelation] = (
+        None  # HH/LH/EH (up) or HL/LL/EL (down) vs prior same-dir swing
+    )
     total_volume: int = 0
     avg_volume: float = 0.0
     is_complete: bool = True
@@ -47,7 +55,9 @@ class SwingExtreme(BaseModel):
     date: str  # YYYY-MM-DD
     bar_index: int
     swing_number: int
-    days_since: int  # Calendar days from `date` to reference date (`last_date` or `as_of_date`)
+    days_since: (
+        int  # Calendar days from `date` to reference date (`last_date` or `as_of_date`)
+    )
     bars_since: int  # Trading bars from `bar_index` to the last bar in the chart
     pct_from_level: Optional[float] = None  # (current_price - price) / price * 100
     swing: Swing
@@ -108,14 +118,20 @@ class SwingChart(BaseModel):
 
     def _resolve_ref_date(self, as_of_date: Optional[str | dt.date] = None) -> str:
         if as_of_date is not None:
-            return as_of_date.isoformat() if isinstance(as_of_date, dt.date) else str(as_of_date)
+            return (
+                as_of_date.isoformat()
+                if isinstance(as_of_date, dt.date)
+                else str(as_of_date)
+            )
         if self.last_date:
             return self.last_date
         if self.swings:
             return self.swings[-1].end_date
         return dt.date.today().isoformat()
 
-    def _resolve_current_price(self, current_price: Optional[float] = None) -> Optional[float]:
+    def _resolve_current_price(
+        self, current_price: Optional[float] = None
+    ) -> Optional[float]:
         if current_price is not None:
             return float(current_price)
         if self.last_close is not None:
@@ -137,16 +153,36 @@ class SwingChart(BaseModel):
         for s in self.swings:
             if kind == "high":
                 if s.direction == "up":
-                    price, date_str, bar_idx, is_native = s.end_price, s.end_date, s.end_index, True
+                    price, date_str, bar_idx, is_native = (
+                        s.end_price,
+                        s.end_date,
+                        s.end_index,
+                        True,
+                    )
                 else:
-                    price, date_str, bar_idx, is_native = s.start_price, s.start_date, s.start_index, False
+                    price, date_str, bar_idx, is_native = (
+                        s.start_price,
+                        s.start_date,
+                        s.start_index,
+                        False,
+                    )
                 score = (price, bar_idx, is_native)
                 best_score = (best[0], best[1], best[2]) if best is not None else None
             else:
                 if s.direction == "down":
-                    price, date_str, bar_idx, is_native = s.end_price, s.end_date, s.end_index, True
+                    price, date_str, bar_idx, is_native = (
+                        s.end_price,
+                        s.end_date,
+                        s.end_index,
+                        True,
+                    )
                 else:
-                    price, date_str, bar_idx, is_native = s.start_price, s.start_date, s.start_index, False
+                    price, date_str, bar_idx, is_native = (
+                        s.start_price,
+                        s.start_date,
+                        s.start_index,
+                        False,
+                    )
                 score = (-price, bar_idx, is_native)
                 best_score = (-best[0], best[1], best[2]) if best is not None else None
 
@@ -182,7 +218,9 @@ class SwingChart(BaseModel):
         as_of_date: Optional[str | dt.date] = None,
     ) -> Optional[SwingExtreme]:
         """Return full details (price, date, days_since, pct_from_level, swing) for the highest swing."""
-        return self._find_extreme("high", current_price=current_price, as_of_date=as_of_date)
+        return self._find_extreme(
+            "high", current_price=current_price, as_of_date=as_of_date
+        )
 
     def highest_swing_price(self) -> Optional[float]:
         """Return the price level of the highest swing."""
@@ -214,7 +252,9 @@ class SwingChart(BaseModel):
         as_of_date: Optional[str | dt.date] = None,
     ) -> Optional[SwingExtreme]:
         """Return full details (price, date, days_since, pct_from_level, swing) for the lowest swing."""
-        return self._find_extreme("low", current_price=current_price, as_of_date=as_of_date)
+        return self._find_extreme(
+            "low", current_price=current_price, as_of_date=as_of_date
+        )
 
     def lowest_swing_price(self) -> Optional[float]:
         """Return the price level of the lowest swing."""
@@ -347,7 +387,9 @@ def _make_swing(
 
     retracement_pct: Optional[float] = None
     if prev_swing_range is not None and prev_swing_range > 0:
-        retracement_pct = round(abs(end_price - start_price) / prev_swing_range * 100.0, 2)
+        retracement_pct = round(
+            abs(end_price - start_price) / prev_swing_range * 100.0, 2
+        )
 
     leg_candles = candles[start_idx : end_idx + 1]
     total_vol = sum(c.volume for c in leg_candles)
@@ -474,7 +516,9 @@ def compute_gann_swing_chart(
                     cur[4] = h
             elif is_lower_l and not is_higher_h:
                 down_count += 1
-                if down_count >= swing_count or (break_prev_swing and l < prev_swing_low):
+                if down_count >= swing_count or (
+                    break_prev_swing and l < prev_swing_low
+                ):
                     direction = "down"
                     down_count = 0
                     up_count = 0
@@ -487,7 +531,9 @@ def compute_gann_swing_chart(
                     down_count = 0
                 else:
                     down_count += 1
-                if down_count >= swing_count or (break_prev_swing and l < prev_swing_low):
+                if down_count >= swing_count or (
+                    break_prev_swing and l < prev_swing_low
+                ):
                     direction = "down"
                     down_count = 0
                     up_count = 0
@@ -501,7 +547,9 @@ def compute_gann_swing_chart(
                     cur[4] = l
             elif is_higher_h and not is_lower_l:
                 up_count += 1
-                if up_count >= swing_count or (break_prev_swing and h > prev_swing_high):
+                if up_count >= swing_count or (
+                    break_prev_swing and h > prev_swing_high
+                ):
                     direction = "up"
                     up_count = 0
                     down_count = 0
@@ -514,7 +562,9 @@ def compute_gann_swing_chart(
                     up_count = 0
                 else:
                     up_count += 1
-                if up_count >= swing_count or (break_prev_swing and h > prev_swing_high):
+                if up_count >= swing_count or (
+                    break_prev_swing and h > prev_swing_high
+                ):
                     direction = "up"
                     up_count = 0
                     down_count = 0
@@ -524,7 +574,9 @@ def compute_gann_swing_chart(
 
     swings: List[Swing] = []
     for idx, rec in enumerate(raw_swings):
-        prev_range = abs(raw_swings[idx - 1][4] - raw_swings[idx - 1][3]) if idx >= 1 else None
+        prev_range = (
+            abs(raw_swings[idx - 1][4] - raw_swings[idx - 1][3]) if idx >= 1 else None
+        )
         prior_same_end = raw_swings[idx - 2][4] if idx >= 2 else None
         swings.append(
             _make_swing(
@@ -651,6 +703,12 @@ def swing_chart_summary_row(chart: SwingChart) -> List[str]:
         f"{low.pct_from_level:+.2f}%"
         if (low and low.pct_from_level is not None)
         else ""
+    )
+
+    logger.info(
+        f"swing_chart_summary_row 709\n{chart.symbol}: current={current_price}, last_date={last_date}, "
+        f"direction={direction}, high={high_price} ({high_date}, {off_high}), "
+        f"low={low_price} ({low_date}, {off_low})"
     )
 
     return [
