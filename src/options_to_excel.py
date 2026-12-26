@@ -23,7 +23,9 @@ import process_ta_data
 import stockdata
 import common
 
-import logging
+import gen_logging
+
+# import logging
 
 SCENARIO_SPECS: list[tuple[int, float]] = [
     (30, 0.15),
@@ -202,9 +204,12 @@ def _write_options_table(
     table_name: str,
     contracts: list[dict[str, Any]],
     min_open_interest: int = 100,
+    logger: gen_logging.Logger | None = None,
 ) -> None:
     headers = [col[0] for col in COLUMNS]
     ws.append(headers)
+
+    logger.info(f"table_name : {table_name}")
 
     # Update filter to be for those contracts that are in the money. They'll be true for 'in the money'.
     eligible = [
@@ -215,6 +220,7 @@ def _write_options_table(
         and c.get("daysToExpiration") > 14
     ]
 
+    logger.info("row_values ==>")
     for contract in eligible:
         row_values: list[Any] = []
         for _, key, _ in COLUMNS:
@@ -223,6 +229,7 @@ def _write_options_table(
                 val = "YES" if val else "NO"
             row_values.append(val)
         ws.append(row_values)
+        logger.info(row_values)
 
     last_col = get_column_letter(len(COLUMNS))
     last_row = max(2, len(eligible) + 1)
@@ -262,8 +269,9 @@ def _get_contract_mark(contract: dict[str, Any]) -> float | None:
 def _filter_scenario_contracts(
     contracts: list[dict[str, Any]],
     iv: float,
-    min_dte: int = 30,
+    min_dte: int = 14,
     min_open_interest: int = 100,
+    max_iv=100,
 ) -> list[dict[str, Any]]:
     """Filter contracts meeting minimum DTE, open interest, and chain IV thresholds."""
     return [
@@ -271,7 +279,7 @@ def _filter_scenario_contracts(
         for c in contracts
         if (c.get("daysToExpiration") or 0) >= min_dte
         and (c.get("openInterest") or 0) > min_open_interest
-        and (iv < 100.0)
+        and (iv < max_iv)
     ]
 
 
@@ -340,7 +348,7 @@ def _write_bull_call_spreads_sheet(
     table_name: str,
     calls: list[dict[str, Any]],
     payload: dict[str, Any],
-    min_dte: int = 30,
+    min_dte: int = 14,
     min_open_interest: int = 100,
     strike_mult: float = 1.2,
     logger: Any = None,
@@ -372,7 +380,9 @@ def _write_bull_call_spreads_sheet(
     ]
     ws.append([h[0] for h in headers])
 
-    eligible = _filter_scenario_contracts(calls, iv, min_dte, min_open_interest)
+    eligible = _filter_scenario_contracts(
+        calls, iv, min_dte, min_open_interest, max_iv=100
+    )
     calls_by_exp: dict[str, list[dict[str, Any]]] = {}
     for c in calls:
         calls_by_exp.setdefault(c.get("expiration_date", ""), []).append(c)
@@ -441,7 +451,7 @@ def _write_scenarios_sheet(
     contracts: list[dict[str, Any]],
     payload: dict[str, Any],
     option_type: str,
-    min_dte: int = 30,
+    min_dte: int = 14,
     min_open_interest: int = 100,
     logger: Any = None,
     high_profit_file: Any = None,
@@ -453,7 +463,7 @@ def _write_scenarios_sheet(
 
     if logger:
         logger.info(
-            f"\n444  Writing scenarios sheet for {option_type} contracts with DTE >= {min_dte} and openInterest > {min_open_interest}"
+            f"\n466  Writing scenarios sheet for {option_type} contracts with DTE >= {min_dte} and openInterest > {min_open_interest}"
         )
 
     opt = option_type.lower()
@@ -468,7 +478,7 @@ def _write_scenarios_sheet(
 
     if logger:
         logger.info(
-            f"458  Underlying price: {ul_price}, interest rate: {r:.4%}, dividend yield: {q:.4%}, volatility: {iv:.2f}%"
+            f"480  Underlying price: {ul_price}, interest rate: {r:.4%}, dividend yield: {q:.4%}, volatility: {iv:.2f}%"
         )
 
     headers: list[tuple[str, str]] = [
@@ -506,10 +516,12 @@ def _write_scenarios_sheet(
 
     ws.append([h[0] for h in headers])
 
-    eligible = _filter_scenario_contracts(contracts, iv, min_dte, min_open_interest)
+    eligible = _filter_scenario_contracts(
+        contracts, iv, min_dte, min_open_interest, max_iv=100
+    )
     if logger:
         logger.info(
-            f"499 Found {len(eligible)} eligible {option_type} contracts with DTE >= {min_dte} and openInterest > {min_open_interest} and IV: {iv}"
+            f"517 Found {len(eligible)} eligible {option_type} contracts with DTE >= {min_dte} and openInterest > {min_open_interest} and IV: {iv}"
         )
 
     for contract in eligible:
@@ -707,13 +719,18 @@ def convert_options_json_to_excel(
     ul_ticker: str,
     input_path: str | Path,
     output_path: str | Path,
-    logger: logging.Logger | None = None,
+    logger: gen_logging.Logger | None = None,
     high_profit_file: TextIO | None = None,
     write_input_file: bool = False,
 ) -> tuple[int, int]:
     """Read a Schwab options chain JSON file and write a formatted Excel workbook."""
     input_path = Path(input_path)
     output_path = Path(output_path)
+
+    logger.info(
+        f"convert_options_json_to_excel() -- input_path : {input_path}  output_path : {output_path}"
+    )
+
     payload = json.loads(input_path.read_text(encoding="utf-8"))
     calls, puts = extract_contracts(payload)
     all_contracts = sorted(
@@ -733,13 +750,13 @@ def convert_options_json_to_excel(
     _write_summary_sheet(summary_ws, payload, calls, puts, ta_data)
 
     all_ws = wb.create_sheet("All Options")
-    _write_options_table(all_ws, "AllOptionsTable", all_contracts)
+    _write_options_table(all_ws, "AllOptionsTable", all_contracts, logger=logger)
 
     calls_ws = wb.create_sheet("Calls")
-    _write_options_table(calls_ws, "CallsTable", calls)
+    _write_options_table(calls_ws, "CallsTable", calls, logger=logger)
 
     puts_ws = wb.create_sheet("Puts")
-    _write_options_table(puts_ws, "PutsTable", puts)
+    _write_options_table(puts_ws, "PutsTable", puts, logger=logger)
 
     call_scenarios_ws = wb.create_sheet("Call Scenarios")
     _write_scenarios_sheet(
@@ -787,14 +804,19 @@ def convert_options_json_to_excel(
     return len(calls), len(puts)
 
 
-def main() -> None:
+def main(
+    logger: Any = None,
+) -> None:
+
+    logger.info("in main")
+
     parser = argparse.ArgumentParser(
         description="Convert a Schwab options chain JSON file to an Excel workbook."
     )
     parser.add_argument(
         "input_json",
         nargs="?",
-        default="data/nvda_options_chain.json",
+        default=common.stockdata_path + "/nvda_options_chain.json",
         help="Path to the Schwab options chain JSON file (default: data/nvda_options_chain.json)",
     )
     parser.add_argument(
@@ -809,15 +831,19 @@ def main() -> None:
     if not in_path.exists():
         raise FileNotFoundError(f"Input JSON file not found: {in_path}")
 
-    print(args.output)
+    logger.info(args.output)
 
     out_path = Path(args.output) if args.output else in_path.with_suffix(".xlsx")
     ul_ticker = in_path.stem.split("_")[0].upper()
-    call_count, put_count = convert_options_json_to_excel(ul_ticker, in_path, out_path)
-    print(
+    call_count, put_count = convert_options_json_to_excel(
+        ul_ticker, in_path, out_path, logger=logger
+    )
+    logger.info(
         f"Created {out_path} ({call_count} calls, {put_count} puts, {call_count + put_count} total contracts)."
     )
 
 
 if __name__ == "__main__":
-    main()
+    logger = gen_logging.setup_logging(logger_name="Options_to_Excel")
+    logger.info("test")
+    main(logger)

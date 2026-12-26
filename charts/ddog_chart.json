@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "symbol": "DDOG",
+  "updated_at": "2026-12-26T00:57:00.763374Z",
+  "range": "ALL",
+  "toggles": {
+    "ema21": false,
+    "sma50": false,
+    "sma150": false,
+    "volMa65": true,
+    "priceLabels": false,
+    "zigzag": false,
+    "gannSwing": false
+  },
+  "zigzag_pct": 5.0,
+  "octave_box": {
+    "start_date": "2026-04-10",
+    "end_date": "2026-10-12",
+    "low_price": 100.8,
+    "high_price": 300.68,
+    "divisions": 8,
+    "duplicate_right": true,
+    "show_diagonals": true,
+    "grid_color": "#000000",
+    "grid_width": 1.0,
+    "diagonal_color": "blue",
+    "diagonal_width": 1.0
+  },
+  "wave_labels": [],
+  "notes": "",
+  "hlines": []
+}

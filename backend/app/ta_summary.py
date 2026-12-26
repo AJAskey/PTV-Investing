@@ -1,17 +1,23 @@
 from __future__ import annotations
 
 import json
+import logging
 import math
+import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
 
-import numpy as np
-import talib
-from pydantic import BaseModel
+ROOT_DIR = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT_DIR))
+sys.path.insert(0, str(ROOT_DIR / "src"))
+sys.path.insert(0, str(ROOT_DIR / "backend"))
+
 
 from app.models import Candle
 from app.providers import SchwabLocalFileProvider
-
+import numpy as np
+import talib
+from pydantic import BaseModel
 import gen_logging
 
 TA_CSV_COLUMNS = [
@@ -21,9 +27,14 @@ TA_CSV_COLUMNS = [
     "ROC20",
     "StdDev20",
     "ATR20",
+    "EMA21",
 ]
 
-logger = gen_logging.setup_logging(logger_name="TA_Summary")
+logger = (
+    gen_logging.setup_logging(logger_name="TA_Summary")
+    if gen_logging is not None
+    else logging.getLogger("TA_Summary")
+)
 
 
 class TASummary(BaseModel):
@@ -35,6 +46,7 @@ class TASummary(BaseModel):
     roc20: Optional[float] = None
     stddev20: Optional[float] = None
     atr20: Optional[float] = None
+    ema21: Optional[float] = None
 
 
 def _last_valid(arr: np.ndarray, decimals: int = 2) -> Optional[float]:
@@ -58,7 +70,9 @@ def compute_ta_summary(candles: Sequence[Candle]) -> TASummary:
       - ROC20:    20-period Rate of Change (%)
       - StdDev20: 20-period Standard Deviation of closing price
       - ATR20:    20-period Average True Range (Wilder)
+      - EMA21:    21-peroid EMA
     """
+
     if not candles:
         return TASummary()
 
@@ -73,6 +87,7 @@ def compute_ta_summary(candles: Sequence[Candle]) -> TASummary:
         roc20=_last_valid(talib.ROC(close, timeperiod=20)),
         stddev20=_last_valid(talib.STDDEV(close, timeperiod=20, nbdev=1.0)),
         atr20=_last_valid(talib.ATR(high, low, close, timeperiod=20)),
+        ema21=_last_valid(talib.EMA(close, timeperiod=21)),
     )
 
 
@@ -120,4 +135,5 @@ def ta_summary_row(ta: Optional[TASummary]) -> List[str]:
         _fmt(ta.roc20),
         _fmt(ta.stddev20),
         _fmt(ta.atr20),
+        _fmt(ta.ema21),
     ]

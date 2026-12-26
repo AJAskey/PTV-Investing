@@ -3,12 +3,21 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import json
+import logging
+import sys
 from pathlib import Path
 from typing import Dict, List, Literal, Optional, Sequence, Tuple
 
 from pydantic import BaseModel, Field
 
-import gen_logging
+_SRC_DIR = Path(__file__).resolve().parents[2] / "src"
+if _SRC_DIR.is_dir() and str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
+
+try:
+    import gen_logging
+except ImportError:
+    gen_logging = None
 
 from app.models import Candle
 from app.providers import SchwabLocalFileProvider
@@ -16,7 +25,11 @@ from app.providers import SchwabLocalFileProvider
 SwingDirection = Literal["up", "down"]
 PivotRelation = Literal["HH", "LH", "EH", "HL", "LL", "EL"]
 
-logger = gen_logging.setup_logging(logger_name="Swing_Chart")
+logger = (
+    gen_logging.setup_logging(logger_name="Swing_Chart")
+    if gen_logging is not None
+    else logging.getLogger("Swing_Chart")
+)
 
 
 class Swing(BaseModel):

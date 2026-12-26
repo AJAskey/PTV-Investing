@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "symbol": "ADM",
+  "updated_at": "2026-12-25T16:42:15.656073Z",
+  "range": "90D",
+  "toggles": {
+    "ema21": true,
+    "sma50": false,
+    "sma150": false,
+    "volMa65": true,
+    "priceLabels": false,
+    "zigzag": false,
+    "gannSwing": true
+  },
+  "zigzag_pct": 5.0,
+  "octave_box": null,
+  "wave_labels": [],
+  "notes": "",
+  "hlines": []
+}
