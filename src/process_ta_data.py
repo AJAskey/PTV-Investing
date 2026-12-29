@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any
 import common
 import pandas as pd
-import talib, ta_aja
+import talib, ta_aja, gen_logging
 
 """
 This module contains technical analysis methods and data structures for handling those methods, 
@@ -19,6 +19,9 @@ def price_history_to_dataframe(
     symbol: str | None = None,
 ) -> pd.DataFrame:
     """Convert Schwab price history JSON (dict, candle list, JSON string, or file path) into a sorted DataFrame."""
+
+    print(f"data : {data}    symbol : {symbol}  Path: {Path}")
+
     if isinstance(data, Path):
         raw = json.loads(data.read_text(encoding="utf-8"))
     elif isinstance(data, str):
@@ -29,6 +32,8 @@ def price_history_to_dataframe(
             raw = json.loads(Path(data).read_text(encoding="utf-8"))
     else:
         raw = data
+
+    print(f"raw --->>> : {raw}")
 
     candles = raw if isinstance(raw, list) else (raw.get("candles") or [])
     if not candles:
@@ -147,25 +152,29 @@ def get_ta_data(json_path: str | Path) -> Any:
     """Load price history from `json_path`, calculate indicators, and return latest TA values."""
     df = load_price_history(json_path)
     df = calculate_indicators(df)
-    ret = type("Ret", (), {})()
-    ret.symbol = get_symbol(df)
-    ret.last_price = _last_value(df["close"])
-    ret.ma20 = _last_value(df["sma_20"])
-    ret.ma50 = _last_value(df["sma_50"])
-    ret.ma150 = _last_value(df["sma_150"])
-    ret.rsi14 = _last_value(df["rsi_14"])
-    ret.adx14 = _last_value(df["adx_14"])
-    ret.dip14 = _last_value(df["dip_14"])
-    ret.dim14 = _last_value(df["dim_14"])
-    ret.atr14 = _last_value(df["atr_14"])
-    ret.obv = _last_value(df["obv"], decimals=None)
-    ret.roc = _last_value(df["roc"], decimals=2)
-    ret.fma = _last_value(df["fma"], decimals=2)
+    ret = {}
+    ret["symbol"] = get_symbol(df)
+    ret["last_price"] = _last_value(df["close"])
+    ret["ma20"] = _last_value(df["sma_20"])
+    ret["ma50"] = _last_value(df["sma_50"])
+    ret["ma150"] = _last_value(df["sma_150"])
+    ret["rsi14"] = _last_value(df["rsi_14"])
+    ret["adx14"] = _last_value(df["adx_14"])
+    ret["dip14"] = _last_value(df["dip_14"])
+    ret["dim14"] = _last_value(df["dim_14"])
+    ret["atr14"] = _last_value(df["atr_14"])
+    ret["obv"] = _last_value(df["obv"], decimals=None)
+    ret["roc"] = _last_value(df["roc"], decimals=2)
+    ret["fma"] = _last_value(df["fma"], decimals=2)
 
     return ret
 
 
 if __name__ == "__main__":
-    df = load_price_history(common.stockdata_path + "/spy_price_history.json")
-    dfta = calculate_indicators(df)
-    print(dfta.tail)
+    # df = load_price_history(common.stockdata_path + "/spy_price_history.json")
+    # dfta = calculate_indicators(df)
+    # print(dfta.tail)
+
+    logger = gen_logging.setup_logging(logger_name="TEST")
+    tadata = get_ta_data(common.stockdata_path + "/spy_price_history.json")
+    gen_logging.log_dict(logger, dict(tadata), "tst")

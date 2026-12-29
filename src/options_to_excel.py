@@ -598,21 +598,28 @@ def _write_scenarios_sheet(
                     adx_14 = ta_data.latest_adx_14()
                     di_14 = ta_data.latest_di14_uptrend()
                     roc_14 = ta_data.latest_roc_14()
+                    sma_150 = ta_data.latest_sma_150()
                     if logger:
                         logger.info(
-                            f"570  ADX(14): {adx_14} : DI+>DI-: {di_14} : ROC(14): {roc_14} : UL: {target_ul} : 150ma: {ta_data.latest_sma_150()} : Mark: {mark} : IVm: {ivm:.2%} : Profit%: {profit_pct:.2%}"
+                            f"570  ADX(14): {adx_14} : DI+>DI-: {di_14} : ROC(14): {roc_14} : UL: {target_ul} : 150ma: {sma_150} : Mark: {mark} : IVm: {ivm:.2%} : Profit%: {profit_pct:.2%}"
                         )
-                    if adx_14 is not None and adx_14 > 30.0 and mark < 10.0:
+                    if (
+                        adx_14 is not None
+                        and adx_14 > 30.0
+                        and mark < 10.0
+                        and sma_150 is not None
+                        and roc_14 is not None
+                    ):
 
                         if (
                             di_14 is False
                             and opt == "put"
-                            and target_ul < ta_data.latest_sma_150()
+                            and target_ul < sma_150
                             and roc_14 < -3.0
                         ):
                             if logger:
                                 logger.info(
-                                    f"***582 High profit percentage for {contract.get('symbol')} : {exp_date} : {strike} : UL {target_ul} : 150ma {ta_data.latest_sma_150()} : Mark {mark} : IVm {ivm:.2%} : {profit_pct:.2%}"
+                                    f"***582 High profit percentage for {contract.get('symbol')} : {exp_date} : {strike} : UL {target_ul} : 150ma {sma_150} : Mark {mark} : IVm {ivm:.2%} : {profit_pct:.2%}"
                                 )
                             if high_profit_file:
                                 high_profit_file.write(
@@ -622,12 +629,12 @@ def _write_scenarios_sheet(
                         if (
                             di_14 is True
                             and opt == "call"
-                            and target_ul > ta_data.latest_sma_150()
+                            and target_ul > sma_150
                             and roc_14 > 3.0
                         ):
                             if logger:
                                 logger.info(
-                                    f"597 High profit percentage for {contract.get('symbol')} : {exp_date} : {strike} : UL {target_ul} : 150ma {ta_data.latest_sma_150()} : Mark {mark} : IVm {ivm:.2%} : {profit_pct:.2%}"
+                                    f"597 High profit percentage for {contract.get('symbol')} : {exp_date} : {strike} : UL {target_ul} : 150ma {sma_150} : Mark {mark} : IVm {ivm:.2%} : {profit_pct:.2%}"
                                 )
                             if high_profit_file:
                                 high_profit_file.write(
@@ -715,6 +722,31 @@ def _save_workbook_safely(
                 pass
 
 
+def convert_options_to_excel_tab(logger: gen_logging.Logger | None = None):
+    """Read a Schwab options chain JSON file and write a formatted Excel workbook."""
+
+    tickers = sorted(Path(common.stockdata_path).glob("*_options_chain.json"))
+
+    for ticker in tickers:
+        logger.info(f"Ticker : {ticker}")
+        input_path = ticker
+        payload = json.loads(input_path.read_text(encoding="utf-8"))
+        calls, puts = extract_contracts(payload)
+        all_contracts = sorted(
+            calls + puts,
+            key=lambda c: (
+                c.get("expiration_date", ""),
+                float(c.get("strikePrice") or 0.0),
+                c.get("putCall", ""),
+            ),
+        )
+
+    price_ticker = ticker.name.replace("_options_chain.json", "")
+    ta_data = stockdata.StockData(price_ticker, data_dir=common.stockdata_path)
+
+    gen_logging.log_dict(logger, ta_data, "")
+
+
 def convert_options_json_to_excel(
     ul_ticker: str,
     input_path: str | Path,
@@ -728,7 +760,7 @@ def convert_options_json_to_excel(
     output_path = Path(output_path)
 
     logger.info(
-        f"convert_options_json_to_excel() -- input_path : {input_path}  output_path : {output_path}"
+        f"convert_options_json_to_excel() -- input_path : {input_path}  output_path : {output_path}\n  ul_ticker : {ul_ticker}"
     )
 
     payload = json.loads(input_path.read_text(encoding="utf-8"))
@@ -742,7 +774,11 @@ def convert_options_json_to_excel(
         ),
     )
 
-    ta_data = stockdata.StockData(ul_ticker, data_dir=common.stockdata_path)
+    logger.info(f"payload   calls : {calls}  puts : {puts}")
+
+    ta_data = stockdata.StockData(
+        ul_ticker, data_dir=common.stockdata_path, logger=logger
+    )
 
     wb = Workbook()
     summary_ws = wb.active
@@ -816,7 +852,7 @@ def main(
     parser.add_argument(
         "input_json",
         nargs="?",
-        default=common.stockdata_path + "/nvda_options_chain.json",
+        default=common.stockdata_path + "/spyi_options_chain.json",
         help="Path to the Schwab options chain JSON file (default: data/nvda_options_chain.json)",
     )
     parser.add_argument(
