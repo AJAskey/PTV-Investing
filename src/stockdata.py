@@ -4,6 +4,8 @@ import pandas as pd
 
 from process_ta_data import calculate_indicators, load_price_history
 import common
+import talib
+import gen_logging
 
 
 class StockData:
@@ -24,7 +26,12 @@ class StockData:
     as well as the underlying DataFrame for further analysis.
     """
 
-    def __init__(self, ticker: str, data_dir: str | Path = "data") -> None:
+    def __init__(
+        self,
+        ticker: str,
+        data_dir: str | Path = "data",
+        logger: gen_logging.Logger | None = None,
+    ) -> None:
         """Load price history for `ticker` and compute technical indicators."""
         cleaned = ticker.strip()
         if not cleaned:
@@ -34,7 +41,11 @@ class StockData:
         self.data_path: Path = (
             Path(data_dir) / f"{self.ticker.lower()}_price_history.json"
         )
-        print(f"Loading price history for {self.ticker} from {self.data_path}...")
+
+        self.logger = logger
+        self.logger.info(
+            f"Loading price history for {self.ticker} from {self.data_path}..."
+        )
 
         if not self.data_path.exists():
             raise FileNotFoundError(
@@ -42,7 +53,16 @@ class StockData:
             )
 
         raw_df = load_price_history(self.data_path)
-        self.df: pd.DataFrame = calculate_indicators(raw_df)
+        self.df: pd.DataFrame = raw_df
+
+        self.open_p = self.df["open"].to_numpy(dtype=float)
+        self.high = self.df["high"].to_numpy(dtype=float)
+        self.low = self.df["low"].to_numpy(dtype=float)
+        self.close = self.df["close"].to_numpy(dtype=float)
+        self.volume = self.df["volume"].to_numpy(dtype=float)
+
+        self.ta_data = {}
+        self.update()
 
     def _latest_value(self, column: str) -> float | None:
         """Return the latest non-NaN float value for `column`, or None if unavailable."""
@@ -53,42 +73,47 @@ class StockData:
             return None
         return float(value)
 
-    def latest_price(self) -> float | None:
-        """Return the most recent closing price."""
-        return self._latest_value("close")
+    def find_di_trend(self):
+        if self.ta_data["DIP_14"] > self.ta_data["DIM_14"]:
+            return "UP"
+        return "DOWN"
 
-    def latest_sma_20(self) -> float | None:
-        """Return the most recent 20-day simple moving average."""
-        return self._latest_value("sma_20")
+    def update(self):
 
-    def latest_sma_50(self) -> float | None:
-        """Return the most recent 50-day simple moving average."""
-        return self._latest_value("sma_50")
+        self.df["sma_50"] = talib.SMA(self.close, timeperiod=50)
+        self.df["sma_150"] = talib.SMA(self.close, timeperiod=150)
+        self.df["ema_21"] = talib.EMA(self.close, timeperiod=21)
+        self.df["roc_22"] = talib.ROC(self.close, timeperiod=22)
+        self.df["adx_14"] = talib.ADX(self.high, self.low, self.close, timeperiod=14)
+        self.df["dip_14"] = talib.PLUS_DI(
+            self.high, self.low, self.close, timeperiod=14
+        )
+        self.df["dim_14"] = talib.MINUS_DI(
+            self.high, self.low, self.close, timeperiod=14
+        )
+        self.df["rsi_14"] = talib.RSI(self.close, timeperiod=14)
+        self.df["atr_14"] = talib.ATR(self.high, self.low, self.close, timeperiod=14)
+        self.df["stdev_22"] = talib.STDDEV(self.close, timeperiod=22)
+        self.df["vol_65"] = talib.SMA(self.volume, timeperiod=65)
 
-    def latest_sma_150(self) -> float | None:
-        """Return the most recent 150-day simple moving average."""
-        return self._latest_value("sma_150")
+        self.ta_data["TICKER"] = self.ticker
+        self.ta_data["PRICE"] = self._latest_value("close")
 
-    def latest_rsi_14(self) -> float | None:
-        """Return the most recent 14-period RSI."""
-        return self._latest_value("rsi_14")
-
-    def latest_adx_14(self) -> float | None:
-        """Return the most recent 14-period ADX."""
-        return self._latest_value("adx_14")
-
-    def latest_roc_14(self) -> float | None:
-        """Return the most recent 14-period Rate of change."""
-        return self._latest_value("roc_14")
-
-    def latest_di14_uptrend(self) -> bool | None:
-        """Return the most recent 14-period DI-Plus > DI-Minus.
-        Returns True if DI+ > DI-, False if DI+ < DI-, or None if either value is unavailable.
-        """
-        dip = self._latest_value("dip_14")
-        dim = self._latest_value("dim_14")
-        d = dip > dim if dip is not None and dim is not None else None
-        return d
+        self.ta_data["SMA_50"] = self._latest_value("sma_50")
+        self.ta_data["SMA_50R"] = self.ta_data["PRICE"] / self.ta_data["SMA_50"]
+        self.ta_data["SMA_150"] = self._latest_value("sma_150")
+        self.ta_data["SMA_150R"] = self.ta_data["PRICE"] / self.ta_data["SMA_150"]
+        self.ta_data["EMA_21"] = self._latest_value("ema_21")
+        self.ta_data["ROC_22"] = self._latest_value("roc_22")
+        self.ta_data["ADX_14"] = self._latest_value("adx_14")
+        self.ta_data["DIP_14"] = self._latest_value("dip_14")
+        self.ta_data["DIM_14"] = self._latest_value("dim_14")
+        self.ta_data["DI_TREND"] = self.find_di_trend()
+        self.ta_data["RSI_14"] = self._latest_value("rsi_14")
+        self.ta_data["ATR_14"] = self._latest_value("atr_14")
+        self.ta_data["STDEV_22"] = self._latest_value("stdev_22")
+        self.ta_data["VOL_65"] = self._latest_value("vol_65")
+        self.ta_data["VOL_R"] = self._latest_value("volume") / self.ta_data["VOL_65"]
 
 
 if __name__ == "__main__":
@@ -97,11 +122,7 @@ if __name__ == "__main__":
     A simple test for updates to the price history and TA-Lib indicators for a given ticker.
     """
 
-    spy = StockData("SPY", data_dir=common.stockdata_path)
-    print(f"Ticker: {spy.ticker}")
-    print(f"Latest Price: {spy.latest_price():.2f}")
-    print(f"Latest 20-Day SMA: {spy.latest_sma_20():.2f}")
-    print(f"Latest RSI 14: {spy.latest_rsi_14():.2f}")
-    print(f"Latest ADX 14: {spy.latest_adx_14():.2f}")
-    print(f"Latest DI 14 Uptrend: {spy.latest_di14_uptrend()}")
-    print(f"Latest ROC 14: {spy.latest_roc_14():.2f}")
+    logger = gen_logging.setup_logging(logger_name="STOCKDATA")
+
+    spy = StockData("SPY", data_dir=common.stockdata_path, logger=logger)
+    gen_logging.log_dict(logger, spy.ta_data, "data")
