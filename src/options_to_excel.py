@@ -19,7 +19,6 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 from openpyxl.worksheet.worksheet import Worksheet
 
 from options_bs_calculator import calculate_option_price
-import process_ta_data
 import stockdata
 import common
 
@@ -155,27 +154,43 @@ def _write_summary_sheet(
 
 
 TA_FIELD_FORMATS: dict[str, tuple[str, str]] = {
-    "last_price": ("Last Price", "$#,##0.00"),
-    "ma20": ("20 DMA", "$#,##0.00"),
-    "ma50": ("50 DMA", "$#,##0.00"),
-    "ma150": ("150 DMA", "$#,##0.00"),
-    "rsi14": ("RSI (14)", "0.00"),
-    "adx14": ("ADX (14)", "0.00"),
-    "dip14": ("DI+ (14)", "0.00"),
-    "dim14": ("DI- (14)", "0.00"),
-    "atr14": ("ATR (14)", "$#,##0.00"),
-    "obv": ("OBV", "#,##0"),
+    "TICKER": ("Ticker", "@"),
+    "DATE": ("Date", "@"),
+    "PRICE-1s": ("Price - 1 StdDev", "$#,##0.00"),
+    "PRICE": ("Last Price", "$#,##0.00"),
+    "PRICE+1s": ("Price + 1 StdDev", "$#,##0.00"),
+    "SMA_50": ("50 DMA", "$#,##0.00"),
+    "SMA_50R": ("Price / 50 DMA", "0.000"),
+    "SMA_150": ("150 DMA", "$#,##0.00"),
+    "SMA_150R": ("Price / 150 DMA", "0.000"),
+    "EMA_21": ("21 EMA", "$#,##0.00"),
+    "EMA_21R": ("Price / 21 EMA", "0.000"),
+    "ROC_14": ("ROC (14)", "0.00"),
+    "ROC_22": ("ROC (22)", "0.00"),
+    "ADX_14": ("ADX (14)", "0.00"),
+    "DIP_14": ("DI+ (14)", "0.00"),
+    "DIM_14": ("DI- (14)", "0.00"),
+    "DI_TREND": ("DI Trend", "@"),
+    "RSI_14": ("RSI (14)", "0.00"),
+    "ATR_14": ("ATR (14)", "$#,##0.00"),
+    "STDEV_22": ("StdDev (22)", "$#,##0.00"),
+    "VOL_65": ("Volume SMA (65)", "#,##0"),
+    "VOL_R": ("Volume Ratio", "0.00"),
 }
 
 
 def _write_ta_data_sheet(
     ws: Worksheet,
     ul_ticker: str,
-    ta_json: Any,
+    stock_data: stockdata.StockData | dict[str, Any],
 ) -> None:
-    """Write technical analysis summary values returned by `process_ta_data.get_ta_data`."""
+    """Write technical analysis summary values from a `StockData` instance (or its `ta_data` dict)."""
 
-    ta_dict = ta_json if isinstance(ta_json, dict) else vars(ta_json)
+    ta_dict = (
+        stock_data.get_ta_data()
+        if isinstance(stock_data, stockdata.StockData)
+        else stock_data
+    )
 
     ws.append(["Indicator", "Value"])
     for cell in ws[1]:
@@ -184,11 +199,13 @@ def _write_ta_data_sheet(
             start_color="1F4E78", end_color="1F4E78", fill_type="solid"
         )
 
-    ws.append(["Ticker", ul_ticker.strip().upper()])
+    if "TICKER" not in ta_dict:
+        ws.append(["Ticker", ul_ticker.strip().upper()])
+
     for key, value in ta_dict.items():
         label, num_fmt = TA_FIELD_FORMATS.get(key, (key, ""))
         ws.append([label, value])
-        if num_fmt and value is not None:
+        if num_fmt and num_fmt != "@" and value is not None:
             ws.cell(row=ws.max_row, column=2).number_format = num_fmt
 
     for row in ws.iter_rows(min_row=2, max_row=ws.max_row):
@@ -820,12 +837,8 @@ def convert_options_json_to_excel(
         write_input_file=write_input_file,
     )
 
-    price_history_path = (
-        Path(common.stockdata_path) / f"{ul_ticker.strip().lower()}_price_history.json"
-    )
-    ta_json = process_ta_data.get_ta_data(price_history_path)
     ta_ws = wb.create_sheet("TA Data")
-    _write_ta_data_sheet(ta_ws, ul_ticker, ta_json)
+    _write_ta_data_sheet(ta_ws, ul_ticker, ta_data)
 
     bull_call_ws = wb.create_sheet("Bull Call Spreads")
     _write_bull_call_spreads_sheet(
