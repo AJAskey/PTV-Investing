@@ -33,6 +33,7 @@ SCENARIO_SPECS: list[tuple[int, float]] = [
 ]
 
 COLUMNS: list[tuple[str, str, str]] = [
+    ("Ticker", "ticker", "@"),
     ("Expiration", "expiration_date", "@"),
     ("DTE", "daysToExpiration", "#,##0"),
     ("Type", "putCall", "@"),
@@ -65,7 +66,7 @@ COLUMNS: list[tuple[str, str, str]] = [
 ]
 
 
-def _flatten_exp_map(exp_map: dict[str, Any]) -> list[dict[str, Any]]:
+def _flatten_exp_map(exp_map: dict[str, Any], ticker: str = "") -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for exp_key, strikes in exp_map.items():
         exp_date = exp_key.split(":", 1)[0]
@@ -74,6 +75,7 @@ def _flatten_exp_map(exp_map: dict[str, Any]) -> list[dict[str, Any]]:
                 rows.append(
                     {
                         **contract,
+                        "ticker": ticker,
                         "expiration_date": exp_date,
                         "symbol": str(contract.get("symbol", "")).strip(),
                     }
@@ -85,8 +87,12 @@ def extract_contracts(
     payload: dict[str, Any],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Return sorted (calls, puts) contract lists from a Schwab options chain payload."""
-    calls = _flatten_exp_map(payload.get("callExpDateMap", {}))
-    puts = _flatten_exp_map(payload.get("putExpDateMap", {}))
+    underlying = payload.get("underlying") or {}
+    ticker = (
+        str(payload.get("symbol") or underlying.get("symbol") or "").strip().upper()
+    )
+    calls = _flatten_exp_map(payload.get("callExpDateMap", {}), ticker)
+    puts = _flatten_exp_map(payload.get("putExpDateMap", {}), ticker)
     sort_key = lambda c: (
         c.get("expiration_date", ""),
         float(c.get("strikePrice") or 0.0),
@@ -226,7 +232,8 @@ def _write_options_table(
     headers = [col[0] for col in COLUMNS]
     ws.append(headers)
 
-    logger.info(f"table_name : {table_name}")
+    if logger:
+        logger.info(f"table_name : {table_name}")
 
     # Update filter to be for those contracts that are in the money. They'll be true for 'in the money'.
     eligible = [
@@ -234,10 +241,11 @@ def _write_options_table(
         for c in contracts
         if (c.get("openInterest") or 0) > min_open_interest
         and c.get("inTheMoney") is True
-        and c.get("daysToExpiration") > 14
+        and (c.get("daysToExpiration") or 0) > 14
     ]
 
-    logger.info("row_values ==>")
+    if logger:
+        logger.info("row_values ==>")
     for contract in eligible:
         row_values: list[Any] = []
         for _, key, _ in COLUMNS:
@@ -246,7 +254,8 @@ def _write_options_table(
                 val = "YES" if val else "NO"
             row_values.append(val)
         ws.append(row_values)
-        logger.info(row_values)
+        if logger:
+            logger.info(row_values)
 
     last_col = get_column_letter(len(COLUMNS))
     last_row = max(2, len(eligible) + 1)
@@ -259,7 +268,7 @@ def _write_options_table(
         showColumnStripes=False,
     )
     ws.add_table(table)
-    ws.freeze_panes = "I2"
+    ws.freeze_panes = "J2"
 
     for col_idx, (header, _, num_fmt) in enumerate(COLUMNS, start=1):
         col_letter = get_column_letter(col_idx)
@@ -739,29 +748,51 @@ def _save_workbook_safely(
                 pass
 
 
-def convert_options_to_excel_tab(logger: gen_logging.Logger | None = None):
-    """Read a Schwab options chain JSON file and write a formatted Excel workbook."""
-
+def convert_options_to_excel_tab(
+    logger: gen_logging.Logger | None = None,
+    output_path: str | Path = Path(r"E:\Dev\PTV-Investing\data\option-chains.xlsx"),
+) -> int:
+    """Combine all Schwab options chain JSON files into a single-tab Excel workbook."""
     tickers = sorted(Path(common.stockdata_path).glob("*_options_chain.json"))
+    all_contracts: list[dict[str, Any]] = []
 
-    for ticker in tickers:
-        logger.info(f"Ticker : {ticker}")
-        input_path = ticker
+    wb = Workbook()
+    all_ws = wb.active
+    all_ws.title = "All Options"
+
+    ta_ws = wb.create_sheet("TA Data")
+
+    for input_path in tickers:
+        if logger:
+            logger.info(f"Ticker : {input_path}")
         payload = json.loads(input_path.read_text(encoding="utf-8"))
         calls, puts = extract_contracts(payload)
-        all_contracts = sorted(
-            calls + puts,
-            key=lambda c: (
-                c.get("expiration_date", ""),
-                float(c.get("strikePrice") or 0.0),
-                c.get("putCall", ""),
-            ),
+
+        fallback_ticker = input_path.name.replace("_options_chain.json", "").upper()
+
+        ta_data = stockdata.StockData(
+            fallback_ticker, data_dir=common.stockdata_path, logger=logger
         )
 
-    price_ticker = ticker.name.replace("_options_chain.json", "")
-    ta_data = stockdata.StockData(price_ticker, data_dir=common.stockdata_path)
+        for contract in calls + puts:
+            if not contract.get("ticker"):
+                contract["ticker"] = fallback_ticker
+            all_contracts.append(contract)
 
-    gen_logging.log_dict(logger, ta_data, "")
+        _write_ta_data_sheet(ta_ws, fallback_ticker, ta_data.get_ta_data())
+
+    all_contracts.sort(
+        key=lambda c: (
+            c.get("ticker", ""),
+            c.get("expiration_date", ""),
+            float(c.get("strikePrice") or 0.0),
+            c.get("putCall", ""),
+        )
+    )
+    _write_options_table(all_ws, "AllOptionsTable", all_contracts, logger=logger)
+
+    _save_workbook_safely(wb, Path(output_path), logger=logger)
+    return len(all_contracts)
 
 
 def convert_options_json_to_excel(
@@ -892,7 +923,11 @@ def main(
     )
 
 
+def main1(logger):
+    convert_options_to_excel_tab(logger)
+
+
 if __name__ == "__main__":
     logger = gen_logging.setup_logging(logger_name="Options_to_Excel")
     logger.info("test")
-    main(logger)
+    main1(logger)
